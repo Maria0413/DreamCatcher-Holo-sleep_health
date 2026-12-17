@@ -70,7 +70,8 @@ class BuildTests(unittest.TestCase):
             app = r"const label = '__ROWS__', pattern = /\d+/;"
             (src / "style.css").write_text(style, encoding="utf-8")
             (src / "app.js").write_text(app, encoding="utf-8")
-            for name in ["personal-data.js", "apple.js", "diary.js"]:
+            (src / "otter.svg").write_text("<svg/>", encoding="utf-8")
+            for name in ["ink.js", "personal-data.js", "apple.js", "diary.js"]:
                 (src / name).write_text("// " + name, encoding="utf-8")
             (src / "index.html").write_text(
                 "睡眠\n__STYLE__\n__APP__\n__ROWS__\n__ARCHIVE__", encoding="utf-8"
@@ -79,7 +80,7 @@ class BuildTests(unittest.TestCase):
             output = root / "index.html"
             result = output.read_text(encoding="utf-8")
             title, css, js, *modules, rows, archive = result.splitlines()
-            self.assertEqual(modules, ["// personal-data.js", "// apple.js", "// diary.js"])
+            self.assertEqual(modules, ["// ink.js", "// personal-data.js", "// apple.js", "// diary.js"])
             self.assertEqual((title, css, js), ("睡眠", style, app))
             self.assertEqual(json.loads(rows), self.rows)
             self.assertEqual(archive, self.archive)

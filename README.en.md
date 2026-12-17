@@ -28,7 +28,7 @@ Sleep Atlas is an interactive web app for exploring sleep duration, daily habits
 | Edition | Question | Implementation |
 | --- | --- | --- |
 | [November 2023](https://github.com/Maria0413/DreamCatcher-Holo-sleep_health/commit/60d72b6c690f970f77fdfe77021f360202af6438) | How can different charts reveal patterns in sleep data? | A [Jupyter notebook](20231119.ipynb) uses pandas to clean labels, Seaborn to plot two scatterplots and a clustered heatmap, and pyecharts to link BMI categories to sleep disorder labels using hours slept. |
-| December 2026 | How can readers uncover overlapping records, compare groups and interpret ribbon widths? | Python validates and packages the data. JavaScript recomputes statistics as readers filter the three SVG views. Canvas draws the night landscape. The web app supports Chinese, English and Korean, works offline and includes keyboard controls and filtered CSV export. |
+| December 2026 | How can readers uncover overlapping records, compare groups and interpret ribbon widths? | Python validates and packages the data. JavaScript recomputes statistics as readers filter the three SVG views. The otter, lettering and journal icons are hand-drawn SVGs. The web app supports Chinese, English and Korean, works offline and includes keyboard controls and filtered CSV export. |
 
 The 2026 edition builds on Maria’s original project with Codex assistance for design, implementation, documentation and tests. The original notebook and three JPGs are unchanged. The original README is archived separately.
 

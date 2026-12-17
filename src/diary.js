@@ -33,20 +33,13 @@ function renderMode() {
   $("explore").hidden = mine;
   $("source").hidden = mine;
   if (!mine) return;
-  $("kicker").textContent = "SLEEP ATLAS   /   PERSONAL";
-  $("title").innerHTML = t("我的睡眠<i>My Sleep</i>", "My <i>Sleep</i>", "내 수면<i>My Sleep</i>");
-  $("lead").textContent = t(
-    "从 Apple「健康」导入，或手动记一晚。看看每天睡了多久，最近两周差多少。",
-    "Import Apple Health data or log a night. Explore daily totals and compare two weeks.",
-    "Apple 건강 데이터를 가져오거나 직접 기록하고, 일별 수면 시간과 지난주 대비 변화를 확인하세요.",
-  );
   $("privacy").innerHTML =
-    icon("info") +
+    drawings.lock +
     "<span>" +
     t(
-      "记录仅在当前页面处理，不上传。刷新或关闭前，请导出 CSV 保存，下次可重新导入。",
-      "Processed only in this page. No uploads. Export a CSV before refreshing or closing to restore your log next time.",
-      "기록은 현재 페이지에서만 처리되며 업로드되지 않습니다. 새로고침하거나 닫기 전에 CSV로 저장하면 다음에 다시 불러올 수 있습니다.",
+      "记录仅保留在本页，离开前请导出 CSV。",
+      "Your records stay in this tab. Save a CSV before refreshing or closing.",
+      "기록은 이 페이지에만 남습니다. 새로고침하거나 닫기 전에 CSV로 저장하세요.",
     ) +
     "</span>";
   renderImport();
@@ -127,13 +120,13 @@ function problem(err) {
 }
 function renderImport() {
   $("importer").innerHTML = `
- <div class="entryTitle"><h2>${t("从 Apple「健康」导入", "Import from Apple Health", "Apple 건강에서 가져오기")}</h2><small>ZIP · XML · CSV</small></div>
- <ol><li>${t("iPhone「健康」→ 右上角头像 → 导出所有健康数据。", "In Health on iPhone, tap your profile picture → Export All Health Data.", "iPhone 건강 앱 → 프로필 사진 → 모든 건강 데이터 내보내기.")}</li>
- <li>${t("选择「存储到文件」→「我的 iPhone」。回到这里选择保存的 ZIP，无需先解压。", "Save to Files → On My iPhone. Come back and choose the ZIP file directly.", "‘파일에 저장’ → ‘나의 iPhone’에 저장한 뒤 여기에서 ZIP 파일을 선택하세요.")}</li></ol>
+ <div class="entryTitle">${drawings.file}<h2>${t("从「健康」导入", "Import from Health", "건강 앱에서 가져오기")}</h2></div>
+ <ol><li>${t("打开 iPhone「健康」，点头像，再点「导出所有健康数据」。", "In Health on iPhone, tap your profile picture → Export All Health Data.", "iPhone 건강 앱 → 프로필 사진 → 모든 건강 데이터 내보내기.")}</li>
+ <li>${t("存到「我的 iPhone」，再来这里选择 ZIP 文件，不用解压。", "Save to Files → On My iPhone. Come back and choose the ZIP file directly.", "‘파일에 저장’ → ‘나의 iPhone’에 저장한 뒤 여기에서 ZIP 파일을 선택하세요.")}</li></ol>
  <input id="pick" type="file" hidden accept=".csv,.xml,.zip,text/csv,text/xml,application/xml,application/zip">
- <div class="actions"><button class="primary" id="choose">${t("选择本机文件", "Choose local file", "파일 선택")}</button>
+ <div class="actions"><button class="primary" id="choose">${t("选择文件", "Choose file", "파일 선택")} ${drawings.arrow}</button>
  <button id="template">${icon("down")}${t("下载 CSV 模板", "CSV template", "CSV 양식")}</button></div>
- <p class="muted">${t("健康导出包还包含其他隐私信息。请留在本机，无需分享。", "The export includes other sensitive health data. Keep it on your device.", "내보낸 파일에는 다른 건강 정보도 들어 있습니다. 기기에만 보관하세요.")}</p>
+ <p class="muted">${t("支持 ZIP、XML 和 CSV，健康文件不会上传。", "ZIP, XML or CSV. Keep your health files private.", "ZIP, XML, CSV 지원. 건강 파일을 안전하게 보관하세요.")}</p>
  <div id="stage" role="status"></div>`;
   $("choose").onclick = () => $("pick").click();
   $("template").onclick = () => csvDownload("SleepAtlas-template.csv", "sleep_date,sleep_minutes\r\n");
@@ -252,19 +245,19 @@ function renderManual() {
     bed = prev("bed"),
     wake = prev("wake");
   $("manual").innerHTML = `
- <div class="entryTitle"><h2>${t("手动记一晚", "Log a night", "하루 기록하기")}</h2>
- <div class="toggle"><button id="byDuration" aria-pressed="${!clocks}">${t("填时长", "Duration", "시간 입력")}</button><button id="byClock" aria-pressed="${clocks}">${t("按时间估算", "Estimate", "시각으로 추정")}</button></div></div>
+ <div class="entryTitle">${drawings.pen}<h2>${t("手动记一晚", "Log a night", "하루 기록하기")}</h2>
+ <div class="toggle"><button id="byDuration" aria-pressed="${!clocks}">${t("填时长", "Duration", "시간 입력")}</button><button id="byClock" aria-pressed="${clocks}">${t("估算", "Estimate", "시각으로 추정")}</button></div></div>
  <form id="night" autocomplete="off">
- <label>${t("醒来日期", "Wake date", "기상일")}<input type="date" id="day" max="${localDay()}" required></label>
+ <label class="dateField">${t("醒来日期", "Wake date", "기상일")}<input type="date" id="day" max="${localDay()}" required></label>
  <div class="times">${
    clocks
      ? `<label>${t("入睡时间", "Fell asleep", "잠든 시각")}<input id="bed" type="time" required></label>
  <label>${t("醒来时间", "Woke up", "기상 시각")}<input id="wake" type="time" required></label>`
-     : `<label>${t("小时", "Hours", "시간")}<input type="number" inputmode="numeric" id="hrs" placeholder="7" min="0" max="24" required></label>
+     : `<label>${t("小时", "Hours", "시간")}<input type="number" inputmode="numeric" id="hrs" placeholder="—" min="0" max="24" required></label>
  <label>${t("分钟", "Minutes", "분")}<input type="number" inputmode="numeric" id="mins" placeholder="00" min="0" max="59"></label>`
  }</div>
- <button type="submit" id="addNight" class="primary">${t("添加并分析", "Add & analyse", "기록하고 분석하기")}</button>
- <p class="muted">${clocks ? t("自动计算跨午夜时长，未扣除夜间清醒时间，标为估算。", "Clock span only, including time awake. Marked as estimated.", "자정을 넘겨도 계산됩니다. 중간에 깬 시간이 포함된 추정치입니다.") : t("可照填「健康」→「睡眠」的当日睡眠时长，空白分钟按 0 计。", "Copy time asleep for the day from Health → Sleep. Blank minutes count as zero.", "건강 → 수면에서 그날의 수면 시간을 확인하세요. 분을 비워 두면 0분으로 계산합니다.")}</p>
+ <button type="submit" id="addNight" class="primary">${drawings.plus} ${t("添加并分析", "Add & analyse", "기록하고 분석하기")}</button>
+ <p class="muted">${clocks ? t("自动计算跨午夜时长，未扣除夜间清醒时间，标为估算。", "Clock span only, including time awake. Marked as estimated.", "자정을 넘겨도 계산됩니다. 중간에 깬 시간이 포함된 추정치입니다.") : t("填实际睡着的时长。整点可以不填分钟。", "Enter time asleep. Blank minutes count as zero.", "건강 → 수면에서 그날의 수면 시간을 확인하세요. 분을 비워 두면 0분으로 계산합니다.")}</p>
  <div id="manualError" role="alert"></div></form>`;
   $("day").value = day;
   if (clocks) {
@@ -452,4 +445,3 @@ function renderLog() {
     );
 }
 init();
-drawSky();

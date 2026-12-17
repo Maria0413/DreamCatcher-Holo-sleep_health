@@ -1,5 +1,11 @@
 # 版本记录 · Version history
 
+## 2026-12-17 · Otter edition
+
+- **手账版**　重绘了水獭、三语标题和操作图标，使用奶油纸色和钴蓝线条。导入和手填共用一本手账，窄屏按上下顺序排列。示例图表以蓝色和赤陶色区分类别。
+- **English**　A hand-drawn otter, custom lettering and a cream-and-cobalt journal bring file import and manual entry together. The sample charts now use cobalt and terracotta.
+- **한국어**　수달과 손글씨를 직접 그렸습니다. 크림색 종이와 파란색 잉크를 사용한 다이어리에 파일 가져오기와 직접 입력을 나란히 배치했습니다.
+
 ## 2026-12-17 · My Sleep
 
 [我的睡眠](https://maria0413.github.io/DreamCatcher-Holo-sleep_health/#zh-my) · [My sleep](https://maria0413.github.io/DreamCatcher-Holo-sleep_health/#en-my) · [내 수면](https://maria0413.github.io/DreamCatcher-Holo-sleep_health/#ko-my)

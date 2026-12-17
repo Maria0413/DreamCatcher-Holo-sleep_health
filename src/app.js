@@ -34,11 +34,11 @@ const ageBins = [
 ];
 const gender = ["", "Female", "Male"];
 const sexName = (x) => (x === "Female" ? t("女性", "Female", "여성") : t("男性", "Male", "남성"));
-const sexColor = (x) => (x === "Female" ? "#b29bff" : "#67d6e1");
+const sexColor = (x) => (x === "Female" ? "#2D53A1" : "#C95832");
 const bullet = (c) => `<i class="dot" style="background:${c}"></i>`;
 const label = (x, y, s, anchor = "middle", style = "") =>
-  `<text x="${x}" y="${y}" text-anchor="${anchor}" style="${style}">${s}</text>`;
-const line = (x, y, X, Y, color = "#2a3652", dash = "") =>
+  `<text x="${x}" y="${y}" text-anchor="${anchor}" style="fill:#375079;${style}">${s}</text>`;
+const line = (x, y, X, Y, color = "#CBD2D9", dash = "") =>
   `<path d="M${x} ${y}L${X} ${Y}" stroke="${color}" stroke-dasharray="${dash}"/>`;
 const group = (key, desc, content) =>
   `<g data-key="${key}" role="button" aria-label="${desc}" aria-pressed="${key === selection}" tabindex="-1"><title>${desc}</title>${content}</g>`;
@@ -75,18 +75,7 @@ function init() {
   document.title = t("睡眠图谱", "Sleep Atlas", "수면 지도") + " · DreamCatcher Holo";
   $("lang").value = lang;
   $("lang").setAttribute("aria-label", t("选择语言", "Choose language", "언어 선택"));
-  $("history").innerHTML = icon("book") + t("项目历程", "Project story", "프로젝트 소개");
-  $("kicker").textContent = "DATA VISUALIZATION   /   2026";
-  $("title").innerHTML = t(
-    "睡眠图谱<i>Sleep Atlas</i>",
-    "Sleep <i>Atlas</i>",
-    "수면 지도<i>Sleep Atlas</i>",
-  );
-  $("lead").textContent = t(
-    "从 374 条合成记录出发，探索睡眠时长、生活习惯与睡眠障碍标签之间的关系。",
-    "Explore how sleep duration, daily habits and sleep disorder labels relate across 374 synthetic records.",
-    "합성 데이터 374건을 통해 수면 시간, 생활 습관, 수면 장애 유형이 어떻게 연결되는지 살펴보세요.",
-  );
+  inkHeader();
   $("views").innerHTML = ["scatter", "grid", "flow"]
     .map(
       (k, i) =>
@@ -183,9 +172,9 @@ function draw() {
 function scatter(data, w) {
   $("question").textContent = t("不同年龄的睡眠时长", "Sleep duration by age", "연령별 수면 시간");
   const sexes = gender.slice(1).filter((g) => data.some((r) => r[7] === g));
-  $("legend").innerHTML = sexes
-    .map((g) => "<span>" + bullet(sexColor(g)) + sexName(g) + "</span>")
-    .join("");
+  $("legend").innerHTML =
+    sexes.map((g) => "<span>" + bullet(sexColor(g)) + sexName(g) + "</span>").join("") +
+    `<span><i style="display:inline-block;width:20px;vertical-align:middle;margin-right:6px;border-top:2px dashed #1F4085"></i>${t("均值", "Mean", "평균")}</span>`;
   caption(
     t(
       "圆的面积代表记录数。点选圆点，查看相同年龄和睡眠时长的记录。",
@@ -209,7 +198,7 @@ function scatter(data, w) {
   const step = hi - lo > 20 ? (w < 490 ? 6 : 4) : w < 430 ? 3 : 2;
   for (let a = lo; a <= hi; a += step) out += label(X(a), base + 19, a);
   const y = Y(mean(data));
-  out += line(l, y, r + 6, y, "#ffda98", "5 5");
+  out += line(l, y, r + 6, y, "#1F4085", "6 4");
   const points = new Map();
   for (const row of data) {
     const key = [row[0], row[1]].join("-");
@@ -224,12 +213,12 @@ function scatter(data, w) {
       n = f + m,
       rad = (w < 450 ? 2.45 : 3.65) * Math.sqrt(n);
     const color = sexColor(f ? "Female" : "Male");
-    let shape = `<circle cx="${x}" cy="${y}" r="${rad}" fill="${color}" fill-opacity=".83"/>`;
+    let shape = `<circle cx="${x}" cy="${y}" r="${rad}" fill="${color}" fill-opacity=".87"/>`;
     if (f && m) {
       const angle = (2 * Math.PI * m) / n;
       shape += `<path d="M${x} ${y}v${-rad} A${rad} ${rad} 0 ${m / n > 0.5 ? 1 : 0} 1 ${x + rad * Math.sin(angle)} ${y - rad * Math.cos(angle)}Z" fill="${sexColor("Male")}"/>`;
     }
-    shape += `<circle class="mark" cx="${x}" cy="${y}" r="${rad}" stroke="${color}" stroke-width=".75" fill="none"/><circle cx="${x}" cy="${y}" r="${Math.max(rad, 6)}" fill="transparent"/>`;
+    shape += `<circle cx="${x}" cy="${y}" r="${rad}" stroke="#FAF5E9" stroke-width=".7" fill="none"/><circle class="mark" cx="${x}" cy="${y}" r="${rad + 1.5}" stroke="none" fill="none"/><circle cx="${x}" cy="${y}" r="${Math.max(rad, 6)}" fill="transparent"/>`;
     const bubble = group(
       key,
       t(`${a} 岁，${d} 小时，${n} 条`, `Age ${a}, ${d} h, ${n} records`, `${a}세, ${d}시간, ${n}건`),
@@ -317,8 +306,24 @@ function matrix(data, w) {
     "Correlations across seven measures",
     "일곱 가지 지표의 상관관계",
   );
+  // Use the same eleven ink swatches for both the key and the matrix.
+  const swatches = [
+    "#9F3B20",
+    "#B84C2A",
+    "#E9946D",
+    "#F2B593",
+    "#F5D4BA",
+    "#EFECDD",
+    "#D5DDEF",
+    "#A6BDE8",
+    "#7FA0D6",
+    "#4267AC",
+    "#2D53A1",
+  ];
   $("legend").innerHTML =
-    '<span>−1</span><span style="width:95px;height:9px;border-radius:9px;background:linear-gradient(90deg,#a492fa,#26324b,#f3be78)"></span><span>+1</span>';
+    '<span>−1</span><span style="display:flex;gap:1px">' +
+    swatches.map((c) => `<i style="width:9px;height:12px;background:${c}"></i>`).join("") +
+    "</span><span>+1</span>";
   caption(
     t(
       "点选色块查看 Pearson 相关系数。横纵轴顺序相同，横线表示数值没有变化，无法计算。",
@@ -377,13 +382,13 @@ function matrix(data, w) {
       const x = x0 + b * dx,
         v = pearson(data, a, b),
         k = a + "-" + b;
-      const color = v < 0 ? "#ab96ff" : "#f9bf78",
-        strength = v === null ? 0 : Math.abs(v);
-      const ink = strength > 0.66 ? "#101429" : "#f4f6ff";
+      const level = v === null ? 0 : Math.sign(v) * Math.round(Math.abs(v) * 5);
+      const color = v === null ? "#FAF5E9" : swatches[level + 5];
+      const ink = Math.abs(level) >= 4 ? "#FFFDF6" : "#102650";
       out += group(
         k,
         names[a] + " × " + names[b] + ": " + signed(v),
-        `<rect x="${x + 1.5}" y="${y + 1.5}" width="${dx - 3}" height="${dy - 3}" rx="5" fill="#25304a"/><rect class="mark" x="${x + 1.5}" y="${y + 1.5}" width="${dx - 3}" height="${dy - 3}" rx="5" fill="${color}" fill-opacity="${strength}" stroke="${key === k ? "#fff" : "none"}" stroke-width="2"/>` +
+        `<rect x="${x + 2}" y="${y + 2}" width="${dx - 4}" height="${dy - 4}" rx="3" fill="${color}"/><rect class="mark" x="${x + 0.5}" y="${y + 0.5}" width="${dx - 1}" height="${dy - 1}" rx="4" fill="none" stroke="${key === k ? "#102650" : "none"}" stroke-width="2"/>` +
           label(
             x + dx / 2,
             y + dy / 2 + 3.5,
@@ -391,11 +396,11 @@ function matrix(data, w) {
               ? "—"
               : a === b
                 ? "1"
-                : signed(v)
-                    .replace("+", "")
-                    .replace(/^([−]?)0\./, "$1."),
+                : slim
+                  ? signed(v).replace(/^([+−]?)0\./, "$1.")
+                  : signed(v),
             "middle",
-            `font-size:${dx < 38 ? 9 : dx < 51 ? 11 : 13}px;fill:${ink};font-weight:500`,
+            `font-size:${dx < 38 ? 9 : dx < 51 ? 11 : 13}px;fill:${ink};font-weight:600`,
           ),
       );
     }
@@ -452,7 +457,7 @@ function flow(data, w) {
   );
   const bmi = ["Normal", "Normal Weight", "Overweight", "Obese"],
     tags = ["None", "Insomnia", "Sleep Apnea"];
-  const palette = ["#89abff", "#efaaeb", "#65d7c9", "#ffc482"];
+  const palette = ["#2D53A1", "#C95832", "#6687A5", "#8D4327"];
   const name = (x) =>
     t(
       { None: "无特定障碍", Insomnia: "失眠", "Sleep Apnea": "睡眠呼吸暂停" }[x] || x,
@@ -485,8 +490,8 @@ function flow(data, w) {
         center = y + height / 2,
         pos = first ? L - 13 : R + 13;
       bars +=
-        `<rect x="${x}" y="${y}" width="7" height="${height}" rx="1" fill="${first ? palette[bmi.indexOf(n.k)] : "#c8bdf8"}"/>` +
-        label(pos, center - 2, name(n.k), anchor, `fill:#eaeefb;font-size:${slim ? 10 : 13}px`) +
+        `<rect x="${x}" y="${y}" width="7" height="${height}" rx="1" fill="${first ? palette[bmi.indexOf(n.k)] : "#1F4085"}"/>` +
+        label(pos, center - 2, name(n.k), anchor, `fill:#1F4085;font-size:${slim ? 10 : 13}px`) +
         label(pos, center + 13, fmt(n.val), anchor, slim ? "font-size:10px" : "");
       y += height + gap;
     }
@@ -576,7 +581,6 @@ window.addEventListener("hashchange", () => {
   lang = locale();
   en = lang === "en";
   init();
-  drawSky();
   if ($("story").open) story();
 });
 $("views").onclick = (e) => {
@@ -640,160 +644,10 @@ $("download").onclick = () => {
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 };
 
-// A deterministic, locally drawn night landscape. The artwork does not encode data.
-function drawSky() {
-  const canvas = $("sky"),
-    c = canvas.getContext("2d"),
-    w = canvas.clientWidth,
-    h = canvas.clientHeight;
-  const d = Math.min(2, window.devicePixelRatio || 1);
-  canvas.width = w * d;
-  canvas.height = h * d;
-  c.scale(d, d);
-  let seed = 123;
-  const rand = () => (seed = (1664525 * seed + 1013904223) >>> 0) / 4294967296;
-  const tiny = w < 600,
-    x = w * (tiny ? 0.817 : 0.756),
-    y = h * (tiny ? 0.347 : 0.42),
-    r = Math.min(h * 0.219, w * 0.09);
-  const fill = (color) => {
-    c.fillStyle = color;
-    c.fillRect(0, 0, w, h);
-  };
-  function glow(cx, cy, radius, a, b) {
-    const g = c.createRadialGradient(cx, cy, 0, cx, cy, radius);
-    g.addColorStop(0, a);
-    g.addColorStop(1, b);
-    fill(g);
-  }
-  function dot(x, y, r, color) {
-    c.fillStyle = color;
-    c.beginPath();
-    c.arc(x, y, r, 0, 2 * Math.PI);
-    c.fill();
-  }
-  function star(x, y, size, color) {
-    c.fillStyle = color;
-    c.beginPath();
-    c.moveTo(x, y - size);
-    for (let i = 0; i < 4; i++) {
-      let a = (i * Math.PI) / 2;
-      c.quadraticCurveTo(
-        x + Math.sin(a + 0.785) * size * 0.12,
-        y - Math.cos(a + 0.785) * size * 0.12,
-        x + Math.cos(a) * size,
-        y + Math.sin(a) * size,
-      );
-    }
-    c.fill();
-  }
-  fill("#0e1835");
-  glow(x, h * 1.05, h * 1.78, "#7779bc", "#34478b00");
-  glow(x, h * 0.93, h * 0.78, "#f5b9a5", "#c7a4d100");
-  glow(w * 0.98, h * 0.82, h * 1.15, "#535e9a", "#34447a00");
-  for (let i = 0; i < w * 0.78; i++)
-    dot(rand() * w, rand() * h, rand() ** 3 * 1.06 + 0.22, `rgba(227,232,255,${rand() * 0.7 + 0.1})`);
-  // Fine orbital lines, with a few fixed stars along each arc.
-  c.save();
-  c.translate(x, y);
-  c.rotate(-0.21);
-  for (const [rx, ry, alpha] of [
-    [5.2, 1.04, 0.32],
-    [3.95, 1.52, 0.17],
-    [2.48, 2.47, 0.21],
-  ]) {
-    c.beginPath();
-    c.ellipse(0, 0, rx * r, ry * r, 0, 0, Math.PI * 2);
-    c.strokeStyle = `rgba(255,228,187,${alpha})`;
-    c.lineWidth = 0.8;
-    c.stroke();
-    for (let i = 0; i < 9; i++) {
-      const a = rand() * 6.28;
-      dot(Math.cos(a) * rx * r, Math.sin(a) * ry * r, i % 3 === 0 ? 2.2 : 0.9, "#ffe2bc");
-    }
-  }
-  c.restore();
-  for (const [dx, dy, s] of [
-    [-2.1, -0.8, 6],
-    [2.8, -1.4, 8],
-    [1.78, 0.45, 4],
-    [-4.7, 0.64, 5],
-    [4.1, -0.22, 5],
-    [-1.3, -1.66, 3],
-  ])
-    star(x + dx * r, y + dy * r, s, "#ffe4ac");
-  glow(x, y, 2.25 * r, "#ffcb803e", "#ffce8b00");
-  // Cut a crescent from a textured warm disc on an isolated canvas.
-  const moon = document.createElement("canvas");
-  moon.width = moon.height = 440;
-  const m = moon.getContext("2d");
-  m.translate(220, 220);
-  m.beginPath();
-  m.arc(0, 0, 213, 0, 2 * Math.PI);
-  m.clip();
-  const g = m.createLinearGradient(0, -200, 0, 200);
-  g.addColorStop(0, "#fff6ce");
-  g.addColorStop(1, "#ffcf89");
-  m.fillStyle = g;
-  m.fillRect(-220, -220, 440, 440);
-  for (let i = 0; i < 8500; i++) {
-    m.beginPath();
-    m.fillStyle = rand() > 0.52 ? "#fffae526" : "#c8964d22";
-    m.arc(rand() * 440 - 220, rand() * 440 - 220, rand() ** 4 * 6 + 0.5, 0, Math.PI * 2);
-    m.fill();
-  }
-  m.globalCompositeOperation = "destination-out";
-  m.beginPath();
-  m.arc(86, -67, 204, 0, 2 * Math.PI);
-  m.fillStyle = "black";
-  m.fill();
-  c.shadowColor = "#ffdb8f91";
-  c.shadowBlur = r * 0.48;
-  c.drawImage(moon, x - r, y - r, 2 * r, 2 * r);
-  c.shadowBlur = 0;
-  star(x + r * 0.46, y - r * 0.25, r * 0.21, "#fff1c3");
-  star(x + r * 0.79, y + r * 0.04, r * 0.07, "#fff1c3");
-  // Layered mountain silhouettes with multi-scale ridge noise.
-  ["#555681", "#393f70", "#252f59", "#172347", "#0c1530"].forEach((color, i) => {
-    const noise = Array.from({ length: Math.ceil(w / 3) + 2 }, () => rand() - 0.5);
-    const f = (u, s) => {
-      const a = u / s,
-        k = Math.floor(a);
-      return noise[k] + (noise[k + 1] - noise[k]) * (a - k);
-    };
-    c.beginPath();
-    c.moveTo(0, h);
-    for (let u = 0; u <= w; u += 1) {
-      const b =
-        0.67 +
-        i * 0.068 +
-        0.048 * Math.sin(u / 69 + 3 * i) +
-        0.11 * Math.cos((u - x) / 127 + i * 0.51) +
-        f(u, 65) * 0.17 +
-        f(u, 19) * 0.075 +
-        f(u, 7) * 0.031 +
-        f(u, 3) * 0.013;
-      c.lineTo(u, b * h);
-    }
-    c.lineTo(w, h);
-    c.fillStyle = color;
-    c.fill();
-  });
-  const fade = c.createLinearGradient(0, 0, w, 0);
-  fade.addColorStop(0, "#0b1227fe");
-  fade.addColorStop(0.28, "#0b1227dd");
-  fade.addColorStop(tiny ? 0.79 : 0.66, "#0b122700");
-  fill(fade);
-  const floor = c.createLinearGradient(0, h * 0.75, 0, h);
-  floor.addColorStop(0, "#090f2000");
-  floor.addColorStop(1, "#090f20");
-  fill(floor);
-}
 let timer;
 window.addEventListener("resize", () => {
   clearTimeout(timer);
   timer = setTimeout(() => {
-    drawSky();
     if (!inDiary()) draw();
   }, 90);
 });

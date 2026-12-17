@@ -83,9 +83,11 @@ def render(template, style, app, rows, archive):
 def build(root=ROOT):
     rows, archive = load_data(root)
     src = root / "src"
-    scripts = ["app.js", "personal-data.js", "apple.js", "diary.js"]
+    scripts = ["app.js", "ink.js", "personal-data.js", "apple.js", "diary.js"]
     page = render(
-        (src / "index.html").read_text(encoding="utf-8"),
+        (src / "index.html").read_text(encoding="utf-8").replace(
+            "__OTTER__", (src / "otter.svg").read_text(encoding="utf-8")
+        ),
         (src / "style.css").read_text(encoding="utf-8"),
         "\n".join((src / name).read_text(encoding="utf-8") for name in scripts),
         rows, archive,
