@@ -1,0 +1,18 @@
+# 版本记录 · Version history
+
+## 2026-12-17 · Sleep Atlas
+
+[中文](https://maria0413.github.io/DreamCatcher-Holo-sleep_health/#zh) · [English](https://maria0413.github.io/DreamCatcher-Holo-sleep_health/#en) · [한국어](https://maria0413.github.io/DreamCatcher-Holo-sleep_health/#ko) · GitHub Pages (`gh-pages`)
+
+- **交互版**　新增中、英、韩三语 Web 应用。年龄与性别筛选联动气泡图、Pearson 相关矩阵与桑基图，可导出当前分组。项目历程内嵌原始散点图。
+- **统计口径**　相同坐标按条数聚合，矩阵保留固定顺序。桑基图默认按记录数加权，保留累计小时选项以复查旧口径。
+- **复现与验证**　补入合成示例 CSV，核对文件哈希与旧输出的 374 组三字段记录。添加 Python 构建与测试、可选 Chrome 交互测试。保留原代码、截图和 [README 原文](docs/README-2023.md)。
+- **English**　Added a trilingual offline explorer, shared filters, count-scaled bubbles, a fixed-order correlation matrix and a choice of record counts or total hours for Sankey flows. Added a verified data snapshot, a Python build and automated checks. Preserved the 2023 files.
+
+- **한국어**　중국어·영어·한국어로 사용할 수 있는 웹 앱을 추가했습니다. 세 차트에 공통 필터를 적용하고 연결선의 단위를 바꿀 수 있습니다. 2023년 원본과 새 데이터의 세 항목을 374개 행에 걸쳐 대조했습니다.
+
+## 2023-11-24 · Dream state analysis tool
+
+[原始提交 60d72b6](https://github.com/Maria0413/DreamCatcher-Holo-sleep_health/commit/60d72b6c690f970f77fdfe77021f360202af6438) 收录了 Jupyter Notebook、三张图和英文项目说明。当时的仓库没有附上原始 CSV。日期依据提交记录。
+
+The initial commit contains the notebook, three JPGs and a project description. Its input CSV was absent. The date reflects the commit date.

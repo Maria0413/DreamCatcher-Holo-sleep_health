@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>睡眠图谱 · DreamCatcher Holo</title>
+<style>__STYLE__</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="brand">
+      <svg width="35" height="35" viewBox="0 0 40 40" fill="none" stroke="currentColor" aria-hidden="true">
+        <circle cx="20" cy="20" r="14"/><ellipse cx="20" cy="20" rx="20" ry="6" transform="rotate(-34 20 20)"/>
+        <path d="M20 9 Q21 19 28 20 Q21 21 20 31 Q19 21 12 20 Q19 19 20 9" fill="currentColor" stroke="none"/>
+        <circle cx="32" cy="8" r="2" stroke="none" fill="currentColor"/>
+      </svg>
+      <span>DreamCatcher <i>Holo</i></span>
+    </div>
+    <nav><button id="history"></button><span class="divider"></span><select id="lang" aria-label="选择语言"><option value="zh" lang="zh-Hans">中文</option><option value="en" lang="en">English</option><option value="ko" lang="ko">한국어</option></select></nav>
+  </div>
+</header>
+<main>
+  <section id="hero">
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <div class="wrap intro">
+      <div class="kicker"><span></span> <b id="kicker"></b></div>
+      <h1 id="title"></h1>
+      <p id="lead"></p>
+    </div>
+  </section>
+  <section class="wrap" id="explore">
+    <div class="controls">
+      <div id="views"></div>
+      <div class="filters"><div class="select"><select id="age"></select></div><div class="select"><select id="sex"></select></div><button id="reset"></button></div>
+    </div>
+    <div class="panel">
+      <div class="visual">
+        <div class="top"><h2 id="question"></h2><div id="legend"></div></div>
+        <div id="plot"></div>
+        <div class="caption" id="hint"></div>
+      </div>
+      <aside id="detail" aria-live="polite"></aside>
+    </div>
+    <div class="below">
+      <span id="scope"></span>
+      <button id="download"></button>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><span>Maria &nbsp; · &nbsp; 2023 — 2026</span><a href="https://www.kaggle.com/datasets/uom190346a/sleep-health-and-lifestyle-dataset/versions/2" rel="noreferrer" target="_blank" id="source"></a></footer>
+<dialog id="story" aria-labelledby="storyTitle">
+  <div class="closebar"><button id="close">×</button></div>
+  <article id="storyText"></article>
+  <noscript>请启用 JavaScript。Please enable JavaScript. 자바스크립트를 활성화해 주세요.</noscript>
+</dialog>
+<noscript>请启用 JavaScript。Please enable JavaScript. 자바스크립트를 활성화해 주세요.</noscript>
+<script>
+const rows = __ROWS__;
+const archiveImage = "data:image/png;base64,__ARCHIVE__";
+__APP__
+</script>
+</body>
+</html>
