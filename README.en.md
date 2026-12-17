@@ -4,6 +4,17 @@
 
 [中文](README.md) · [한국어](README.ko.md) · [Original 2023 README](docs/README-2023.md) · [Version history](CHANGELOG.md) · [Mobile view](docs/mobile-en.png)
 
+## [My sleep · Import your records](https://maria0413.github.io/DreamCatcher-Holo-sleep_health/#en-my)
+
+1. Look up Sleep in Health on iPhone and check for time asleep. [Apple Watch](https://support.apple.com/en-us/108906) can track it, or enter a wake date and duration manually. Clock-only entries are labelled estimates.
+2. In Health, tap your profile → [Export All Health Data](https://support.apple.com/guide/iphone/iph5ede58c3d/ios) → Save to Files → On My iPhone. Keep this sensitive archive private. Choose the ZIP in My sleep, or extract its main non-CDA XML first. Check the source, date range and replacement count before importing. There is no background sync.
+3. Review the mean, median, minimum and maximum for 7, 14 or 30 days ending on the latest wake date. Weekly change compares the two latest seven-day windows with at least three recorded days each. Estimates are included and marked. Missing dates are excluded. Imports replace overlapping dates.
+4. The app uses page memory only, with no uploads or automatic saving. Export a CSV before closing or refreshing, or before the phone unloads the tab. Keep downloaded files private. [Mobile entry](docs/diary-start.png) · [Synthetic diary demo](docs/diary-demo.png)
+
+Choose one Apple source. Sleep overlaps are merged and awake intervals subtracted. Time in bed alone is ignored. Sleep segments separated by up to 90 minutes are grouped by final wake date without counting gaps. Daily totals include naps. Clock times refer to the longest session. Results may differ from Health. CSV accepts `sleep_date,sleep_minutes`, one wake date per row, e.g. `2025-03-02,450`.
+
+## Sample atlas
+
 Sleep Atlas is an interactive web app for exploring sleep duration, daily habits and sleep disorder labels in 374 synthetic records. Filter three charts by age and gender, then export the selected records as CSV.
 
 **Why do 374 records occupy just 103 positions on a scatterplot?** Records with the same age and sleep duration share a coordinate. Sleep Atlas turns each coordinate into a selectable bubble, revealing the observations hidden beneath a single dot.
@@ -34,7 +45,7 @@ Laksika Tharmalingam’s [Sleep Health and Lifestyle Dataset v2](https://www.kag
 - The original repository omitted its CSV. All 374 BMI categories, disorder labels and durations match the archived Sankey output row by row. Other fields come from v2 and cannot be fully checked against the original file.
 - Normal and Normal Weight remain separate labels. The new edition preserves the CSV label None. The old notebook also replaced missing labels with None, so the archived links alone cannot identify previously missing values.
 - All 96 records aged 50–59 are labelled female. An empty filter result describes sample coverage. The synthetic records do not support clinical conclusions.
-- This is an offline visualization. The project does not collect sleep data, integrate devices or implement a treemap. User outcomes have not been evaluated.
+- There is no automatic tracking, live device sync or treemap. User outcomes have not been evaluated.
 
 ## Rebuild
 
@@ -46,3 +57,12 @@ python3 -m unittest discover -s tests -v
 ```
 
 The [standard-library build](build.py) checks two SHA-256 hashes and all 374 ordered triples before writing index.html. It reads saved outputs without running the old notebook. With Node.js, Playwright and Chrome installed, run `node tests/browser.cjs` for [browser checks](tests/browser.cjs) covering five widths, three languages, twelve filter combinations, both flow units, keyboard selection and CSV export.
+
+
+Diary tests use synthetic fixtures only. Node.js 22+ · Chrome · Playwright
+
+```sh
+node tests/apple.cjs
+node tests/personal-data.cjs
+node tests/diary.cjs
+```

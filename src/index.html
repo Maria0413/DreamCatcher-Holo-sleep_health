@@ -2,6 +2,8 @@
 <html lang="zh-Hans">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>睡眠图谱 · DreamCatcher Holo</title>
@@ -28,7 +30,18 @@
       <div class="kicker"><span></span> <b id="kicker"></b></div>
       <h1 id="title"></h1>
       <p id="lead"></p>
+      <div id="modes"><button id="demoMode"></button><button id="myMode"></button></div>
     </div>
+  </section>
+  <section class="wrap" id="personal" hidden>
+    <div id="privacy"></div>
+    <div id="report"></div>
+    <div class="entryGrid">
+      <section class="entry" id="importer"></section>
+      <section class="entry" id="manual"></section>
+    </div>
+    <div id="help"></div>
+    <div id="log"></div>
   </section>
   <section class="wrap" id="explore">
     <div class="controls">

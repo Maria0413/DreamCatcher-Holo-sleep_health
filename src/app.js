@@ -14,7 +14,9 @@ const icons = {
 const icon = (name) =>
   `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">${icons[name]}</svg>`;
 const locale = () =>
-  ["ko", "en", "zh"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "zh";
+  ["ko", "en", "zh"].includes(location.hash.slice(1).split("-")[0])
+    ? location.hash.slice(1).split("-")[0]
+    : "zh";
 let lang = locale(),
   en = lang === "en",
   view = 0,
@@ -118,7 +120,8 @@ function init() {
   $("download").innerHTML =
     icon("down") + t("导出筛选数据 CSV", "Export filtered CSV", "선택한 데이터 다운로드 (CSV)");
   $("close").setAttribute("aria-label", t("关闭", "Close", "닫기"));
-  draw();
+  renderMode();
+  if (!inDiary()) draw();
 }
 function draw() {
   const data = filtered(),
@@ -556,7 +559,7 @@ function story() {
   <p>${t("旧桑基图把睡眠时长相加，时长较长的记录占据更宽的连线。新版默认让每条记录占同样的宽度，并保留旧算法供对照。", "The original Sankey summed sleep hours, giving longer durations more width. The new default counts each record equally and keeps the original weighting for comparison.", "기존 생키 다이어그램은 수면 시간을 합산해 오래 잔 기록이 띠의 폭에 더 크게 반영됐습니다. 새 버전은 기본적으로 기록마다 같은 가중치를 부여하고, 기존 방식도 함께 제공해 비교할 수 있습니다.")}</p>
   <h3>${t("数据从哪里来？", "Where did the data come from?", "데이터는 어디에서 왔나요?")}</h3>
   <p>${t("原仓库没有附 CSV。新版补入 Laksika Tharmalingam 的合成示例数据（CC0）。全部 374 条记录的 BMI 分类、睡眠障碍标签和时长均与旧图保存的明细逐行吻合。其他字段取自补入的 CSV，无法逐行核验。", "The original repository omitted its CSV. A synthetic dataset by Laksika Tharmalingam (CC0) supplies the new edition. BMI category, disorder label and duration match the archived Sankey for all 374 rows. The remaining fields come from the replacement CSV and cannot be fully verified against the original.", "원본 저장소에는 CSV 파일이 없어 Laksika Tharmalingam이 공개한 합성 데이터(CC0)를 사용했습니다. 374건 모두 BMI 분류, 수면 장애 유형, 수면 시간이 원본 차트에 저장된 값과 행별로 일치했습니다. 나머지 항목은 새로 확보한 CSV에서 가져왔으며 원본과 전부 대조할 수는 없었습니다.")}</p>
-  <p>${t("这是离线可视化作品，未接入睡眠监测设备。合成数据中的关系不能用来推断个人健康状况。2026 年版的开发与测试由 Codex 辅助完成。", "This offline visualization has no device connection. Synthetic associations cannot describe an individual’s health. Codex assisted with the 2026 implementation and testing.", "이 웹 앱은 오프라인에서도 작동하며 수면 측정 기기와 연결되지 않습니다. 합성 데이터에서 관찰한 관계로 개인의 건강 상태를 판단할 수 없습니다. 2026년 버전의 개발과 테스트에는 Codex를 활용했습니다.")}</p>
+  <p>${t("「我的睡眠」支持本机导入 Apple 健康文件、CSV 和手填记录。个人趋势与示例分开计算，不自动同步设备。合成数据中的关系不能用来推断个人健康状况。2026 年版的开发与测试由 Codex 辅助完成。", "My sleep processes Apple Health exports, CSV and manual entries locally, separately from the sample. It does not sync with devices. Synthetic associations cannot describe an individual’s health. Codex assisted with the 2026 implementation and testing.", "내 수면에서는 Apple 건강 내보내기 파일, CSV 및 직접 입력한 기록을 기기에서 처리합니다. 예시와 분리하여 계산하고 기기와 자동 동기화하지 않습니다. 합성 데이터에서 관찰한 관계로 개인의 건강 상태를 판단할 수 없습니다. 2026년 버전의 개발과 테스트에는 Codex를 활용했습니다.")}</p>
   <p><a target="_blank" rel="noreferrer" href="https://github.com/Maria0413/DreamCatcher-Holo-sleep_health/tree/60d72b6c690f970f77fdfe77021f360202af6438">${t("查看 2023 年原始提交", "View the 2023 commit", "2023년 원본 커밋 보기")} ↗</a></p>`;
   $("story").showModal();
   $("story").scrollTop = 0;
@@ -567,7 +570,7 @@ $("story").onclick = (e) => {
   if (e.target === $("story")) $("story").close();
 };
 $("lang").onchange = () => {
-  location.hash = $("lang").value;
+  location.hash = $("lang").value + (inDiary() ? "-my" : "");
 };
 window.addEventListener("hashchange", () => {
   lang = locale();
@@ -786,13 +789,11 @@ function drawSky() {
   floor.addColorStop(1, "#090f20");
   fill(floor);
 }
-init();
-drawSky();
 let timer;
 window.addEventListener("resize", () => {
   clearTimeout(timer);
   timer = setTimeout(() => {
     drawSky();
-    draw();
+    if (!inDiary()) draw();
   }, 90);
 });

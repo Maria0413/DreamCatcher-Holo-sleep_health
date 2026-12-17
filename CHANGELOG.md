@@ -1,5 +1,13 @@
 # 版本记录 · Version history
 
+## 2026-12-17 · My Sleep
+
+[我的睡眠](https://maria0413.github.io/DreamCatcher-Holo-sleep_health/#zh-my) · [My sleep](https://maria0413.github.io/DreamCatcher-Holo-sleep_health/#en-my) · [내 수면](https://maria0413.github.io/DreamCatcher-Holo-sleep_health/#ko-my)
+
+- 新增 Apple 健康 ZIP/XML、CSV 和手填入口。按醒来日汇总，显示 7、14、30 天趋势和两周均值差。记录保存在当前页面内存中，可导出 CSV。合成数据与个人记录分开。
+- Added local Apple Health ZIP/XML and CSV import, manual logs, daily trends, two-week comparisons and CSV backup. Personal data stays in page memory.
+- Apple 건강 ZIP/XML 및 CSV 가져오기, 직접 입력, 일별 추이, 2주 비교와 CSV 저장을 추가했습니다. 개인 데이터는 현재 페이지 메모리에서 처리합니다.
+
 ## 2026-12-17 · Sleep Atlas
 
 [中文](https://maria0413.github.io/DreamCatcher-Holo-sleep_health/#zh) · [English](https://maria0413.github.io/DreamCatcher-Holo-sleep_health/#en) · [한국어](https://maria0413.github.io/DreamCatcher-Holo-sleep_health/#ko) · GitHub Pages (`gh-pages`)

@@ -4,6 +4,17 @@
 
 [中文](README.md) · [English](README.en.md) · [2023년 첫 README](docs/README-2023.md) · [변경 이력](CHANGELOG.md) · [모바일 화면](docs/mobile-ko.png)
 
+## [내 수면 · 개인 기록 가져오기](https://maria0413.github.io/DreamCatcher-Holo-sleep_health/#ko-my)
+
+1. iPhone 건강 앱에서 ‘수면’을 검색해 실제 수면 시간을 확인하세요. [Apple Watch](https://support.apple.com/ko-kr/108906)로 측정하거나 기상일과 수면 시간을 직접 입력할 수 있습니다. 시각만 입력하면 추정치로 표시됩니다.
+2. 건강 앱의 프로필 → [모든 건강 데이터 내보내기](https://support.apple.com/ko-kr/guide/iphone/iph5ede58c3d/ios) → 파일에 저장 → 나의 iPhone을 선택하세요. 민감한 정보가 포함된 파일이므로 공유하지 마세요. ‘내 수면’에서 ZIP 또는 압축을 푼 기본 XML(CDA 제외)을 선택하고 출처, 날짜, 교체 건수를 확인한 후 가져오세요. 자동 동기화되지 않습니다.
+3. 마지막 기상일 기준 7일, 14일, 30일의 평균, 중앙값, 최단 및 최장 수면 시간을 확인하세요. 최근 7일과 직전 7일에 각각 기록이 3일 이상일 때만 평균 차이를 계산합니다. 추정치는 표시 후 포함하며 기록이 없는 날은 제외합니다. 같은 날짜는 새 기록으로 교체합니다.
+4. 현재 페이지의 메모리에서만 처리하고 업로드하거나 자동 저장하지 않습니다. 페이지를 닫거나 새로고침하기 전, 또는 휴대폰에서 페이지가 종료되기 전에 CSV로 저장하세요. [모바일 화면](docs/diary-start.png) · [합성 기록 분석 예시](docs/diary-demo.png)
+
+Apple 출처는 하나만 선택합니다. 중복 수면은 합치고 깨어 있던 시간은 뺍니다. 침대에만 있던 시간은 제외합니다. 간격이 90분 이하인 구간은 마지막 기상일로 묶되 공백은 합산하지 않습니다. 낮잠은 포함하며 시각은 가장 긴 구간을 표시하므로 건강 앱과 차이가 날 수 있습니다. CSV는 `sleep_date,sleep_minutes` 열에 하루 한 줄씩 입력합니다. 예: `2025-03-02,450`.
+
+## 예시 데이터
+
 **수면 기록이 374건인데 산점도에는 왜 점이 103개만 보일까요?** 나이와 수면 시간이 같으면 여러 기록이 한 점에 겹치기 때문입니다. 수면 지도는 각 점을 선택해 그 안에 몇 건의 기록이 있는지 확인하고, 연령대와 성별에 따라 수면 패턴을 비교할 수 있는 웹 앱입니다.
 
 ![수면 지도 한국어 화면에서 연령별 수면 시간과 각 좌표의 기록 수를 보여 주는 버블 차트](docs/atlas-ko.png)
@@ -47,3 +58,12 @@ python3 -m unittest discover -s tests -v
 [빌드 스크립트](build.py)는 노트북과 CSV의 SHA-256 해시를 확인하고 374개 행의 순서와 세 항목의 값을 대조한 뒤 독립 실행형 `index.html`을 생성합니다. 기존 노트북의 코드를 실행하지 않고 저장된 출력값을 읽습니다.
 
 Node.js, Playwright, Chrome이 설치돼 있으면 `node tests/browser.cjs`로 [브라우저 테스트](tests/browser.cjs)를 실행할 수 있습니다. 화면 너비 5종, 언어 전환, 필터 조합 12가지, 연결선 단위 전환, 키보드 선택, CSV 다운로드를 확인합니다.
+
+
+개인 기록 기능은 합성 파일로만 테스트했습니다. Node.js 22+ · Chrome · Playwright
+
+```sh
+node tests/apple.cjs
+node tests/personal-data.cjs
+node tests/diary.cjs
+```

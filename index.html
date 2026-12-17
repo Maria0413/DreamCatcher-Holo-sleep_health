@@ -2,6 +2,8 @@
 <html lang="zh-Hans">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>睡眠图谱 · DreamCatcher Holo</title>
@@ -806,6 +808,346 @@ article figcaption {
     font-size: 11px;
   }
 }
+
+/* Two independent workspaces: the public sample and the private diary. */
+[hidden] {
+  display: none !important;
+}
+#modes,
+.entryTitle,
+.actions,
+#privacy,
+.dayRow {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+#modes {
+  align-self: flex-start;
+  border: 1px solid #46516d;
+  padding: 4px;
+  background: #0e162bc9;
+  border-radius: 24px;
+  margin-top: 18px;
+  gap: 3px;
+}
+#modes button {
+  border-radius: 20px;
+  padding: 7px 18px;
+  font-size: 14px;
+  color: #dce5fb;
+}
+#modes button[aria-pressed="true"],
+.primary {
+  background: var(--gold);
+  color: #192136;
+  font-weight: 550;
+}
+#modes button[aria-pressed="false"]:hover {
+  background: #374159;
+}
+#personal {
+  padding-bottom: 34px;
+}
+#privacy {
+  color: #c7d3ec;
+  margin: 13px 0 22px;
+  font-size: 14px;
+  gap: 10px;
+}
+#privacy svg {
+  width: 18px;
+  height: 18px;
+  color: var(--gold);
+  flex: none;
+}
+.entryGrid,
+.metrics,
+.times {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.entry,
+#report:not(:empty),
+#log:not(:empty),
+#help {
+  background: linear-gradient(120deg, #141e38, #10182d);
+  border: 1px solid #2b3652;
+  padding: 26px;
+  border-radius: 18px;
+  min-width: 0;
+}
+.entryTitle {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.entryTitle small {
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: 1px;
+}
+#importer {
+  grid-column: 1;
+  grid-row: 1;
+}
+#manual {
+  grid-column: 2;
+  grid-row: 1;
+}
+.entry ol {
+  padding-left: 21px;
+  margin: 20px 0 22px;
+  color: #dce5fd;
+  line-height: 1.75;
+}
+.entry li + li {
+  margin-top: 8px;
+}
+.entry li::marker {
+  color: var(--gold);
+}
+.entry label {
+  display: block;
+  min-width: 0;
+  margin-top: 13px;
+  font-size: 13px;
+  color: #c1cde4;
+}
+.entry input,
+.entry select {
+  display: block;
+  appearance: auto;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: 42px;
+  border-radius: 9px;
+  margin-top: 4px;
+  padding: 6px 10px;
+  line-height: 1.35;
+  font-family: inherit;
+  font-size: 16px;
+  color: #f5f8ff;
+  background: #0a1329;
+  border: 1px solid #3b4965;
+}
+.entry input::placeholder {
+  color: #94a5c2;
+}
+#personal .actions {
+  flex-wrap: wrap;
+  gap: 14px 22px;
+}
+#personal button {
+  min-height: 34px;
+  font-size: 14px;
+}
+#personal .toggle button {
+  min-height: 26px;
+  font-size: 13px;
+}
+#personal .primary {
+  min-height: 42px;
+  padding: 7px 17px;
+  border-radius: 10px;
+}
+#personal .primary:hover {
+  background: #ffe8c5;
+  color: #0a1126;
+}
+#night .primary {
+  margin-top: 18px;
+  width: 100%;
+}
+.muted,
+.rangeNote,
+#help p {
+  color: var(--dim);
+  line-height: 1.65;
+  font-size: 14px;
+  margin: 13px 0 0;
+}
+#stage:not(:empty),
+#manualError:not(:empty) {
+  margin-top: 14px;
+  color: var(--gold);
+  overflow-wrap: anywhere;
+}
+#stage label,
+#stage p {
+  margin: 8px 0 14px;
+}
+#help,
+#log:not(:empty) {
+  margin-top: 18px;
+}
+#help {
+  padding: 18px 26px;
+}
+#help summary {
+  cursor: pointer;
+  color: var(--gold);
+}
+#report:not(:empty) {
+  scroll-margin: 20px;
+  margin-bottom: 19px;
+}
+.metrics {
+  grid-template-columns: repeat(4, 1fr);
+  margin: 22px 0 14px;
+}
+.metrics small {
+  color: #bfcae2;
+}
+.metrics strong {
+  display: block;
+  margin-top: 4px;
+  font-size: clamp(18px, 2vw, 28px);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+.metrics div:first-child strong,
+#readout {
+  color: var(--gold);
+}
+.trend {
+  display: flex;
+  height: 185px;
+  gap: 14px;
+  margin: 26px 12px 35px 0;
+}
+.scale {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin: -8px 0;
+}
+.bars {
+  flex: 1;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--days), minmax(0, 1fr));
+  background: linear-gradient(to bottom, #303c59 1px, transparent 1px);
+  background-size: 100% 50%;
+  border-bottom: 1px solid #343f5b;
+}
+.bars button {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+}
+.bars i {
+  display: block;
+  width: 64%;
+  max-width: 46px;
+  border-radius: 7px 7px 0 0;
+  min-height: 2px;
+  background: linear-gradient(#baa5ff, #605fbc);
+}
+.bars .est {
+  background: linear-gradient(#85deed, #3d8999);
+}
+.bars .missing {
+  background: #617293;
+}
+.bars button:is(:hover, [aria-pressed="true"]) i {
+  background: var(--gold);
+}
+.bars span,
+.scale {
+  color: #a9b9d9;
+  font-size: 12px;
+}
+.bars span {
+  position: absolute;
+  top: calc(100% + 7px);
+}
+#readout {
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+  min-height: 25px;
+}
+.compare {
+  border-block: 1px solid var(--line);
+  margin: 15px 0 18px;
+  padding: 15px 0;
+}
+.compare .muted {
+  margin-top: 5px;
+}
+.dayRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr auto;
+  gap: 8px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.dayRow b {
+  font-weight: 550;
+}
+.dayRow span:nth-child(3),
+.dayRow button,
+#clearAll {
+  color: var(--dim);
+}
+@media (max-width: 830px) {
+  .entryGrid {
+    grid-template-columns: 1fr;
+  }
+  #manual {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .entry,
+  #report:not(:empty),
+  #log:not(:empty),
+  #help {
+    padding: 16px;
+  }
+  #privacy,
+  .entry ol,
+  .muted,
+  .rangeNote,
+  #help p,
+  .compare,
+  #readout {
+    font-size: 13px;
+  }
+  .intro {
+    padding: 26px 0 24px;
+  }
+  #modes button {
+    font-size: 13px;
+    padding: 7px 14px;
+  }
+  .bars span,
+  .scale {
+    font-size: 10px;
+  }
+  .trend {
+    gap: 8px;
+    height: 148px;
+  }
+  .dayRow {
+    font-size: 12px;
+    grid-template-columns: 1.2fr 1fr 0.8fr auto;
+    gap: 5px;
+  }
+  .dayRow button {
+    font-size: 12px !important;
+  }
+}
 </style>
 </head>
 <body>
@@ -829,7 +1171,18 @@ article figcaption {
       <div class="kicker"><span></span> <b id="kicker"></b></div>
       <h1 id="title"></h1>
       <p id="lead"></p>
+      <div id="modes"><button id="demoMode"></button><button id="myMode"></button></div>
     </div>
+  </section>
+  <section class="wrap" id="personal" hidden>
+    <div id="privacy"></div>
+    <div id="report"></div>
+    <div class="entryGrid">
+      <section class="entry" id="importer"></section>
+      <section class="entry" id="manual"></section>
+    </div>
+    <div id="help"></div>
+    <div id="log"></div>
   </section>
   <section class="wrap" id="explore">
     <div class="controls">
@@ -876,7 +1229,9 @@ const icons = {
 const icon = (name) =>
   `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">${icons[name]}</svg>`;
 const locale = () =>
-  ["ko", "en", "zh"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "zh";
+  ["ko", "en", "zh"].includes(location.hash.slice(1).split("-")[0])
+    ? location.hash.slice(1).split("-")[0]
+    : "zh";
 let lang = locale(),
   en = lang === "en",
   view = 0,
@@ -980,7 +1335,8 @@ function init() {
   $("download").innerHTML =
     icon("down") + t("导出筛选数据 CSV", "Export filtered CSV", "선택한 데이터 다운로드 (CSV)");
   $("close").setAttribute("aria-label", t("关闭", "Close", "닫기"));
-  draw();
+  renderMode();
+  if (!inDiary()) draw();
 }
 function draw() {
   const data = filtered(),
@@ -1418,7 +1774,7 @@ function story() {
   <p>${t("旧桑基图把睡眠时长相加，时长较长的记录占据更宽的连线。新版默认让每条记录占同样的宽度，并保留旧算法供对照。", "The original Sankey summed sleep hours, giving longer durations more width. The new default counts each record equally and keeps the original weighting for comparison.", "기존 생키 다이어그램은 수면 시간을 합산해 오래 잔 기록이 띠의 폭에 더 크게 반영됐습니다. 새 버전은 기본적으로 기록마다 같은 가중치를 부여하고, 기존 방식도 함께 제공해 비교할 수 있습니다.")}</p>
   <h3>${t("数据从哪里来？", "Where did the data come from?", "데이터는 어디에서 왔나요?")}</h3>
   <p>${t("原仓库没有附 CSV。新版补入 Laksika Tharmalingam 的合成示例数据（CC0）。全部 374 条记录的 BMI 分类、睡眠障碍标签和时长均与旧图保存的明细逐行吻合。其他字段取自补入的 CSV，无法逐行核验。", "The original repository omitted its CSV. A synthetic dataset by Laksika Tharmalingam (CC0) supplies the new edition. BMI category, disorder label and duration match the archived Sankey for all 374 rows. The remaining fields come from the replacement CSV and cannot be fully verified against the original.", "원본 저장소에는 CSV 파일이 없어 Laksika Tharmalingam이 공개한 합성 데이터(CC0)를 사용했습니다. 374건 모두 BMI 분류, 수면 장애 유형, 수면 시간이 원본 차트에 저장된 값과 행별로 일치했습니다. 나머지 항목은 새로 확보한 CSV에서 가져왔으며 원본과 전부 대조할 수는 없었습니다.")}</p>
-  <p>${t("这是离线可视化作品，未接入睡眠监测设备。合成数据中的关系不能用来推断个人健康状况。2026 年版的开发与测试由 Codex 辅助完成。", "This offline visualization has no device connection. Synthetic associations cannot describe an individual’s health. Codex assisted with the 2026 implementation and testing.", "이 웹 앱은 오프라인에서도 작동하며 수면 측정 기기와 연결되지 않습니다. 합성 데이터에서 관찰한 관계로 개인의 건강 상태를 판단할 수 없습니다. 2026년 버전의 개발과 테스트에는 Codex를 활용했습니다.")}</p>
+  <p>${t("「我的睡眠」支持本机导入 Apple 健康文件、CSV 和手填记录。个人趋势与示例分开计算，不自动同步设备。合成数据中的关系不能用来推断个人健康状况。2026 年版的开发与测试由 Codex 辅助完成。", "My sleep processes Apple Health exports, CSV and manual entries locally, separately from the sample. It does not sync with devices. Synthetic associations cannot describe an individual’s health. Codex assisted with the 2026 implementation and testing.", "내 수면에서는 Apple 건강 내보내기 파일, CSV 및 직접 입력한 기록을 기기에서 처리합니다. 예시와 분리하여 계산하고 기기와 자동 동기화하지 않습니다. 합성 데이터에서 관찰한 관계로 개인의 건강 상태를 판단할 수 없습니다. 2026년 버전의 개발과 테스트에는 Codex를 활용했습니다.")}</p>
   <p><a target="_blank" rel="noreferrer" href="https://github.com/Maria0413/DreamCatcher-Holo-sleep_health/tree/60d72b6c690f970f77fdfe77021f360202af6438">${t("查看 2023 年原始提交", "View the 2023 commit", "2023년 원본 커밋 보기")} ↗</a></p>`;
   $("story").showModal();
   $("story").scrollTop = 0;
@@ -1429,7 +1785,7 @@ $("story").onclick = (e) => {
   if (e.target === $("story")) $("story").close();
 };
 $("lang").onchange = () => {
-  location.hash = $("lang").value;
+  location.hash = $("lang").value + (inDiary() ? "-my" : "");
 };
 window.addEventListener("hashchange", () => {
   lang = locale();
@@ -1648,16 +2004,992 @@ function drawSky() {
   floor.addColorStop(1, "#090f20");
   fill(floor);
 }
-init();
-drawSky();
 let timer;
 window.addEventListener("resize", () => {
   clearTimeout(timer);
   timer = setTimeout(() => {
     drawSky();
-    draw();
+    if (!inDiary()) draw();
   }, 90);
 });
+
+"use strict";
+
+// One record per wake-up date. Only validated fields leave the parser, never
+// source-file notes, identifiers, formulas, or untrusted column names.
+function parseSleepCSV(text) {
+  function fail(code, line) {
+    const error = new Error(code);
+    if (line !== undefined) error.line = line;
+    throw error;
+  }
+  if (typeof text !== "string" || /[\0\uFFFD]/.test(text)) fail("invalid");
+  text = text.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
+  if (!text.trim()) fail("empty");
+
+  // Excel may use a semicolon or tab. The first unquoted separator in the
+  // header establishes the dialect. Keep physical line numbers for errors.
+  function* csvRows() {
+    let separator,
+      line = 1,
+      start = 1,
+      fields = [],
+      value = "",
+      quoted = false,
+      closed = false;
+    for (let i = 0; i <= text.length; i++) {
+      const c = i === text.length ? "\n" : text[i];
+      if (quoted) {
+        if (c === '"') {
+          if (text[i + 1] === '"') {
+            value += '"';
+            i++;
+          } else {
+            quoted = false;
+            closed = true;
+          }
+        } else {
+          if (c === "\n") line++;
+          value += c;
+        }
+        continue;
+      }
+      if (!separator && ",;\t".includes(c)) separator = c;
+      if (c === separator || c === "\n") {
+        fields.push(value.trim());
+        value = "";
+        closed = false;
+        if (c === "\n") {
+          if (fields.length > 1 || fields[0]) yield { fields, start };
+          fields = [];
+          start = ++line;
+        }
+      } else if (c === '"' && !value.trim() && !closed) {
+        quoted = true;
+        value = "";
+      } else if (closed) {
+        if (c !== " ") fail("invalid", start);
+      } else if (c === '"') fail("invalid", start);
+      else value += c;
+    }
+    if (quoted) fail("invalid", start);
+  }
+
+  const aliases = {
+    date: [
+      "sleep_date",
+      "date",
+      "wake_date",
+      "日期",
+      "睡眠日期",
+      "醒来日期",
+      "起床日期",
+      "날짜",
+      "수면 날짜",
+      "기상일",
+      "기상 날짜",
+    ],
+    minutes: [
+      "sleep_minutes",
+      "minutes",
+      "sleep_duration_minutes",
+      "睡眠分钟",
+      "睡眠时长(分钟)",
+      "睡眠时间(分钟)",
+      "睡眠时长(分)",
+      "分钟",
+      "수면 시간(분)",
+      "수면(분)",
+      "분",
+    ],
+    hours: [
+      "sleep_hours",
+      "hours",
+      "sleep_duration_hours",
+      "睡眠小时",
+      "睡眠时长(小时)",
+      "睡眠时间(小时)",
+      "小时",
+      "수면 시간(시간)",
+      "수면(시간)",
+      "시간",
+    ],
+    bed: [
+      "bedtime",
+      "bed_time",
+      "sleep_start",
+      "入睡时间",
+      "就寝时间",
+      "上床时间",
+      "취침 시각",
+      "취침 시간",
+      "잠든 시간",
+    ],
+    wake: [
+      "wake_time",
+      "wake_up_time",
+      "sleep_end",
+      "起床时间",
+      "醒来时间",
+      "醒床时间",
+      "기상 시각",
+      "기상 시간",
+      "깬 시간",
+    ],
+    estimated: ["estimated", "估算", "是否估算", "추정", "추정 여부"],
+  };
+  const normalize = (s) =>
+    s
+      .normalize("NFKC")
+      .toLowerCase()
+      .replace(/[\s_()\-]/g, "");
+  const rows = csvRows();
+  const header = rows.next().value;
+  if (!header) fail("empty");
+  const names = header.fields.map(normalize);
+  const col = {};
+  for (const [key, labels] of Object.entries(aliases)) {
+    const accepted = new Set(labels.map(normalize));
+    names.forEach((name, index) => {
+      if (!accepted.has(name)) return;
+      if (key in col) fail("header", header.start);
+      col[key] = index;
+    });
+  }
+  if (!("date" in col) || !("minutes" in col || "hours" in col || ("bed" in col && "wake" in col))) {
+    fail("header", header.start);
+  }
+
+  const records = [],
+    seen = new Set();
+  for (const { fields, start } of rows) {
+    if (fields.length !== names.length) fail("invalid", start);
+    const read = (key) => fields[col[key]] || "";
+    // An explicit year first avoids interpreting a day as a month. Reject
+    // automatic calendar rollovers such as February 30 becoming March 2.
+    const parts = /^(\d{4})([-/])(\d{1,2})\2(\d{1,2})$/.exec(read("date"));
+    if (!parts || parts[1] === "0000") fail("date", start);
+    const date = [parts[1], parts[3].padStart(2, "0"), parts[4].padStart(2, "0")].join("-");
+    const day = new Date(date + "T00:00:00Z");
+    if (!Number.isFinite(day.getTime()) || day.toISOString().slice(0, 10) !== date) fail("date", start);
+    if (seen.has(date)) fail("duplicate", start);
+    seen.add(date);
+
+    const clock = (s) => {
+      if (!s) return "";
+      if (!/^([01]?\d|2[0-3]):[0-5]\d$/.test(s)) fail("time", start);
+      return s.padStart(5, "0");
+    };
+    const bed = clock(read("bed")),
+      wake = clock(read("wake"));
+    const m = read("minutes"),
+      h = read("hours");
+    const flag = read("estimated").toLowerCase();
+    if (!["", "1", "0", "true", "false", "yes", "no"].includes(flag)) fail("invalid", start);
+    let minutes,
+      estimated = ["1", "true", "yes"].includes(flag);
+    if (m || h) {
+      // Reported sleep takes precedence over time in bed. Never add two
+      // duration columns together or silently resolve conflicting values.
+      if (m && !/^\d+$/.test(m)) fail("duration", start);
+      if (h && (!/^\d+(\.\d+)?$/.test(h) || Number(h) > 24)) fail("duration", start);
+      const hourMinutes = Math.round(Number(h) * 60);
+      if (m && h && Number(m) !== hourMinutes) fail("duration", start);
+      minutes = m ? Number(m) : hourMinutes;
+    } else {
+      if (!bed && !wake) fail("duration", start);
+      if (!bed || !wake || bed === wake) fail("time", start);
+      const toMinutes = (s) => Number(s.slice(0, 2)) * 60 + Number(s.slice(3));
+      minutes = (toMinutes(wake) - toMinutes(bed) + 1440) % 1440;
+      estimated = true; // Clock span only, without wake periods or DST adjustments.
+    }
+    if (!Number.isInteger(minutes) || minutes < 1 || minutes > 1440) fail("duration", start);
+    const record = { date, minutes, source: "CSV", bed, wake };
+    if (estimated) record.estimated = true;
+    records.push(record);
+  }
+  if (!records.length) fail("empty");
+  return records.sort((a, b) => a.date.localeCompare(b.date));
+}
+
+// Input is a single series with one validated entry per wake date. Missing
+// dates do not contribute zeroes. Keep fractional minutes until presentation.
+function sleepSummary(records) {
+  const count = records.length;
+  const ordered = [...records].sort((a, b) => a.minutes - b.minutes || a.date.localeCompare(b.date));
+  const meanOf = (items) => items.reduce((sum, item) => sum + item.minutes, 0) / items.length;
+  const shortest = ordered[0],
+    max = ordered[count - 1]?.minutes ?? null;
+  const longest = ordered.find((item) => item.minutes === max);
+  // UTC midnight is only a day index here. Consecutive wake dates must be
+  // exactly one index apart even across time-zone or daylight-saving changes.
+  const dayIndex = (r) => Date.parse(r.date + "T00:00:00Z") / 86400000;
+  const last = records.reduce((end, item) => Math.max(end, dayIndex(item)), -Infinity);
+  const recent = [],
+    previous = [];
+  for (const item of records) {
+    const age = last - dayIndex(item);
+    if (age < 7) recent.push(item);
+    else if (age < 14) previous.push(item);
+  }
+  return {
+    count,
+    mean: count ? meanOf(records) : null,
+    median: count
+      ? (ordered[Math.floor((count - 1) / 2)].minutes + ordered[Math.floor(count / 2)].minutes) / 2
+      : null,
+    min: shortest?.minutes ?? null,
+    max,
+    shortDate: shortest?.date ?? null,
+    longDate: longest?.date ?? null,
+    delta: recent.length >= 3 && previous.length >= 3 ? meanOf(recent) - meanOf(previous) : null,
+    previousCount: previous.length,
+    recentCount: recent.length,
+  };
+}
+
+/**
+ * Stream a local Apple Health XML or ZIP export. Only sleep records are retained.
+ * No XML engine, external entities, network access, persistent storage or extraction to disk.
+ * The optional progress callback receives a fraction of the (uncompressed) XML read.
+ */
+async function readApple(file, onProgress) {
+  const fail = (code) => {
+    throw new Error(code);
+  };
+  const MiB = 1024 * 1024;
+  const maxXML = 3 * 1024 * MiB;
+  const maxTag = MiB;
+  const bySource = new Map();
+  let records = 0;
+
+  // Read the ZIP directory first. Never inflate unrelated attachments or write any ZIP paths.
+  async function bytes(offset, size) {
+    if (offset < 0 || offset + size > file.size) fail("invalid");
+    return new DataView(await file.slice(offset, offset + size).arrayBuffer());
+  }
+  const word = (v, p) => v.getUint16(p, true);
+  const long = (v, p) => v.getUint32(p, true);
+  async function openInput() {
+    if (!file?.size) fail("invalid");
+    if (typeof file.stream !== "function" || typeof TextDecoder === "undefined") fail("unsupported");
+    const magic = long(await bytes(0, 4), 0);
+    if (magic !== 0x04034b50) {
+      if (file.size > maxXML) fail("large");
+      return { stream: file.stream(), size: file.size };
+    }
+    if (file.size > 0xffffffff) fail("large");
+    const tailSize = Math.min(file.size, 65535 + 22);
+    const tail = await bytes(file.size - tailSize, tailSize);
+    let e = tailSize - 22;
+    while (e >= 0 && (long(tail, e) !== 0x06054b50 || e + 22 + word(tail, e + 20) !== tailSize)) e--;
+    if (e < 0) fail("invalid");
+    if (word(tail, e + 4) || word(tail, e + 6) || word(tail, e + 8) !== word(tail, e + 10))
+      fail("unsupported");
+    const entries = word(tail, e + 10),
+      directorySize = long(tail, e + 12),
+      offset = long(tail, e + 16);
+    if (entries === 0xffff || directorySize === 0xffffffff || offset === 0xffffffff) fail("unsupported");
+    if (directorySize > 24 * MiB) fail("large");
+    if (offset + directorySize > file.size - tailSize + e) fail("invalid");
+    const dir = await bytes(offset, directorySize);
+    const decoder = new TextDecoder();
+    const xml = [];
+    for (let n = 0, p = 0; n < entries; n++) {
+      if (long(dir, p) !== 0x02014b50) fail("invalid");
+      const length = word(dir, p + 28);
+      const name = decoder.decode(new Uint8Array(dir.buffer, p + 46, length)).replaceAll("\\", "/");
+      const base = name.split("/").pop().toLowerCase();
+      if (
+        base.endsWith(".xml") &&
+        !base.startsWith(".") &&
+        !base.includes("cda") &&
+        !name.startsWith("__MACOSX/")
+      ) {
+        xml.push({
+          base,
+          flags: word(dir, p + 8),
+          method: word(dir, p + 10),
+          crc: long(dir, p + 16),
+          packed: long(dir, p + 20),
+          size: long(dir, p + 24),
+          local: long(dir, p + 42),
+        });
+      }
+      p += 46 + length + word(dir, p + 30) + word(dir, p + 32);
+      if (p > directorySize) fail("invalid");
+    }
+    // Localized exports can have other names. Only accept an unambiguous candidate.
+    const known = xml.filter((x) => /^(export|导出|輸出|匯出|내보내기)\.xml$/.test(x.base));
+    const choices = known.length ? known : xml;
+    if (choices.length !== 1) fail("invalid");
+    const { flags, method, crc, packed, size, local } = choices[0];
+    if (size > maxXML) fail("large");
+    if (flags & 1 || ![0, 8].includes(method) || local === 0xffffffff || packed === 0xffffffff)
+      fail("unsupported");
+    const header = await bytes(local, 30);
+    if (long(header, 0) !== 0x04034b50 || word(header, 8) !== method || word(header, 6) !== flags)
+      fail("invalid");
+    const start = local + 30 + word(header, 26) + word(header, 28);
+    if (!size || !packed || start + packed > offset) fail("invalid");
+    let stream = file.slice(start, start + packed).stream();
+    if (method === 8) {
+      try {
+        stream = stream.pipeThrough(new DecompressionStream("deflate-raw"));
+      } catch {
+        fail("unsupported");
+      }
+    }
+    return { stream, size, crc };
+  }
+
+  // Apple exports carry an explicit UTC offset. Preserve its local date and clock even
+  // if the computer reading the export is set to another timezone.
+  function timestamp(value) {
+    const match = /^(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2}):(\d{2})(?:\.(\d+))?\s*(Z|[+-]\d\d:?\d\d)$/.exec(
+      value,
+    );
+    if (!match) fail("invalid");
+    const [, date, clock, seconds, fraction = "", zone] = match;
+    const wall = date + "T" + clock + ":" + seconds;
+    const local = Date.parse(wall + "Z");
+    if (!Number.isFinite(local) || new Date(local).toISOString().slice(0, 19) !== wall) fail("invalid");
+    const offset =
+      zone === "Z" ? 0 : (zone.startsWith("-") ? -1 : 1) * (+zone.slice(1, 3) * 60 + +zone.slice(-2));
+    if (Math.abs(offset) > 14 * 60 || (zone !== "Z" && +zone.slice(-2) >= 60)) fail("invalid");
+    return { date, clock, ms: local + Number((fraction + "000").slice(0, 3)) - offset * 60000 };
+  }
+  function sourceName(s) {
+    const xmlEntities = { amp: "&", lt: "<", gt: ">", apos: "'", quot: '"' };
+    return (
+      (s || "Apple Health")
+        .replace(/&(amp|lt|gt|apos|quot|#\d+|#x[\da-fA-F]+);/g, (_, entity) =>
+          entity[0] === "#"
+            ? String.fromCodePoint(Number(entity.slice(1).replace(/^x/, "0x")))
+            : xmlEntities[entity],
+        )
+        .replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g, "")
+        .trim() || "Apple Health"
+    );
+  }
+  function addRecord(tag) {
+    if (!tag.includes("HKCategoryTypeIdentifierSleepAnalysis")) return;
+    const fields = Object.create(null);
+    for (const m of tag.matchAll(/\s([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)) {
+      fields[m[1]] = m[2] ?? m[3];
+    }
+    if (fields.type !== "HKCategoryTypeIdentifierSleepAnalysis") return;
+    const awake = fields.value === "HKCategoryValueSleepAnalysisAwake";
+    if (
+      !awake &&
+      !/^HKCategoryValueSleepAnalysisAsleep(?:Unspecified|Core|Deep|REM)?$/.test(fields.value)
+    )
+      return;
+    const start = timestamp(fields.startDate),
+      end = timestamp(fields.endDate);
+    if (end.ms === start.ms) return;
+    if (end.ms < start.ms || end.ms - start.ms > 86400000) fail("invalid");
+    const source = sourceName(fields.sourceName);
+    if (source.length > 512 || ++records > 500000 || (bySource.size >= 1000 && !bySource.has(source)))
+      fail("large");
+    if (!bySource.has(source)) bySource.set(source, { sleep: [], awake: [] });
+    bySource.get(source)[awake ? "awake" : "sleep"].push({ start, end });
+  }
+
+  // Scan tags across arbitrary UTF-8 chunk boundaries. Ignore the Apple DTD, comments and
+  // CDATA without interpreting them. A truncated file must not become a partial history.
+  let pending = "",
+    opened = false,
+    closed = false;
+  function scan(chunk) {
+    const text = pending + chunk;
+    pending = "";
+    let p = 0;
+    while ((p = text.indexOf("<", p)) !== -1) {
+      let terminator = ">";
+      if (text.startsWith("<!--", p)) terminator = "-->";
+      else if (text.startsWith("<![CDATA[", p)) terminator = "]]>";
+      const q = text.indexOf(terminator, p + 1);
+      if (q < 0) {
+        pending = text.slice(p);
+        if (pending.length > maxTag) fail("large");
+        break;
+      }
+      if (q - p > maxTag) fail("large");
+      if (text.startsWith("<HealthData", p) && /[\s>]/.test(text[p + 11])) {
+        if (opened || closed) fail("invalid");
+        opened = true;
+      } else if (text.startsWith("</HealthData>", p)) {
+        if (!opened || closed) fail("invalid");
+        closed = true;
+      } else if (text.startsWith("<Record", p) && /\s/.test(text[p + 7])) {
+        if (!opened || closed) fail("invalid");
+        addRecord(text.slice(p, q + 1));
+      }
+      p = q + terminator.length;
+    }
+  }
+
+  async function parse() {
+    const { stream, size, crc } = await openInput();
+    const table = Uint32Array.from({ length: 256 }, (_, n) => {
+      for (let j = 0; j < 8; j++) n = (n >>> 1) ^ (n & 1 ? 0xedb88320 : 0);
+      return n;
+    });
+    const decoder = new TextDecoder("utf-8", { fatal: true });
+    const reader = stream.getReader();
+    let read = 0,
+      check = 0xffffffff,
+      lastYield = Date.now();
+    try {
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        read += value.length;
+        if (read > size) fail("invalid");
+        if (crc !== undefined) {
+          for (let i = 0; i < value.length; i++) check = (check >>> 8) ^ table[(check ^ value[i]) & 255];
+        }
+        scan(decoder.decode(value, { stream: true }));
+        if (Date.now() - lastYield > 60) {
+          onProgress?.(read / size);
+          await new Promise((resolve) => setTimeout(resolve, 0));
+          lastYield = Date.now();
+        }
+      }
+      scan(decoder.decode());
+      if (!closed || pending || read !== size || (crc !== undefined && ~check >>> 0 !== crc))
+        fail("invalid");
+    } finally {
+      await reader.cancel().catch(() => {});
+      reader.releaseLock();
+    }
+  }
+
+  function merge(intervals) {
+    intervals.sort((a, b) => a.start.ms - b.start.ms);
+    const out = [];
+    for (const item of intervals) {
+      const prev = out[out.length - 1];
+      if (!prev || prev.end.ms < item.start.ms) out.push({ ...item });
+      else if (prev.end.ms < item.end.ms) prev.end = item.end;
+    }
+    return out;
+  }
+  function asleepOnly(sleep, awake) {
+    const breaks = merge(awake),
+      out = [];
+    let i = 0;
+    for (const interval of merge(sleep)) {
+      let { start, end } = interval;
+      while (i < breaks.length && breaks[i].end.ms <= start.ms) i++;
+      for (let j = i; j < breaks.length && breaks[j].start.ms < end.ms; j++) {
+        if (start.ms < breaks[j].start.ms) out.push({ start, end: breaks[j].start });
+        start = breaks[j].end;
+      }
+      if (start.ms < end.ms) out.push({ start, end });
+    }
+    return out;
+  }
+  function aggregate() {
+    const result = [];
+    for (const [source, { sleep, awake }] of bySource) {
+      // Adjacent stages and interruptions up to 90 minutes share a final wake date.
+      // Gaps never add sleep minutes. Include naps, but show the longest session's times.
+      const sessions = [];
+      for (const { start, end } of asleepOnly(sleep, awake)) {
+        const prev = sessions[sessions.length - 1],
+          duration = end.ms - start.ms;
+        if (!prev || start.ms - prev.end.ms > 90 * 60000 || end.ms - prev.start.ms > 86400000) {
+          sessions.push({ start, end, duration });
+        } else {
+          prev.end = end;
+          prev.duration += duration;
+        }
+      }
+      const days = new Map();
+      for (const session of sessions) {
+        const date = session.end.date;
+        if (!days.has(date)) days.set(date, { duration: 0, main: session });
+        const day = days.get(date);
+        day.duration += session.duration;
+        if (session.duration > day.main.duration) day.main = session;
+      }
+      for (const [date, { duration, main }] of days) {
+        const minutes = Math.round(duration / 60000);
+        if (minutes > 1440) fail("invalid");
+        if (minutes) result.push({ date, minutes, source, bed: main.start.clock, wake: main.end.clock });
+      }
+    }
+    if (!result.length) fail("empty");
+    return result.sort((a, b) => a.date.localeCompare(b.date) || a.source.localeCompare(b.source));
+  }
+  try {
+    await parse();
+    const result = aggregate();
+    onProgress?.(1);
+    return result;
+  } catch (err) {
+    if (["invalid", "empty", "unsupported", "large"].includes(err?.message)) throw err;
+    fail("invalid");
+  }
+}
+
+// Diary mode has no persistent store. Dates, times and numbers come only from
+// validated records. Device names may include arbitrary text: use Option.text.
+const inDiary = () => location.hash.endsWith("-my");
+const localDay = () => {
+  const d = new Date();
+  return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+};
+const dayAt = (last, offset) =>
+  new Date(Date.parse(last + "T00:00:00Z") + offset * 86400000).toISOString().slice(0, 10);
+const duration = (m) => {
+  m = Math.round(m);
+  return (
+    Math.floor(m / 60) +
+    t(" 小时 ", " h ", "시간 ") +
+    String(m % 60).padStart(2, "0") +
+    t(" 分", " min", "분")
+  );
+};
+let diary = [],
+  incoming = null,
+  readId = 0,
+  busy = false,
+  clocks = false,
+  pageNo = 0,
+  span = 14;
+function renderMode() {
+  const mine = inDiary();
+  $("demoMode").textContent = t("示例图谱", "Sample atlas", "예시 데이터");
+  $("myMode").textContent = t("我的睡眠", "My sleep", "내 수면");
+  $("myMode").setAttribute("aria-pressed", mine);
+  $("demoMode").setAttribute("aria-pressed", !mine);
+  $("personal").hidden = !mine;
+  $("explore").hidden = mine;
+  $("source").hidden = mine;
+  if (!mine) return;
+  $("kicker").textContent = "SLEEP ATLAS   /   PERSONAL";
+  $("title").innerHTML = t("我的睡眠<i>My Sleep</i>", "My <i>Sleep</i>", "내 수면<i>My Sleep</i>");
+  $("lead").textContent = t(
+    "从 Apple「健康」导入，或手动记一晚。看看每天睡了多久，最近两周差多少。",
+    "Import Apple Health data or log a night. Explore daily totals and compare two weeks.",
+    "Apple 건강 데이터를 가져오거나 직접 기록하고, 일별 수면 시간과 지난주 대비 변화를 확인하세요.",
+  );
+  $("privacy").innerHTML =
+    icon("info") +
+    "<span>" +
+    t(
+      "记录仅在当前页面处理，不上传。刷新或关闭前，请导出 CSV 保存，下次可重新导入。",
+      "Processed only in this page. No uploads. Export a CSV before refreshing or closing to restore your log next time.",
+      "기록은 현재 페이지에서만 처리되며 업로드되지 않습니다. 새로고침하거나 닫기 전에 CSV로 저장하면 다음에 다시 불러올 수 있습니다.",
+    ) +
+    "</span>";
+  renderImport();
+  renderManual();
+  renderReport();
+  help();
+}
+$("demoMode").onclick = () => (location.hash = lang);
+$("myMode").onclick = () => (location.hash = lang + "-my");
+function help() {
+  $("help").innerHTML =
+    `<details><summary>${t("睡眠记录从哪里来？", "Where do I find sleep data?", "수면 기록은 어디에서 확인하나요?")}</summary>
+ <p>${t("先在 iPhone 的「健康」里搜索「睡眠」，按日查看实际睡眠时长。只有睡眠计划或卧床时间时，无法还原当时真正睡了多久。", "Search for Sleep in Health on iPhone. Check time asleep for a day. A schedule or time in bed alone cannot tell you how long you slept.", "iPhone 건강 앱에서 ‘수면’을 검색하고 일별 수면 시간을 확인하세요. 수면 일정이나 침대에 있던 시간만으로 실제 수면 시간을 알 수 없습니다.")}</p>
+ <p>${t("戴 Apple Watch 睡觉前，在 iPhone 的 Watch App → 我的手表 → 睡眠，开启「通过 Apple Watch 跟踪睡眠」。已有其他设备写入「健康」的睡眠记录也可以尝试导入。", "For Apple Watch, open Watch → My Watch → Sleep on iPhone, enable Track Sleep with Apple Watch and wear it overnight. Other apps may also write sleep records to Health.", "iPhone의 Watch 앱 → 나의 시계 → 수면에서 ‘Apple Watch로 수면 추적’을 켜고 시계를 착용한 채 주무세요. 다른 앱에서 건강 앱에 저장한 수면 기록도 가져올 수 있습니다.")}</p>
+ <p>${t("只想记录一天，直接填「睡眠时长」即可。没有设备时，可以根据入睡和醒来时间估算。CSV 每行一个醒来日期，例如 2026-01-02,450 表示睡了 7 小时 30 分。", "For a single day, enter time asleep. Without a tracker you can estimate from sleep and wake times. In CSV, use one wake date per row. 2026-01-02,450 means 7 h 30 min.", "하루씩 수면 시간을 직접 입력하거나 잠든 시각과 기상 시각으로 추정하세요. CSV는 기상일마다 한 줄씩 입력합니다. 2026-01-02,450은 7시간 30분을 뜻합니다.")}</p>
+ <p>${t("手机本地导出包含其他健康项目，请勿发给别人。也可以在电脑下载本应用的 index.html，断网后打开并导入。", "Keep the full health export private. For offline use, download index.html on a computer, disconnect and open the file locally.", "건강 내보내기 파일에는 다른 건강 정보도 들어 있습니다. 다른 사람에게 보내지 마세요. 컴퓨터에서 index.html을 내려받은 후 인터넷을 끊고 열어도 됩니다.")}</p></details>`;
+}
+function csvDownload(filename, content) {
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob(["\uFEFF", content], { type: "text/csv;charset=utf-8" }));
+  link.download = filename;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+}
+function problem(err) {
+  const key = err.message;
+  const messages = {
+    date: t(
+      "请用 YYYY-MM-DD 填写有效的醒来日期。",
+      "Use a valid wake date in YYYY-MM-DD format.",
+      "기상일을 YYYY-MM-DD 형식으로 확인하세요.",
+    ),
+    duplicate: t(
+      "同一天有重复记录，请先合并为一行。",
+      "Combine duplicate dates into a single row.",
+      "같은 날짜의 기록을 한 행으로 합쳐 주세요.",
+    ),
+    duration: t(
+      "请检查时长，须在 1 分钟到 24 小时之间。",
+      "Enter 1 minute to 24 hours of sleep.",
+      "수면 시간은 1분에서 24시간 사이여야 합니다.",
+    ),
+    time: t(
+      "请填写不同的入睡和醒来时间，格式为 HH:MM。",
+      "Enter two different times in HH:MM format.",
+      "서로 다른 두 시각을 HH:MM 형식으로 입력하세요.",
+    ),
+    header: t(
+      "请使用模板列名 sleep_date 和 sleep_minutes。",
+      "Use the template headers sleep_date and sleep_minutes.",
+      "템플릿의 sleep_date, sleep_minutes 열을 사용하세요.",
+    ),
+    empty: t(
+      "未找到睡着的记录。请检查「健康」里是否只有卧床时间或睡眠计划，也可以手动填写。",
+      "No time asleep found. Check whether Health only has time in bed or a schedule, or enter sleep manually.",
+      "수면 기록이 없습니다. 침대에 있던 시간이나 일정만 있는지 확인하거나 직접 입력하세요.",
+    ),
+    unsupported: t(
+      "此浏览器无法解压。请在「文件」里解压，选择主 XML 文件，或换新版浏览器。",
+      "Unzip in Files and select the main XML, or try a newer browser.",
+      "파일 앱에서 압축을 풀고 기본 XML을 선택하거나 최신 브라우저를 사용하세요.",
+    ),
+    large: t(
+      "文件过大，请改用只包含每日睡眠时长的 CSV。",
+      "File too large. Use a daily sleep CSV instead.",
+      "파일이 너무 큽니다. 일별 수면 시간 CSV를 사용하세요.",
+    ),
+    invalid: t(
+      "无法读取，请检查 CSV、Apple 健康 ZIP 或解压后的主 XML 文件。",
+      "Check your CSV, Apple Health ZIP or extracted main XML file.",
+      "CSV, Apple 건강 ZIP 또는 압축을 푼 기본 XML을 확인하세요.",
+    ),
+  };
+  return (
+    (err.line ? t("第 " + err.line + " 行 · ", "Line " + err.line + " · ", err.line + "행 · ") : "") +
+    (Object.hasOwn(messages, key) ? messages[key] : messages.invalid)
+  );
+}
+function renderImport() {
+  $("importer").innerHTML = `
+ <div class="entryTitle"><h2>${t("从 Apple「健康」导入", "Import from Apple Health", "Apple 건강에서 가져오기")}</h2><small>ZIP · XML · CSV</small></div>
+ <ol><li>${t("iPhone「健康」→ 右上角头像 → 导出所有健康数据。", "In Health on iPhone, tap your profile picture → Export All Health Data.", "iPhone 건강 앱 → 프로필 사진 → 모든 건강 데이터 내보내기.")}</li>
+ <li>${t("选择「存储到文件」→「我的 iPhone」。回到这里选择保存的 ZIP，无需先解压。", "Save to Files → On My iPhone. Come back and choose the ZIP file directly.", "‘파일에 저장’ → ‘나의 iPhone’에 저장한 뒤 여기에서 ZIP 파일을 선택하세요.")}</li></ol>
+ <input id="pick" type="file" hidden accept=".csv,.xml,.zip,text/csv,text/xml,application/xml,application/zip">
+ <div class="actions"><button class="primary" id="choose">${t("选择本机文件", "Choose local file", "파일 선택")}</button>
+ <button id="template">${icon("down")}${t("下载 CSV 模板", "CSV template", "CSV 양식")}</button></div>
+ <p class="muted">${t("健康导出包还包含其他隐私信息。请留在本机，无需分享。", "The export includes other sensitive health data. Keep it on your device.", "내보낸 파일에는 다른 건강 정보도 들어 있습니다. 기기에만 보관하세요.")}</p>
+ <div id="stage" role="status"></div>`;
+  $("choose").onclick = () => $("pick").click();
+  $("template").onclick = () => csvDownload("SleepAtlas-template.csv", "sleep_date,sleep_minutes\r\n");
+  $("pick").onchange = () => {
+    const file = $("pick").files[0];
+    $("pick").value = "";
+    if (file) readFile(file);
+  };
+  preview();
+}
+async function readFile(file) {
+  const id = ++readId;
+  busy = true;
+  incoming = null;
+  preview();
+  try {
+    let list;
+    const csv = /\.csv$/i.test(file.name);
+    if (csv) {
+      if (file.size > 5 * 1024 * 1024) throw Error("large");
+      list = parseSleepCSV(await file.text());
+    } else
+      list = await readApple(file, (f) => {
+        if (id !== readId) throw Error("cancel");
+        if ($("reading")) $("reading").value = f;
+      });
+    if (id !== readId) return;
+    const groups = new Map();
+    for (const r of list) {
+      if (!groups.has(r.source)) groups.set(r.source, []);
+      groups.get(r.source).push(r);
+    }
+    incoming = { groups, csv, index: groups.size === 1 ? 0 : -1 };
+    busy = false;
+    preview();
+  } catch (e) {
+    if (id !== readId) return;
+    busy = false;
+    preview();
+    $("stage").textContent = problem(e);
+  }
+}
+function cancelImport() {
+  readId++;
+  busy = false;
+  incoming = null;
+  preview();
+}
+function preview() {
+  const stage = $("stage");
+  $("choose").disabled = busy || !!incoming;
+  stage.replaceChildren();
+  if (!busy && !incoming) return;
+  const cancel = `<button id="cancelImport">${t("取消", "Cancel", "취소")}</button>`;
+  if (busy) {
+    stage.innerHTML = `<div class="actions">${t("正在本机读取…", "Reading locally…", "기기에서 읽는 중…")} <progress id="reading" max="1"></progress>${cancel}</div>`;
+  } else {
+    const { groups, index, csv } = incoming;
+    stage.innerHTML = `<label ${csv ? "hidden" : ""}>${t("选择一个来源，避免重复计算", "Choose one source to avoid double counting", "중복을 피하려면 출처를 하나만 선택하세요")}<select id="device"></select></label>
+ <p id="checkImport"></p>
+ <div class="actions"><button class="primary" id="confirmImport">${t("导入并分析", "Import & analyse", "가져와 분석하기")}</button>${cancel}</div>`;
+    const device = $("device");
+    if (groups.size > 1) device.add(new Option(t("请选择来源", "Choose a source", "출처 선택"), "-1"));
+    let i = 0;
+    for (const [name, list] of groups)
+      device.add(new Option(name + " (" + list.length + ")", String(i++)));
+    device.value = String(index);
+    device.onchange = () => {
+      incoming.index = Number(device.value);
+      preview();
+    };
+    const series = [...groups.values()][index];
+    $("confirmImport").disabled = !series;
+    if (series) {
+      const dates = new Set(diary.map((r) => r.date)),
+        duplicates = series.filter((r) => dates.has(r.date)).length;
+      $("checkImport").textContent =
+        series[0].date +
+        " – " +
+        series[series.length - 1].date +
+        " · " +
+        t(
+          `${series.length} 天。将替换 ${duplicates} 条同日记录，其余保留。`,
+          `${series.length} days. ${duplicates} matching dates will be replaced. Other dates stay.`,
+          `${series.length}일. 중복된 ${duplicates}일은 교체하고 나머지는 유지합니다.`,
+        ) +
+        (csv
+          ? ""
+          : t(
+              " 按醒来日汇总，含小睡，不计清醒和仅卧床时段。",
+              " Totals include naps by wake date and exclude awake or in-bed-only intervals.",
+              " 기상일 기준으로 낮잠을 포함하고 깨어 있거나 침대에만 있던 시간은 제외합니다.",
+            ));
+      $("confirmImport").onclick = () => {
+        mergeDays(series.map((r) => ({ ...r, source: csv ? "CSV" : "Apple" })));
+        cancelImport();
+      };
+    }
+  }
+  $("cancelImport").onclick = cancelImport;
+}
+function mergeDays(records) {
+  const dates = new Map(diary.map((r) => [r.date, r]));
+  for (const r of records) dates.set(r.date, r);
+  diary = [...dates.values()].sort((a, b) => a.date.localeCompare(b.date));
+  pageNo = 0;
+  renderReport();
+  preview();
+  $("report").scrollIntoView({ block: "start" });
+}
+function renderManual() {
+  const prev = (id) => $(id)?.value || "";
+  const day = prev("day") || localDay(),
+    h = prev("hrs"),
+    m = prev("mins"),
+    bed = prev("bed"),
+    wake = prev("wake");
+  $("manual").innerHTML = `
+ <div class="entryTitle"><h2>${t("手动记一晚", "Log a night", "하루 기록하기")}</h2>
+ <div class="toggle"><button id="byDuration" aria-pressed="${!clocks}">${t("填时长", "Duration", "시간 입력")}</button><button id="byClock" aria-pressed="${clocks}">${t("按时间估算", "Estimate", "시각으로 추정")}</button></div></div>
+ <form id="night" autocomplete="off">
+ <label>${t("醒来日期", "Wake date", "기상일")}<input type="date" id="day" max="${localDay()}" required></label>
+ <div class="times">${
+   clocks
+     ? `<label>${t("入睡时间", "Fell asleep", "잠든 시각")}<input id="bed" type="time" required></label>
+ <label>${t("醒来时间", "Woke up", "기상 시각")}<input id="wake" type="time" required></label>`
+     : `<label>${t("小时", "Hours", "시간")}<input type="number" inputmode="numeric" id="hrs" placeholder="7" min="0" max="24" required></label>
+ <label>${t("分钟", "Minutes", "분")}<input type="number" inputmode="numeric" id="mins" placeholder="00" min="0" max="59"></label>`
+ }</div>
+ <button type="submit" id="addNight" class="primary">${t("添加并分析", "Add & analyse", "기록하고 분석하기")}</button>
+ <p class="muted">${clocks ? t("自动计算跨午夜时长，未扣除夜间清醒时间，标为估算。", "Clock span only, including time awake. Marked as estimated.", "자정을 넘겨도 계산됩니다. 중간에 깬 시간이 포함된 추정치입니다.") : t("可照填「健康」→「睡眠」的当日睡眠时长，空白分钟按 0 计。", "Copy time asleep for the day from Health → Sleep. Blank minutes count as zero.", "건강 → 수면에서 그날의 수면 시간을 확인하세요. 분을 비워 두면 0분으로 계산합니다.")}</p>
+ <div id="manualError" role="alert"></div></form>`;
+  $("day").value = day;
+  if (clocks) {
+    $("bed").value = bed;
+    $("wake").value = wake;
+  } else {
+    $("hrs").value = h;
+    $("mins").value = m;
+  }
+  $("byClock").onclick = () => {
+    clocks = true;
+    renderManual();
+  };
+  $("byDuration").onclick = () => {
+    clocks = false;
+    renderManual();
+  };
+  $("night").onsubmit = (e) => {
+    e.preventDefault();
+    const date = $("day").value;
+    try {
+      const [record] = parseSleepCSV(
+        "sleep_date,sleep_minutes,bedtime,wake_time\n" +
+          date +
+          "," +
+          (clocks
+            ? "," + $("bed").value + "," + $("wake").value
+            : +$("hrs").value * 60 + +$("mins").value + ",,"),
+      );
+      if (
+        diary.some((r) => r.date === date) &&
+        !confirm(
+          t(
+            "替换这一天原有的记录？",
+            "Replace the existing record for this date?",
+            "이 날짜의 기존 기록을 바꿀까요?",
+          ),
+        )
+      )
+        return;
+      record.source = "Manual";
+      mergeDays([record]);
+      $("night").reset();
+      $("day").value = localDay();
+      $("manualError").textContent = "";
+    } catch (err) {
+      $("manualError").textContent = problem({ message: err.message });
+    }
+  };
+}
+function renderReport() {
+  const area = $("report"),
+    log = $("log");
+  area.replaceChildren();
+  log.replaceChildren();
+  if (!diary.length) return;
+  const latest = diary[diary.length - 1].date,
+    first = dayAt(latest, 1 - span);
+  const subset = diary.filter((r) => r.date >= first),
+    s = sleepSummary(subset),
+    all = sleepSummary(diary);
+  const dates = new Map(subset.map((r) => [r.date, r])),
+    max = Math.ceil(s.max / 120) * 120;
+  const days = Array.from({ length: span }, (_, i) => dayAt(first, i));
+  const delta = all.delta === null ? null : Math.round(all.delta);
+  const compare =
+    delta === null
+      ? t(
+          "两个 7 天区间各有至少 3 天记录后，再比较日均时长。",
+          "A comparison needs at least three recorded days in each seven-day window.",
+          "각 7일 구간에 기록이 3일 이상 있어야 비교할 수 있습니다.",
+        )
+      : t(
+          `最近 7 天平均每天比前 7 天${delta === 0 ? "没有变化" : (delta > 0 ? "多睡 " : "少睡 ") + Math.abs(delta) + " 分钟"}。`,
+          delta === 0
+            ? "Average duration was unchanged across the two weeks."
+            : `Daily average was ${Math.abs(delta)} min ${delta > 0 ? "higher" : "lower"} over the last seven days than in the previous seven.`,
+          delta === 0
+            ? "두 주의 일평균 수면 시간이 같습니다."
+            : `최근 7일의 일평균 수면 시간이 이전 7일보다 ${Math.abs(delta)}분 ${delta > 0 ? "늘었습니다" : "줄었습니다"}.`,
+        );
+  const est = subset.filter((r) => r.estimated).length;
+  area.innerHTML = `
+ <div class="entryTitle"><h2>${t("睡眠时长趋势", "Sleep duration", "수면 시간 추이")}</h2>
+ <div class="toggle">${[7, 14, 30].map((n) => `<button data-span="${n}" aria-pressed="${n === span}">${n}${t(" 天", " d", "일")}</button>`).join("")}</div></div>
+ <div class="metrics">
+ ${[
+   [t("日均睡眠", "Daily average", "하루 평균"), duration(s.mean)],
+   [t("中位数", "Median", "중앙값"), duration(s.median)],
+   [t("最短", "Shortest", "최단"), duration(s.min)],
+   [t("最长", "Longest", "최장"), duration(s.max)],
+ ]
+   .map(([k, v]) => `<div><small>${k}</small><strong>${v}</strong></div>`)
+   .join("")}
+ </div>
+ <div class="rangeNote">${first} – ${latest} · ${t(`记录 ${s.count}/${span} 天，含 ${est} 天估算。缺失日期不计入平均值。`, `${s.count}/${span} days recorded, ${est} estimated. Missing days are excluded.`, `${span}일 중 ${s.count}일 기록, 추정치 ${est}일 포함. 누락일은 평균에서 제외합니다.`)}</div>
+ <div class="trend"><div class="scale"><span>${max / 60} h</span><span>${max / 120} h</span><span>0</span></div>
+ <div class="bars" style="--days:${span}">${days
+   .map((day, i) => {
+     const r = dates.get(day),
+       text = day + " · " + (r ? duration(r.minutes) : t("无记录", "No record", "기록 없음"));
+     return `<button data-day="${day}" title="${text}" aria-label="${text}" aria-pressed="${day === latest}"><i class="${r ? (r.estimated ? "est" : "filled") : "missing"}" style="height:${r ? (r.minutes / max) * 100 : 1}%"></i>${i % Math.ceil(span / 6) === 0 ? `<span>${day.slice(5).replace("-", "/")}</span>` : ""}</button>`;
+   })
+   .join("")}</div></div>
+ <div id="readout" aria-live="polite"></div>
+ <div class="compare"><strong>${t("两周对照", "Two-week comparison", "2주 비교")}</strong> · ${compare}
+ <p class="muted">${dayAt(latest, -6)} – ${latest} (${all.recentCount}/7) &nbsp; · &nbsp; ${dayAt(latest, -13)} – ${dayAt(latest, -7)} (${all.previousCount}/7)</p></div>
+ <div class="actions"><button class="primary" id="backup">${icon("down")}${t("导出全部记录 CSV", "Export all records", "전체 기록 CSV 저장")}</button>
+ <button id="clearAll">${t("清空本页记录", "Clear this session", "현재 기록 지우기")}</button></div>`;
+  function choose(day) {
+    const r = dates.get(day);
+    area
+      .querySelectorAll("[data-day]")
+      .forEach((b) => b.setAttribute("aria-pressed", b.dataset.day === day));
+    $("readout").textContent =
+      day +
+      " · " +
+      (r
+        ? duration(r.minutes) +
+          (r.estimated ? t("（估算）", " (estimate)", " (추정)") : "") +
+          (r.bed && r.wake ? " · " + r.bed + " – " + r.wake : "")
+        : t("无记录", "No record", "기록 없음"));
+  }
+  choose(latest);
+  area.querySelectorAll("[data-day]").forEach((b) => (b.onclick = () => choose(b.dataset.day)));
+  area.querySelectorAll("[data-span]").forEach(
+    (b) =>
+      (b.onclick = () => {
+        span = +b.dataset.span;
+        renderReport();
+      }),
+  );
+  $("backup").onclick = () =>
+    csvDownload(
+      "SleepAtlas-diary.csv",
+      [
+        "sleep_date,sleep_minutes,bedtime,wake_time,estimated",
+        ...diary.map((r) => [r.date, r.minutes, r.bed, r.wake, r.estimated ? 1 : 0].join(",")),
+      ].join("\r\n") + "\r\n",
+    );
+  $("clearAll").onclick = () => {
+    if (
+      !confirm(
+        t(
+          "清空本页全部记录和待导入数据？请先导出要保留的记录。",
+          "Clear all session and pending data? Export anything you need first.",
+          "현재 기록과 가져오기 대기 데이터를 모두 지울까요? 필요한 내용은 먼저 저장하세요.",
+        ),
+      )
+    )
+      return;
+    diary = [];
+    cancelImport();
+    $("manual").replaceChildren();
+    renderMode();
+  };
+  renderLog();
+}
+function renderLog() {
+  const entries = [...diary].reverse().slice(pageNo * 8, (pageNo + 1) * 8);
+  $("log").innerHTML =
+    `<div class="entryTitle"><h2>${t("全部记录", "All records", "전체 기록")} · ${diary.length}</h2><div class="actions">
+ <button id="prevPage" ${pageNo ? "" : "disabled"}>← ${t("上一页", "Previous", "이전")}</button><button id="nextPage" ${(pageNo + 1) * 8 < diary.length ? "" : "disabled"}>${t("下一页", "Next", "다음")} →</button></div></div>
+ ${entries.map((r) => `<div class="dayRow"><span>${r.date}</span><b>${duration(r.minutes)}</b><span>${r.estimated ? t("估算", "Estimated", "추정") : r.source === "Manual" ? t("手填", "Manual", "직접 입력") : r.source}</span><button data-remove="${r.date}">${t("移除", "Remove", "삭제")}</button></div>`).join("")}
+ <p class="muted">${t("按醒来日期合计，含小睡。Apple 记录的起止时间仅对应最长一段。仅供个人回顾，不做诊断。", "Totals by wake date include naps. Apple times refer to the longest session. For personal reference only, not diagnosis.", "기상일 기준으로 낮잠을 포함합니다. Apple 시각은 가장 긴 수면 구간입니다. 개인 기록용이며 진단에 사용하지 마세요.")}</p>`;
+  $("prevPage").onclick = () => {
+    pageNo--;
+    renderLog();
+  };
+  $("nextPage").onclick = () => {
+    pageNo++;
+    renderLog();
+  };
+  $("log")
+    .querySelectorAll("[data-remove]")
+    .forEach(
+      (b) =>
+        (b.onclick = () => {
+          if (!confirm(t("移除这天的记录？", "Remove this record?", "이 기록을 삭제할까요?"))) return;
+          diary = diary.filter((r) => r.date !== b.dataset.remove);
+          pageNo = Math.max(0, Math.min(pageNo, Math.ceil(diary.length / 8) - 1));
+          renderReport();
+          preview();
+        }),
+    );
+}
+init();
+drawSky();
 
 </script>
 </body>
