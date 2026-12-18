@@ -1485,6 +1485,550 @@ article figcaption {
     display: none;
   }
 }
+
+/* The third chapter uses the same two-page notebook and ink palette. */
+#modes {
+  gap: clamp(10px, 1.35vw, 21px);
+}
+#modes button {
+  white-space: nowrap;
+  min-width: 0;
+  padding-inline: 11px;
+}
+@media (max-width: 995px) {
+  #modes button {
+    font-size: 14px;
+    padding-inline: 6px;
+  }
+  .bar {
+    gap: 10px;
+  }
+  #modes {
+    gap: 11px;
+  }
+  #wordmark {
+    max-width: 163px;
+  }
+  nav {
+    font-size: 13px;
+    gap: 9px;
+  }
+}
+@media (max-width: 820px) {
+  .bar {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+  #modes {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    gap: clamp(9px, 5vw, 34px);
+    margin-block: 2px;
+  }
+}
+@media (max-width: 380px) {
+  #modes {
+    gap: 10px;
+  }
+  #modes button {
+    font-size: 13px;
+    padding-inline: 5px;
+  }
+}
+#dreams,
+#dreamPrompt {
+  overflow-wrap: anywhere;
+}
+#dreams :is(h3, p),
+#dreamPrompt p {
+  margin: 0;
+}
+#dreams h3 {
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--ink);
+  margin: 16px 0 7px;
+}
+#dreams h2,
+#dreamPrompt h2 {
+  margin: 0;
+}
+#dreams p {
+  color: var(--deep);
+  line-height: 1.75;
+}
+#dreams .muted {
+  color: var(--soft);
+  margin: 12px 0 0;
+}
+#dreams :is(button, summary),
+#dreamPrompt button {
+  overflow-wrap: anywhere;
+}
+#dreams section:focus {
+  outline: none;
+}
+#dreams .d-link,
+#dreamPrompt .d-link {
+  font-size: 14px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.d-danger,
+#dreams .d-error,
+#dreamPrompt .d-error {
+  color: var(--rust);
+}
+.d-tools,
+.d-tools span,
+.d-dates,
+.d-locked,
+.d-pair,
+.d-search {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.d-tools {
+  margin-bottom: 11px;
+  font-size: 14px;
+  color: var(--soft);
+  row-gap: 0;
+}
+.d-tools span {
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+.d-tools svg,
+#dStorage svg {
+  width: 21px;
+  height: 21px;
+  flex: none;
+  vertical-align: middle;
+}
+.d-tools button:last-child,
+.d-write .entryTitle button,
+#dAll {
+  margin-left: auto;
+}
+.d-write,
+.d-right {
+  gap: 14px;
+}
+.d-write {
+  padding-right: 7%;
+}
+.d-right {
+  border-left: 1px solid var(--rule);
+  padding-left: 7%;
+}
+.d-right:before {
+  content: "";
+  position: absolute;
+  top: 5%;
+  bottom: 5%;
+  left: -10px;
+  width: 19px;
+  background: radial-gradient(ellipse 10px 3px at center, var(--ink) 75%, transparent 90%) 0 0/100% 28px;
+  transform: rotate(-0.3deg);
+  filter: url(#nib);
+}
+#dreams .entryTitle > svg {
+  width: 38px;
+  height: 38px;
+}
+.d-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  gap: 16px;
+}
+#dreams .d-pair label,
+.entry .d-text,
+#dreamPrompt label,
+.d-locked label {
+  align-items: stretch;
+  flex-direction: column;
+  gap: 4px;
+}
+#dreams :is(input, select, textarea),
+#dreamPrompt input {
+  font-size: 16px;
+  min-height: 40px;
+  min-width: 0;
+  border-radius: 0;
+}
+#dreams :is(select, input) {
+  padding-inline: 1px;
+}
+#dreams input[type="date"] {
+  width: 100%;
+  max-width: 100%;
+}
+#dreams textarea {
+  font: inherit;
+  color: var(--deep);
+  line-height: 2;
+  resize: vertical;
+  display: block;
+  width: 100%;
+  border: 0;
+  padding: 0 3px;
+  background: repeating-linear-gradient(transparent 0 calc(2em - 1px), #a6b6ceaa calc(2em - 1px) 2em);
+}
+#dreams :is(textarea, input)::placeholder {
+  color: #536989;
+  opacity: 0.86;
+}
+#dreams .actions {
+  margin-top: 6px;
+}
+#dreams :is(.actions, .entryTitle) button svg {
+  height: 20px;
+  width: 23px;
+}
+#dreams .actions .primary {
+  padding-inline: 21px;
+}
+#dNotice:empty {
+  display: none;
+}
+#dNotice {
+  font-size: 14px;
+}
+#dReading {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.d-angles.toggle {
+  font-size: 16px;
+  gap: 22px;
+  white-space: normal;
+}
+.d-prose {
+  line-height: 1.75;
+}
+.d-prose .d-text {
+  margin-top: 16px;
+}
+#dreams .d-prose h3:first-child {
+  margin-top: 3px;
+}
+.d-suggestions button {
+  display: flex;
+  gap: 17px;
+  align-items: baseline;
+  text-align: left;
+  width: 100%;
+  padding: 24px 0;
+  border-top: 1px dashed var(--rule);
+  line-height: 1.7;
+}
+.d-suggestions button strong {
+  white-space: nowrap;
+  transform: rotate(-3deg);
+  font-size: 17px;
+  border-bottom: 2px solid var(--ink);
+}
+.d-suggestions button span {
+  color: var(--deep);
+  font-weight: 400;
+  font-size: 15px;
+}
+.d-suggestions button:hover strong {
+  color: var(--rust);
+  border-bottom-color: var(--rust);
+}
+#dRelated details {
+  padding: 8px 0;
+  border-top: 1px dashed var(--rule);
+}
+#dRelated summary {
+  margin-bottom: 4px;
+}
+#dReview,
+#dArchive,
+#dStorage {
+  padding: 25px 2%;
+  margin: 16px auto 0;
+  scroll-margin-top: 12px;
+}
+#dArchive,
+#dStorage {
+  border-top: 1px dashed var(--rule);
+  margin-top: 0;
+}
+.d-dates {
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+}
+.d-dates label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#dreams .d-dates input,
+#dSearch {
+  border-bottom: 1px solid var(--ink);
+  width: auto;
+}
+#dSearch {
+  flex: 1;
+}
+.d-search {
+  margin: 14px 0;
+}
+.d-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 7%;
+  margin: 12px 0;
+}
+.d-score {
+  font-size: 20px;
+}
+.d-score strong {
+  color: var(--deep);
+  font-size: 40px;
+  line-height: 1.4;
+  letter-spacing: -0.03em;
+}
+.d-chart {
+  height: 110px;
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid var(--rule);
+  margin: 15px 0 23px;
+  background: repeating-linear-gradient(
+    to top,
+    transparent 0 calc(50% - 1px),
+    #a6b6ce55 calc(50% - 1px) 50%
+  );
+}
+.d-mark {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+}
+.d-mark i {
+  width: 77%;
+  max-width: 30px;
+  border-radius: 6px 3px 2px 0;
+  background: var(--ink);
+}
+.d-mark:hover i,
+.d-mark:focus i {
+  background: var(--rust);
+}
+.d-mark small {
+  position: absolute;
+  top: 100%;
+  font-size: 11px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding-top: 3px;
+}
+.d-gap:after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  background: var(--rule);
+  border-radius: 50%;
+  position: absolute;
+  bottom: 4px;
+}
+.d-scale {
+  font-size: 12px;
+  color: var(--soft);
+  display: flex;
+  justify-content: space-between;
+}
+.d-tags {
+  display: flex;
+  gap: 5px 13px;
+  flex-wrap: wrap;
+}
+.d-tag {
+  font-size: 15px;
+  text-align: left;
+  border-bottom: 1px dashed var(--ink);
+}
+.d-compare {
+  margin-top: 17px !important;
+  font-size: 15px;
+}
+#dResults .d-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 18px;
+  min-height: 56px;
+  text-align: left;
+  border-bottom: 1px solid #a6b6ce77;
+  padding: 10px 0;
+}
+.d-row time,
+.d-row span {
+  font-size: 14px;
+  color: var(--soft);
+}
+#dreamPrompt {
+  max-width: 440px;
+}
+#dreamPrompt .entry,
+.d-locked {
+  gap: 16px;
+}
+.d-locked {
+  width: min(420px, 100%);
+  margin: auto;
+  align-items: stretch;
+}
+#dStorage summary svg {
+  margin-right: 8px;
+}
+#dStorage details p {
+  font-size: 14px;
+  margin: 12px 0;
+}
+#dStorage .actions {
+  flex-wrap: wrap;
+}
+@media (max-width: 930px) {
+  #dreams .d-angles {
+    gap: 12px;
+    font-size: 15px;
+  }
+  .d-pair {
+    gap: 12px;
+  }
+  #dreams .d-write label {
+    font-size: 14px;
+  }
+  #dreams .actions {
+    gap: 12px;
+  }
+  #dreams .actions .primary {
+    padding-inline: 14px;
+  }
+}
+@media (max-width: 735px) {
+  .d-right {
+    border-left: none;
+    border-top: 1px dashed var(--rule);
+  }
+  .d-right:before {
+    display: none;
+  }
+  .d-right,
+  .d-write {
+    padding: 20px 5%;
+  }
+  .d-summary {
+    grid-template-columns: 100%;
+    gap: 12px;
+  }
+  .d-tools {
+    font-size: 12px;
+    column-gap: 8px;
+  }
+  #dreams .d-tools .d-link {
+    font-size: 13px;
+  }
+  .d-suggestions button {
+    padding: 14px 0;
+  }
+  #dReview,
+  #dArchive,
+  #dStorage {
+    padding: 18px 0;
+  }
+  #dReview .entryTitle .toggle {
+    margin-left: 0;
+    font-size: 14px;
+  }
+  #dreams .entryTitle > svg {
+    width: 29px;
+    height: 30px;
+  }
+  #dResults .d-row {
+    grid-template-columns: auto 1fr;
+    gap: 6px;
+  }
+  .d-row span {
+    text-align: right;
+  }
+  .d-row strong {
+    grid-area: 2/1/3/3;
+  }
+  #dreams .entry input[type="date"] {
+    min-width: 0;
+    width: 100%;
+    -webkit-appearance: none;
+  }
+  #dreams .entry input::-webkit-date-and-time-value {
+    text-align: left;
+  }
+}
+@media (max-width: 420px) {
+  #dreams .d-tools {
+    justify-content: space-between;
+  }
+  #dreams .d-tools button {
+    margin-left: 0;
+  }
+  .d-pair {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 8px;
+  }
+  .d-pair label input,
+  .d-pair label select {
+    flex: auto;
+  }
+  .d-write .actions {
+    column-gap: 12px;
+  }
+  #dreams .d-write .actions button {
+    font-size: 14px;
+  }
+  #dreams .d-write .actions .primary {
+    padding-inline: 11px;
+  }
+  .d-dates label {
+    flex-wrap: wrap;
+  }
+  #dreams .d-angles {
+    gap: 14px;
+    font-size: 14px;
+  }
+}
+
+#dreams .d-alt {
+  font-size: 15px;
+  margin: 12px 0 0;
+  line-height: 1.7;
+}
+#dreams .d-alt summary {
+  color: var(--ink);
+  font-size: 14px;
+}
+#dreams .d-alt[open] {
+  border-left: 2px solid var(--rule);
+  padding-left: 13px;
+}
+#dreams .d-alt h3 {
+  margin-top: 10px;
+}
+.d-suggestions button {
+  justify-content: flex-start;
+}
 </style>
 </head>
 <body>
@@ -1500,7 +2044,7 @@ article figcaption {
 <svg class="paper" aria-hidden="true"><rect width="100%" height="100%" filter="url(#paper)"/></svg>
 <header class="wrap bar">
   <div id="wordmark" role="img" aria-label="Sleep Atlas"></div>
-  <div id="modes"><button id="myMode"></button><button id="demoMode"></button></div>
+  <div id="modes"><button id="dreamMode"></button><button id="myMode"></button><button id="demoMode"></button></div>
   <nav><button id="history"></button><span class="langBox"><select id="lang" aria-label="选择语言"><option value="zh" lang="zh-Hans">中文</option><option value="en" lang="en">English</option><option value="ko" lang="ko">한국어</option></select></span></nav>
 </header>
 <main>
@@ -1569,6 +2113,8 @@ article figcaption {
 </svg>
 </div>
   </section>
+  <section class="wrap" id="dreams" hidden></section>
+  <dialog id="dreamPrompt" aria-labelledby="dpTitle"></dialog>
   <section class="wrap" id="personal" hidden>
     <div id="report"></div>
     <div class="entryGrid">
@@ -1720,7 +2266,7 @@ function init() {
     icon("down") + t("导出筛选数据 CSV", "Export filtered CSV", "선택한 데이터 다운로드 (CSV)");
   $("close").setAttribute("aria-label", t("关闭", "Close", "닫기"));
   renderMode();
-  if (!inDiary()) draw();
+  if (!inDiary() && !inDreams()) draw();
 }
 function draw() {
   const data = filtered(),
@@ -2175,6 +2721,8 @@ function story() {
   <h3>${t("数据从哪里来？", "Where did the data come from?", "데이터는 어디에서 왔나요?")}</h3>
   <p>${t("原仓库没有附 CSV。新版补入 Laksika Tharmalingam 的合成示例数据（CC0）。全部 374 条记录的 BMI 分类、睡眠障碍标签和时长均与旧图保存的明细逐行吻合。其他字段取自补入的 CSV，无法逐行核验。", "The original repository omitted its CSV. A synthetic dataset by Laksika Tharmalingam (CC0) supplies the new edition. BMI category, disorder label and duration match the archived Sankey for all 374 rows. The remaining fields come from the replacement CSV and cannot be fully verified against the original.", "원본 저장소에는 CSV 파일이 없어 Laksika Tharmalingam이 공개한 합성 데이터(CC0)를 사용했습니다. 374건 모두 BMI 분류, 수면 장애 유형, 수면 시간이 원본 차트에 저장된 값과 행별로 일치했습니다. 나머지 항목은 새로 확보한 CSV에서 가져왔으며 원본과 전부 대조할 수는 없었습니다.")}</p>
   <p>${t("「我的睡眠」支持本机导入 Apple 健康文件、CSV 和手填记录。个人趋势与示例分开计算，不自动同步设备。合成数据中的关系不能用来推断个人健康状况。2026 年版的开发与测试由 Codex 辅助完成。", "My sleep processes Apple Health exports, CSV and manual entries locally, separately from the sample. It does not sync with devices. Synthetic associations cannot describe an individual’s health. Codex assisted with the 2026 implementation and testing.", "내 수면에서는 Apple 건강 내보내기 파일, CSV 및 직접 입력한 기록을 기기에서 처리합니다. 예시와 분리하여 계산하고 기기와 자동 동기화하지 않습니다. 합성 데이터에서 관찰한 관계로 개인의 건강 상태를 판단할 수 없습니다. 2026년 버전의 개발과 테스트에는 Codex를 활용했습니다.")}</p>
+  <h3>${t("2026 · 梦境手记","2026 · Dream journal","2026 · 꿈 일기")}</h3>
+  <p>${t("醒来后记一个片段，读读感受与民俗对照，写下自己的联想和下一幕。手记能按重复画面找回旧梦。压力趋势只来自你当天的自评。手记经你保存才留在此浏览器，睡眠导入仍只在当前页面有效。","Record a scene and explore a feeling, a cultural parallel or a new ending. Shared details bring earlier dreams back. Stress trends use only your own ratings. The journal is saved in this browser on request. Imported sleep stays in the current tab.","장면을 기록하고 감정과 민속적 해석을 살펴본 뒤 연상과 다음 장면을 적어요. 비슷한 장면으로 이전 꿈도 찾을 수 있어요. 스트레스 추이는 직접 입력한 점수만 사용해요. 저장한 일기는 이 브라우저에 남고 가져온 수면 기록은 현재 탭에만 남아요.")}</p>
   <p><a target="_blank" rel="noreferrer" href="https://github.com/Maria0413/DreamCatcher-Holo-sleep_health/tree/60d72b6c690f970f77fdfe77021f360202af6438">${t("查看 2023 年原始提交", "View the 2023 commit", "2023년 원본 커밋 보기")} ↗</a></p>`;
   $("story").showModal();
   $("story").scrollTop = 0;
@@ -2185,7 +2733,7 @@ $("story").onclick = (e) => {
   if (e.target === $("story")) $("story").close();
 };
 $("lang").onchange = () => {
-  location.hash = $("lang").value + (inDiary() ? "-my" : "");
+  location.hash = $("lang").value + (inDreams() ? "-dream" : inDiary() ? "-my" : "");
 };
 window.addEventListener("hashchange", () => {
   lang = locale();
@@ -2258,11 +2806,11 @@ let timer;
 window.addEventListener("resize", () => {
   clearTimeout(timer);
   timer = setTimeout(() => {
-    if (!inDiary()) draw();
+    if (!inDiary() && !inDreams()) draw();
   }, 90);
 });
 
-// Hand lettering for the wordmark and six headings. The underlying text
+// Hand lettering for the wordmark and page headings. The underlying text
 // stays in the document for readers, translation tools and text selection.
 const pen = (d, width = 7, attrs = "") => `<path d="${d}" stroke-width="${width}" ${attrs}/>`;
 const sketch = (box, paths, css = "") =>
@@ -2281,6 +2829,13 @@ const signet =
     4.6,
   ) + pen("M39 31q4-3 12-1l-6 6Z", 2, 'fill="currentColor"');
 const inkGlyphs = {
+  梦: "M8 22L44 19M28 7L27 48M26 24Q18 36 6 43M28 24L42 35M55 20L92 18M72 6L73 47M70 22L51 40M75 23L95 39M46 47Q34 64 15 70M39 56L79 53Q63 81 23 93M33 68L48 78",
+  境: "M7 37L32 33M20 16L22 68M7 77L31 66M57 7L64 14M39 21L87 17M49 23L54 34M76 21L71 34M34 37L94 33M42 45L44 68M43 45L83 42L82 65L44 68M44 56L82 53M55 68Q52 85 32 92M69 68Q67 90 75 90Q91 91 92 79",
+  手: "M77 9Q49 18 18 19M15 37L83 32M7 58L93 52M51 18Q56 75 51 91L36 84",
+  记: "M17 10L29 22M7 43L27 41L26 83L41 71M46 17L83 14L81 47M47 46L81 43M47 46Q45 84 51 87Q63 92 87 86Q91 82 92 70",
+  꿈: "M16 12L44 10L42 34M52 10L79 9L76 33M9 44L91 41M51 44L50 59M22 66L23 89M22 66L77 63L76 87L24 89",
+  일: "M31 10C8 11 6 43 30 43C56 44 56 10 31 10M78 7L78 46M24 57L77 55L76 71L26 73L27 89L82 87",
+  기: "M13 22L53 18Q48 55 10 76M81 9L80 89",
   我: "M42 11Q26 20 12 21M6 39Q35 36 91 30M33 19Q36 75 32 89L20 82M9 66L49 48M56 7C56 39 66 81 89 88L93 72M82 46Q72 68 48 79M75 12l10 7",
   的: "M29 9L18 26M10 29l3 56M11 29Q29 25 40 26L39 80 13 82M13 55l23-3M65 9Q61 30 48 42M60 27Q80 23 90 26C91 44 87 78 82 88L68 81M60 49l10 12",
   睡: "M8 20L10 79M8 20L29 17 28 76 11 77M11 40l16-2M12 60l14-2M80 9L44 16M40 31L88 27M35 50L94 47M38 69L89 66M41 88L91 85M63 15L65 84M47 33L48 66M80 30L78 65",
@@ -2295,6 +2850,14 @@ const inkGlyphs = {
 };
 function lettering(text) {
   if (en) {
+    if (inDreams())
+      return sketch(
+        "0 0 272 90",
+        pen(
+          "M17 16L9 72M9 16C78 -9 80 76 8 72M76 37L69 72Q80 33 97 35M104 56C141 53 122 23 108 42C93 63 105 82 126 65M163 42C147 20 125 64 138 71Q148 77 165 38Q158 69 164 72M182 39L176 71Q199 15 197 48L195 70Q219 14 218 47L215 70M262 40C251 26 223 41 235 51C245 58 262 56 255 66C250 73 235 76 227 69",
+          8,
+        ),
+      );
     if (inDiary())
       return sketch(
         "0 0 315 100",
@@ -2312,7 +2875,7 @@ function lettering(text) {
       x += 14;
       continue;
     }
-    paths += `<g transform="translate(${x} ${x % 3}) rotate(${x % 2 ? 1.3 : -1.7} 50 50)">${pen(inkGlyphs[c], lang === "ko" ? 9 : c === "谱" || c === "睡" ? 7.3 : 8.4)}</g>`;
+    paths += `<g transform="translate(${x} ${x % 3}) rotate(${x % 2 ? 1.3 : -1.7} 50 50)">${pen(inkGlyphs[c], lang === "ko" ? 9 : c === "谱" || c === "睡" || c === "境" || c === "梦" ? 7.3 : 8.4)}</g>`;
     x += 103;
   }
   return sketch(`0 0 ${x} 104`, paths);
@@ -2357,6 +2920,18 @@ function inkHeader() {
   $("wordmark").innerHTML =
     sketch("0 0 94 57", signet, "animal") + sketch("0 0 362 95", sleepLetters + atlasLetters, "script");
   $("history").innerHTML = drawings.book + t("项目历程", "Project story", "프로젝트 소개");
+  if (inDreams()) {
+    const title = t("梦境手记", "Dreams", "꿈 일기");
+    document.title = title + " · DreamCatcher Holo";
+    $("title").innerHTML = '<span class="sr">' + title + "</span>" + lettering(title);
+    $("kicker").innerHTML = drawings.sun + t("醒来以后", "After waking", "잠에서 깬 뒤");
+    $("lead").textContent = t(
+      "记下还没忘的画面，看看哪些梦又回来了。",
+      "Write down the details you still remember. See which ones return.",
+      "잊기 전에 적어 두세요. 어떤 장면이 다시 찾아올까요?",
+    );
+    return;
+  }
   const text = mine ? t("我的睡眠", "My Sleep", "내 수면") : t("睡眠图谱", "Sleep Atlas", "수면 지도");
   $("title").innerHTML = '<span class="sr">' + text + "</span>" + lettering(text);
   $("kicker").innerHTML = mine
@@ -2902,6 +3477,1961 @@ async function readApple(file, onProgress) {
   }
 }
 
+"use strict";
+
+// Local writing prompts. No scores, network calls or outside data.
+// Each row pairs a motif with a possible reading, a question, and a fictional
+// next moment. The final field, if present, paraphrases a related image in
+// https://zh.wikisource.org/zh-hans/周公解夢 (not an authorship claim).
+// Return plain text only. Treat ALL fields as untrusted when displaying them.
+const DreamLens = (() => {
+  const scenes = [
+    [
+      "chase",
+      /追着|追著|追赶|追趕|追杀|追殺|追逐|追上|追我|被追|逃跑|逃命|躲藏|一路狂奔|逃离|逃離|\b(?:chas(?:e|ed|ing)|pursued|running away|ran away|fleeing|hid(?:ing)? from)\b|쫓기|쫓아|도망|추격|뒤쫓/i,
+      ["追逐", "Chase", "추격"],
+      [
+        "也许最累的是一直得跑，连回头看一眼的空隙都没有。",
+        "The hardest part might be having to keep moving without a moment to look back.",
+        "잠깐 돌아볼 틈도 없이 계속 달려야 하는 게 가장 힘들었을지도 몰라요.",
+      ],
+      [
+        "想起最近一次被催的时刻。是谁在定速度？",
+        "Think of the last time you felt rushed. Who set the pace?",
+        "최근에 서둘러야 했던 순간을 떠올려 보세요. 누가 속도를 정했나요?",
+      ],
+      [
+        "拐角有间通宵营业的面包店。我推门进去，脚步声留在了门外。",
+        "A bakery on the corner is still open. I step inside and the footsteps stay outside.",
+        "모퉁이 빵집에 아직 불이 켜져 있다. 문을 열고 들어가자 발소리는 문밖에 남는다.",
+      ],
+    ],
+    [
+      "fall",
+      /坠落|墜落|掉下来|掉下去|摔下|跌倒|失重|踩空|跌落|跌下|掉下|掉进|掉進|跳楼|跳樓|坠崖|掉落悬崖|\b(?:fell|falling|plummeted|plunged|free fall)\b(?! (?:asleep|in love|ill|apart|behind|out of))|추락|떨어지|떨어졌|발을 헛디/i,
+      ["坠落", "Falling", "추락"],
+      [
+        "这段坠落也许更像一段悬而未决的等待。你知道会落到哪里吗？",
+        "The drop may feel like waiting for an outcome. Could you see where you would land?",
+        "떨어지는 순간이 결과를 기다리는 시간과 닮았을까요? 어디에 닿을지 보였나요?",
+      ],
+      [
+        "最近有什么事，你很想提前知道结局？",
+        "What would you like to know the ending of right now?",
+        "요즘 결말을 미리 알고 싶은 일이 있나요?",
+      ],
+      [
+        "下落的速度慢了，像一片叶子。我看清下面是一张正在摊开的地图。",
+        "I drift as slowly as a leaf. Below me, a map is unfolding.",
+        "나뭇잎처럼 천천히 내려간다. 아래에 지도가 한 장 펼쳐지고 있다.",
+      ],
+    ],
+    [
+      "exam",
+      /考[试試卷场場核题題官分研]|高考|中考|赶考|交卷|答题|面试|面試|没复习|沒複習|答不出|\b(?:exams?|tests?|finals|interviews?|quiz|pop quiz|unprepared)\b|시험|수능|면접|답안지|기말고사/i,
+      ["考试与面试", "Exams & interviews", "시험과 면접"],
+      [
+        "这可能是个关于评价的梦。最牵动你的是题目本身，还是别人看见你的答案？",
+        "This could be about being evaluated. What mattered more, the question or who would see your answer?",
+        "평가받는 일과 닿아 있을 수 있어요. 문제 자체와 답을 볼 사람 중 어느 쪽이 더 신경 쓰였나요?",
+      ],
+      [
+        "最近哪一件事，让你仿佛又坐回了考场？",
+        "What recent moment put you back in that exam seat?",
+        "최근에 다시 시험장에 앉은 듯했던 순간이 있었나요?",
+      ],
+      [
+        "纸翻到背面，只有一道题。请写下你希望被问到的问题。",
+        "On the back of the page there is just one task. Write the question you wish someone would ask you.",
+        "종이를 뒤집으니 문항이 하나뿐이다. 누군가 내게 물어봐 주었으면 하는 질문을 쓰시오.",
+      ],
+      [
+        "书里把桌上的书卷和仕途联系起来。古人也会把读书和前程放在同一个梦里。",
+        "In the old book, a volume on a desk is linked with public office. Study and future prospects share a scene.",
+        "옛 해몽서는 책상 위의 책을 벼슬길과 연결했어요. 공부와 앞날이 한 장면에 담겨 있네요.",
+      ],
+    ],
+    [
+      "late",
+      /迟到|遲到|来不及|來不及|赶不上|趕不上|误[机車车]|错过|錯過|没赶上|沒趕上|赶时间|没搭上|\b(?:running late|too late|i was late|late for|miss(?:ed|ing) (?:the |my |a )?(?:bus|train|flight|plane|deadline))\b|지각|늦었|늦는|놓쳤|놓치/i,
+      ["迟到与错过", "Running late", "지각과 놓침"],
+      [
+        "那份着急也许藏着一个很在意的约定。错过以后，梦里谁会等你？",
+        "The rush might point to a commitment you care about. Who in the dream would wait for you?",
+        "서두른 마음 뒤에는 소중한 약속이 있을지도 몰라요. 꿈속에서 누가 기다려 줄까요?",
+      ],
+      [
+        "如果时间多出十分钟，最先想做什么？",
+        "If you had ten extra minutes, what would you do first?",
+        "시간이 십 분 더 생긴다면 가장 먼저 무엇을 하고 싶나요?",
+      ],
+      [
+        "钟面轻轻往回拨了十分钟。口袋里多了一张写着「慢慢来」的小票。",
+        "The clock winds back ten minutes. A slip in my pocket reads “Take your time.”",
+        "시계가 십 분 뒤로 돌아간다. 주머니에 ‘천천히 와’라고 적힌 쪽지가 생겼다.",
+      ],
+    ],
+    [
+      "lost",
+      /迷路|找不到路|走丢|走失|走不出|迷宫|迷宮|回不去|找不到出口|找不到家|走错|走錯|\b(?:got lost|was lost|lost my way|maze|labyrinth|find my way|find the exit)\b|길을 잃|길을 못|미로|길을 헤매/i,
+      ["迷路", "Losing the way", "길 잃음"],
+      [
+        "也许你还记得要去哪里，只是不知道该信哪一块路牌。",
+        "You may know where you want to go but be unsure which sign to trust.",
+        "가고 싶은 곳은 분명한데 어느 이정표를 믿어야 할지 헷갈리는 장면일 수 있어요.",
+      ],
+      [
+        "如果只能问一个人方向，你会问谁？为什么？",
+        "If you could ask one person for directions, who would you ask and why?",
+        "한 사람에게만 길을 물을 수 있다면 누구에게 묻고 싶나요? 왜일까요?",
+      ],
+      [
+        "我走回同一个路口。这次墙上多了一支粉笔，我把走过的路画了下来。",
+        "I reach the same corner again. This time there is chalk on the wall. I trace the route I took.",
+        "또 같은 모퉁이다. 이번에는 벽에 분필이 있어 지금까지 걸어온 길을 그려 본다.",
+      ],
+      [
+        "旧书把四面通畅的路和荆棘泥泞的路分开看。回想一下，路本身好走吗？",
+        "The old text distinguishes open crossroads from muddy, thorny roads. How did the path feel underfoot?",
+        "옛 책에서는 사방이 트인 길과 진흙과 가시가 있는 길을 구분했어요. 발밑의 길은 어땠나요?",
+      ],
+    ],
+    [
+      "teeth",
+      /牙齿|牙齒|门牙|門牙|掉牙|拔牙|牙掉|牙碎|牙都掉|牙松|掉了.{0,8}颗牙|松牙|\b(?:teeth|tooth|molar|dentist)\b|이빨|치아|이가 빠|어금니|앞니/i,
+      ["牙齿", "Teeth", "치아"],
+      [
+        "牙齿的变化可能让你格外在意自己的声音，或别人看到的表情。",
+        "A change in your teeth might bring attention to your voice or how others see your face.",
+        "치아가 달라지면서 목소리나 남에게 보이는 표정이 더 신경 쓰였을 수 있어요.",
+      ],
+      [
+        "回想最近一次很想开口的瞬间。当时想说什么？",
+        "Recall a moment you wanted to speak up. What were the words?",
+        "최근에 말하고 싶었던 순간을 떠올려 보세요. 어떤 말이었나요?",
+      ],
+      [
+        "我对着镜子试着说话。每个字都像一粒小小的珍珠，稳稳落在掌心。",
+        "I try speaking into a mirror. Each word lands like a small pearl in my hand.",
+        "거울을 보며 말을 해 본다. 한 글자씩 작은 진주가 되어 손바닥에 내려앉는다.",
+      ],
+      [
+        "旧书分别写了牙齿脱落和掉牙后长出新牙两种情景。可以借这个区别，看看梦停在了哪一步。",
+        "The old text separates losing a tooth from seeing a new one grow. At what point did the scene stop?",
+        "옛 책은 이가 빠지는 장면과 새 이가 나는 장면을 구분해요. 꿈은 어느 순간에 멈췄나요?",
+      ],
+    ],
+    [
+      "deceased",
+      /去世|过世|過世|已故|离世|離世|逝去|亡故|已逝|死去的|\b(?:deceased|passed away|late (?:mother|father|friend|grandmother|grandfather)|who died)\b|돌아가신|세상을 떠난|고인/i,
+      ["故人", "Someone who died", "세상을 떠난 사람"],
+      [
+        "梦也许留住了对方一个很平常的动作。那一刻你最想多停留多久？",
+        "The dream may have held on to an ordinary gesture. How long would you have liked to stay in that moment?",
+        "꿈에 그 사람의 평소 몸짓 하나가 남았을 수도 있어요. 그 순간에 얼마나 더 머물고 싶었나요?",
+      ],
+      [
+        "有什么声音、气味或日常小事，会让你想起对方？",
+        "What sound, smell or daily ritual reminds you of them?",
+        "어떤 소리나 냄새, 일상의 작은 일이 그 사람을 떠올리게 하나요?",
+      ],
+      [
+        "我把这一刻夹进一本书里。合上书时，一条细细的书签还露在外面。",
+        "I press this moment between two pages. When I close the book, a thin ribbon still marks the place.",
+        "이 순간을 책장 사이에 끼워 둔다. 책을 덮어도 가느다란 책갈피가 살짝 보인다.",
+      ],
+      [
+        "旧书里有梦见已故长辈的记载。这样的重逢也曾被人珍重地写下。",
+        "Dreams of meeting a departed elder appear in the old book. Others have also felt such reunions were worth recording.",
+        "옛 책에도 세상을 떠난 어른을 만나는 꿈이 실려 있어요. 이런 재회를 글로 남긴 사람들이 있었네요.",
+      ],
+    ],
+    [
+      "ex",
+      /前任|前男友|前女友|初恋|初戀|前夫|前妻|分手|\b(?:my ex|ex[- ](?:wife|husband|boyfriend|girlfriend|partner)|first love|broke up)\b|전남친|전여친|전 (?:남자친구|여자친구|애인)|헤어진|첫사랑/i,
+      ["旧情", "Past relationship", "지나간 인연"],
+      [
+        "这次重逢也许让你想起当时的自己。那时候的你和现在有什么不同？",
+        "This meeting might bring back the person you were then. What is different about you today?",
+        "다시 만난 장면에 그 시절의 내 모습이 담겨 있을지도 몰라요. 지금과 무엇이 달라졌나요?",
+      ],
+      [
+        "想到那段日子，最先浮现的是哪一件小事？",
+        "Which small detail comes back first when you think of those days?",
+        "그때를 생각하면 어떤 사소한 일이 가장 먼저 떠오르나요?",
+      ],
+      [
+        "一张旧照片从书页间滑出来。我翻到背面，给那时的自己写了一句近况。",
+        "An old photo slips from a book. On the back I write a line to my younger self about today.",
+        "책에서 오래된 사진이 미끄러져 나온다. 뒷면에 그때의 나에게 보내는 요즘 소식을 한 줄 적는다.",
+      ],
+    ],
+    [
+      "snake",
+      /蛇|\b(?:snakes?|serpents?|cobra|python|viper)\b|뱀/i,
+      ["蛇", "Snake", "뱀"],
+      [
+        "在这幅画面里，距离也许比蛇本身更值得留意。你看得见它，它看得见你吗？",
+        "Distance may matter here. You could see the snake. Could it see you?",
+        "이 장면에서는 거리가 중요할 수도 있어요. 나는 뱀을 봤는데 뱀도 나를 봤나요?",
+      ],
+      [
+        "第一次对蛇留下印象是什么时候？是听来的故事，还是亲眼见过？",
+        "What is your first memory of a snake, in a story or in real life?",
+        "뱀을 처음 기억하게 된 건 이야기에서였나요, 직접 봤을 때였나요?",
+      ],
+      [
+        "草丛安静下来，地上留着一条蜿蜒的线。我沿着它看去，尽头是一朵白花。",
+        "The grass goes quiet. A winding line in the earth leads my eyes to a white flower.",
+        "풀숲이 조용해진다. 땅에 남은 구불구불한 선 끝에 흰 꽃 한 송이가 보인다.",
+      ],
+      [
+        "《周公解梦》把蛇化成龙和得到帮助联系起来。你的梦里，蛇有没有变化？",
+        "The old book links a snake turning into a dragon with receiving help. Did the snake change in your dream?",
+        "주공해몽에서는 뱀이 용으로 변하는 장면을 도움과 연결해요. 꿈속에서 뱀의 모습이 달라졌나요?",
+      ],
+    ],
+    [
+      "flight",
+      /飞翔|飛翔|飞起来|飛起來|飞上|飛上|飞行(?!员|器)|在飞|在飛|会飞|會飛|飞了起来|悬浮|漂浮在空|\b(?:flying|fly|flew|soaring|floating in the air)\b|날아|날고|하늘을 나는|공중에 뜨/i,
+      ["飞翔", "Flying", "날기"],
+      [
+        "从空中看，熟悉的东西都变小了。也许你很想换个距离看一件事。",
+        "Familiar things shrink from the air. You might want some distance from a situation.",
+        "위에서 보면 익숙한 것도 작아져요. 한 걸음 떨어져서 보고 싶은 일이 있을까요?",
+      ],
+      [
+        "飞过去时，最想在哪个地方多停一会儿？",
+        "Where would you linger on your way over?",
+        "어디를 지날 때 좀 더 머물고 싶나요?",
+      ],
+      [
+        "我在屋顶上方停住。一阵上升的暖风，托起了一封没有地址的信。",
+        "I hover above the roofs. A warm current lifts a letter with no address.",
+        "지붕 위에 잠시 머문다. 따뜻한 바람이 주소 없는 편지를 띄워 올린다.",
+      ],
+      [
+        "《周公解梦》把飞上天空与富贵联系在一起。你自己最看重的是高度，还是自由？",
+        "The old book pairs flight into the sky with prosperity. Did you value the height or the freedom?",
+        "주공해몽은 하늘로 오르는 꿈을 부귀와 연결해요. 높이와 자유 중 어느 쪽이 더 소중했나요?",
+      ],
+    ],
+    [
+      "water",
+      /^海(?:$|\s)|大海|海[水洋面浪边邊底里裡上岸啸嘯滩灘]|[在看向到片入见見]海|波浪|[江河湖潭溪](?!南|北|州|西|东|口区)|池塘|温泉|泉水|水(?!果|平|饺|泥|彩|杯|壶|管|龙头|晶)|游泳|涨潮|退潮|溺[死亡]|\b(?:ocean|sea|beach|waves?|lakes?|rivers?|pools?|water|underwater|flood(?:ed)?|swimming|swam|drown(?:ed|ing)?|tsunami|tide)\b|바다|파도|수영|호수|강물|강가|홍수|물속|물에|물가|물결|물이 차/i,
+      ["水与海", "Water", "물과 바다"],
+      [
+        "水可以托住人，也会把人推远。梦里的你能决定往哪边去吗？",
+        "Water can hold you up or carry you away. Could you choose your direction?",
+        "물은 몸을 띄워 주기도 하고 떠밀기도 해요. 어느 쪽으로 갈지 정할 수 있었나요?",
+      ],
+      [
+        "这片水像你去过的哪个地方？当时谁和你在一起？",
+        "Which real place did this water resemble? Who was there with you?",
+        "이 물은 가 본 곳 중 어디를 닮았나요? 그때 누구와 함께했나요?",
+      ],
+      [
+        "水面上漂来一只纸船。我伸出手，它在我指尖打了个转。",
+        "A paper boat drifts over and turns in a circle at my fingertips.",
+        "종이배 한 척이 물 위로 흘러와 손끝에서 한 바퀴 돈다.",
+      ],
+      [
+        "旧书把在水中自在游动视作好景象。回到自己的梦，水给你的感觉怎样？",
+        "Moving at ease in water is a welcome image in the old text. How did the water feel to you?",
+        "옛 책에서는 물속에서 자유롭게 움직이는 장면을 좋게 여겼어요. 꿈속의 물은 어떤 느낌이었나요?",
+      ],
+    ],
+    [
+      "travel",
+      /火车|火車|列车|列車|地铁|地鐵|车站|車站|末班车|末班車|末班|最后一班车|赶车|趕車|公交|巴士|高铁|高鐵|机场|機場|航班|飞机|飛機|旅行|开车|船|坐车|坐車|\b(?:trains?|stations?|subway|platform|buses|bus|flight|planes?|airport|travel|cars?|driving|boat|ship|ferry)\b|기차|막차|열차|지하철|버스|비행기|공항|여행|운전|자동차|정류장/i,
+      ["旅途", "Travel", "여행"],
+      [
+        "这次出发也许有两面，想去的地方和舍不得离开的地方。哪边更清楚？",
+        "A departure can hold both a destination and a place you miss. Which was clearer?",
+        "떠나고 싶은 곳과 두고 오기 아쉬운 곳이 함께 있을 수 있어요. 어디가 더 선명했나요?",
+      ],
+      [
+        "最近有没有一趟你想去却还没动身的旅程？",
+        "Is there a trip you have been putting off?",
+        "요즘 미뤄 둔 여행이 있나요?",
+      ],
+      [
+        "广播里响起一段熟悉的旋律。下一站的名字竟然是我小时候住过的街道。",
+        "A familiar tune plays over a loudspeaker. The next stop has the name of my childhood street.",
+        "안내 방송에서 익숙한 곡이 흘러나온다. 다음 정거장 이름은 어릴 적 살던 거리다.",
+      ],
+      [
+        "古书写车时，特意区分了车走得动和走不动。你的旅程顺畅吗？",
+        "The old text distinguishes a moving carriage from one that stalls. How smoothly did your journey go?",
+        "옛 기록은 수레가 갈 때와 멈출 때를 구분해요. 꿈속 여정은 순조로웠나요?",
+      ],
+    ],
+    [
+      "school",
+      /学校|學校|大学|大學|中学|中學|小学|小學|校园|校園|教室|老师|老師|同学|同學|上课|上課|作业|作業|宿舍|\b(?:school|campus|classroom|university|college|homework|classmates?|teacher|dorm)\b|학교|교실|학원|선생님|동창|숙제/i,
+      ["校园", "School", "학교"],
+      [
+        "重回校园可能带回了当时的角色。梦里你还是从前的年纪吗？",
+        "School may bring back a role you once had. How old were you in the dream?",
+        "학교에 돌아가 예전의 역할을 다시 맡은 걸까요? 꿈속 나이도 그때와 같았나요?",
+      ],
+      [
+        "如果回到以前的教室，你会坐到谁旁边？",
+        "Who would you sit next to in your old classroom?",
+        "예전 교실로 돌아간다면 누구 옆에 앉고 싶나요?",
+      ],
+      [
+        "下课铃响了。黑板上慢慢浮出一张我当年没画完的画。",
+        "The bell rings. A drawing I never finished at school slowly appears on the board.",
+        "종이 울린다. 칠판에 그때 못다 그린 그림이 서서히 나타난다.",
+      ],
+      [
+        "旧书用读书的身影来写聪慧。梦里有没有一件你仍想学会的事？",
+        "In the old book, a reader evokes intelligence. Is there anything you still want to learn?",
+        "옛 책은 책을 읽는 모습을 총명함과 연결해요. 아직 배우고 싶은 게 있나요?",
+      ],
+    ],
+    [
+      "family",
+      /家人|亲人|親人|妈妈|媽媽|我妈|我爸|母亲|母親|爸爸|父亲|父親|爸妈|爸媽|父母|姥姥|姥爷|外婆|外公|爷爷|爺爺|奶奶|姐姐|弟弟|妹妹|哥哥|女儿|儿子|\b(?:family|mum|mom|dad|mama|mother|father|parents?|grandparents?|grandma|grandmother|grandpa|grandfather|sister|brother|son|daughter)\b|가족|부모|엄마|아빠|어머니|아버지|할머니|할아버지|언니|동생|누나/i,
+      ["家人", "Family", "가족"],
+      [
+        "这个熟悉的人也许带回了一种老习惯。梦里谁在照顾谁？",
+        "A familiar face may bring back a familiar role. Who was looking after whom?",
+        "익숙한 얼굴과 함께 예전의 역할이 돌아왔을까요? 누가 누구를 돌봤나요?",
+      ],
+      [
+        "听到家人的声音，最先想起哪句口头禅？",
+        "What familiar phrase do you hear in their voice?",
+        "그 목소리로 자주 듣던 말이 무엇인가요?",
+      ],
+      [
+        "桌上摆着一本相册。最后一页空着，旁边是一支蓝笔。",
+        "An album lies on the table. The last page is empty, a blue pen beside it.",
+        "탁자에 앨범이 놓여 있다. 빈 마지막 장 옆에는 파란 펜이 있다.",
+      ],
+    ],
+    [
+      "door",
+      /一扇[^\n]{0,10}[门門]|扇门|门口|开门|木门|門口|開門|[门門]锁|[大房前後后铁鐵]门|[门門]开|推门|敲门|关门|^[门門](?:$|\s)|\b(?:doors?|doorways?|gates?|doorbell|doorknob)\b|현관문|문으로|문고리|문을 (?:열|두드|닫)|문이 (?:열|닫)/i,
+      ["门", "Door", "문"],
+      [
+        "这扇门划出了一条界线。你更想走进去，还是想让谁留在外面？",
+        "The door marks a boundary. Did you want to step inside or to keep someone out?",
+        "이 문은 경계가 될 수 있어요. 안으로 들어가고 싶었나요, 누군가 들어오지 않길 바랐나요?",
+      ],
+      [
+        "如果门后是某个你熟悉的地方，最先会闻到什么味道？",
+        "If somewhere familiar were behind that door, what would you smell first?",
+        "문 뒤가 익숙한 곳이라면 어떤 냄새가 제일 먼저 날까요?",
+      ],
+      [
+        "门缝下滑出一把纸钥匙。我把它展开，里面画着门另一边的景色。",
+        "A paper key slides under the door. Unfolded, it shows a drawing of the other side.",
+        "문틈으로 종이 열쇠가 밀려 나온다. 펼쳐 보니 문 너머의 풍경이 그려져 있다.",
+      ],
+      [
+        "《周公解梦》以门户受阻来说事情难以推进。你的门是敞开的，还是需要钥匙？",
+        "The old text links a blocked doorway with stalled plans. Was the door open or did it need a key?",
+        "주공해몽은 막힌 문을 더디게 진행되는 일과 연결해요. 문이 열려 있었나요, 열쇠가 필요했나요?",
+      ],
+    ],
+    [
+      "rain",
+      /下雨|雨[水伞傘滴天中后後声聲]|[大暴小淋阵陣]雨|打雷|雷声|\b(?:rain(?:ing|ed|storm|drops?)?|thunder|storm|umbrella)\b|폭우|소나기|빗소리|비가 내|비가 오|우산|천둥/i,
+      ["风雨", "Rain", "비"],
+      [
+        "在雨里，停下来等一等和继续往前走都说得通。梦里的你有没有选择？",
+        "Rain can invite a pause or make you hurry on. Did you have a choice?",
+        "비가 오면 쉬어 가거나 서두를 수도 있죠. 꿈속에서는 선택할 수 있었나요?",
+      ],
+      [
+        "记得哪一次和别人共撑一把伞吗？",
+        "Do you remember sharing an umbrella with someone?",
+        "누군가와 우산을 같이 쓴 기억이 있나요?",
+      ],
+      [
+        "雨停了，屋檐还在滴水。我踩过一个水洼，听到一声清脆的琴音。",
+        "The rain stops but the eaves are still dripping. I step in a puddle and hear a single piano note.",
+        "비가 그치고 처마 끝에 물방울이 맺혔다. 물웅덩이를 밟자 피아노 소리가 난다.",
+      ],
+      [
+        "古书把雨过天晴和忧愁消散放在一起。你的梦里天色有变吗？",
+        "The old text pairs clearing skies after rain with easing worries. Did your sky change?",
+        "옛 책은 비가 갠 하늘을 걱정이 가시는 모습과 나란히 놓아요. 꿈속 하늘도 달라졌나요?",
+      ],
+    ],
+    [
+      "bridge",
+      /桥|橋|\bbridges?\b|다리를 건너|다리 위|육교/i,
+      ["桥", "Bridge", "다리"],
+      [
+        "在两端之间，哪一边更让你牵挂？桥也许把两种愿望放到了一起。",
+        "A bridge can connect two wishes. Which end drew your attention?",
+        "다리가 두 가지 바람을 이어 주는 걸까요? 어느 쪽이 마음에 더 남았나요?",
+      ],
+      [
+        "要请一个人一起过桥，你会叫谁？",
+        "Who would you invite to cross with you?",
+        "함께 다리를 건너자고 누구를 부르고 싶나요?",
+      ],
+      [
+        "我把手放到栏杆上，整座桥像琴弦一样轻轻响起来。",
+        "When I touch the railing, the whole bridge hums like a guitar string.",
+        "난간에 손을 얹으니 다리 전체가 기타 줄처럼 가볍게 울린다.",
+      ],
+      [
+        "古书把修桥和和睦联系起来。现实里有没有一段关系，你想再走近一点？",
+        "The old book associates mending a bridge with harmony. Would you like to be closer to someone?",
+        "옛 책은 다리를 고치는 일을 화목함과 연결해요. 조금 더 가까워지고 싶은 사람이 있나요?",
+      ],
+    ],
+    [
+      "home",
+      /老家|房子|房间|房間|卧室|回家|家里|家裡|老宅|旧屋|屋子|搬家|公寓|家门|\b(?:house|apartment|room|bedroom|home|kitchen|attic)\b|집에|집이|우리 집|본가|고향|부엌|아파트|침실/i,
+      ["家与房间", "Home & rooms", "집과 방"],
+      [
+        "熟悉的房间里，哪一样东西和记忆里不同？它也许提示了一处你在意的变化。",
+        "What was different from the room you remember? It might point to a change that matters to you.",
+        "기억 속 방과 달라진 점이 있나요? 마음에 걸리는 변화가 거기 있을지도 몰라요.",
+      ],
+      [
+        "如果只能从那里带回一件东西，你会拿什么？",
+        "What one thing would you take home from there?",
+        "그곳에서 한 가지만 가져온다면 뭘 고르겠어요?",
+      ],
+      [
+        "我挪开书架，在背后发现一扇小窗。窗外竟然是另一个季节。",
+        "Behind the bookcase I find a small window. Outside, it is a different season.",
+        "책장 뒤에 작은 창이 있다. 창밖은 다른 계절이다.",
+      ],
+      [
+        "旧书把修葺一新的房屋看作好景象。你想保留原样，还是改动一处？",
+        "The old text welcomes a house made new. What would you keep or change?",
+        "옛 책에서는 새로 단장한 집을 반겼어요. 그대로 둘 것과 바꾸고 싶은 게 있나요?",
+      ],
+    ],
+    [
+      "work",
+      /同事|工作|上班|老板|老闆|领导|加班|辞职|开会|公司|办公室|\b(?:office|boss|colleagues?|coworker|workplace|meeting|deadline|at work|job)\b|직장|사무실|회사|동료|야근|상사|출근/i,
+      ["工作", "Work", "일"],
+      [
+        "梦里也许还留着一件没收尾的事。你想完成它，还是想有人分担？",
+        "Something may still feel unfinished. Do you want to finish it or share the load?",
+        "아직 끝나지 않은 일이 마음에 남았을까요? 마치고 싶나요, 나누고 싶나요?",
+      ],
+      [
+        "最近一次下班后还在想的，是哪段对话？",
+        "Which conversation followed you home from work?",
+        "퇴근 후에도 떠오른 대화가 있었나요?",
+      ],
+      [
+        "桌面上的文件折成纸飞机，一架接一架从窗口飞走了。",
+        "The papers on my desk fold into planes and glide out the window one by one.",
+        "책상 위 서류들이 종이비행기로 접혀 하나씩 창밖으로 날아간다.",
+      ],
+    ],
+    [
+      "fire",
+      /大火|火灾|火災|着火(?!车|車)|著火(?!车|車)|火焰|火光|燃烧|燃燒|起火|\b(?:fire|flames?|burning|wildfire)\b|화재|불길|불이 나|불이 났|불꽃/i,
+      ["火", "Fire", "불"],
+      [
+        "火既能照亮，也能让人想后退。你在梦里离它多远？",
+        "A flame lights a scene and can also make you step back. How close were you?",
+        "불은 주변을 밝히기도 하고 물러서게도 해요. 얼마나 가까이 있었나요?",
+      ],
+      [
+        "想起最近一次看见火光的地方，哪里和梦里相似？",
+        "Where did you last see firelight? What felt similar?",
+        "최근 불빛을 본 곳과 꿈속 장면은 어떻게 닮았나요?",
+      ],
+      [
+        "远处的火光化作一盏盏纸灯，沿着小路依次亮起。",
+        "The distant glow becomes a line of paper lanterns lighting up along a path.",
+        "멀리 보이던 불빛이 종이등으로 변해 길을 따라 차례로 켜진다.",
+      ],
+      [
+        "《周公解梦》把举火赶路和一路通畅联系起来。那束光照见了什么？",
+        "The old text links walking by torchlight with a clear path. What did the light reveal?",
+        "주공해몽은 횃불을 든 걸음을 순조로운 길과 연결해요. 불빛에 무엇이 보였나요?",
+      ],
+    ],
+    [
+      "pet",
+      /猫|貓|狗|小犬|宠物|寵物|\b(?:cats?|kittens?|dogs?|pupp(?:y|ies)|pets?)\b|고양이|강아지|반려동물|반려견/i,
+      ["猫狗与宠物", "Pets", "반려동물"],
+      [
+        "梦里这份陪伴有多近？有时一只小动物靠近的方式，会让人想起某段关系。",
+        "How close was this companion? The way an animal approaches can recall a relationship.",
+        "얼마나 가까이 있었나요? 동물이 다가오는 모습에서 어떤 관계가 떠오르기도 해요.",
+      ],
+      [
+        "它的一个小动作像谁？",
+        "Who does one of its small gestures remind you of?",
+        "작은 몸짓 하나가 누구를 떠올리게 하나요?",
+      ],
+      [
+        "地上印出一串小脚印。我跟到尽头，发现一块晒得暖烘烘的毯子。",
+        "Tiny prints appear on the floor. I follow them to a blanket warm from the sun.",
+        "바닥에 작은 발자국이 생겼다. 따라가 보니 햇살에 데워진 담요가 있다.",
+      ],
+      [
+        "旧书写到猫捕鼠和狗吠。回想一下，你梦里的动物在做什么？",
+        "The old book describes a cat hunting mice and a dog barking. What was your animal doing?",
+        "옛 책에는 쥐를 잡는 고양이와 짖는 개가 나와요. 꿈속 동물은 무엇을 했나요?",
+      ],
+    ],
+  ];
+
+  const feelings = {
+    calm: [
+      "醒来的平静，和梦里一样吗？",
+      "Did you feel as calm in the dream as you did on waking?",
+      "꿈속에서도 깨어났을 때처럼 평온했나요?",
+    ],
+    happy: [
+      "醒来时的开心，最想留在哪一幕？",
+      "Which scene would you keep for the joy you felt on waking?",
+      "깨어났을 때의 기쁨을 어느 장면에 간직하고 싶나요?",
+    ],
+    afraid: [
+      "醒来还有些害怕，可以先想想哪里让你觉得安全。",
+      "If the fear lingers, you can start with a place that feels safe.",
+      "깨어나서도 무서웠다면 안전하다고 느끼는 곳부터 떠올려 봐도 좋아요.",
+    ],
+    sad: [
+      "带着难过醒来，最希望有人听懂哪一句话？",
+      "Waking up sad, what do you wish someone understood?",
+      "슬픈 마음으로 깨어났을 때 누가 어떤 말을 알아주길 바랐나요?",
+    ],
+    angry: [
+      "醒来时的气愤，或许值得用一句「我希望」来表达。",
+      "You might put the anger you woke up with into a sentence beginning “I wish”.",
+      "깨어났을 때의 화를 ‘나는 이랬으면 좋겠어’로 표현해 봐도 좋아요.",
+    ],
+    confused: [
+      "带着疑惑醒来，可以先把梦中最不合常理的地方圈出来。",
+      "If you woke puzzled, start by circling what made the least sense.",
+      "깨어나 어리둥절했다면 가장 앞뒤가 맞지 않는 부분에 표시해 보세요.",
+    ],
+    relieved: [
+      "醒来松了口气，是哪一件事终于可以放下了？",
+      "What could you finally let go of when you woke up relieved?",
+      "안도하며 깨어났을 때 무엇을 비로소 내려놓을 수 있었나요?",
+    ],
+  };
+  const excerpt = (s, n = 38) => {
+    const chars = Array.from(
+      (s || "")
+        .trim()
+        .replace(/\s+/g, " ")
+        .slice(0, 2 * n + 2),
+    );
+    return chars.length > n ? chars.slice(0, n).join("") + "…" : chars.join("");
+  };
+  function read(entry, lang = "zh") {
+    const i = lang === "en" ? 1 : lang === "ko" ? 2 : 0;
+    const say = (...variants) => variants[i];
+    const quote = (s) => say("「" + s + "」", "“" + s + "”", "‘" + s + "’");
+    const body = (entry.body || "").trim();
+    const cue = (entry.cue || "").trim();
+    const title = (entry.title || "").trim();
+    const context = [body, title].join("\n");
+    // A user-selected detail takes precedence, even if it has no dictionary entry.
+    const hits = scenes.filter((s) => s[1].test(cue) || s[1].test(context));
+    const primary = cue ? hits.find((s) => s[1].test(cue)) : hits[0];
+    if (primary) {
+      hits.splice(hits.indexOf(primary), 1);
+      hits.unshift(primary);
+    }
+    const motifs = hits.map((s) => ({ id: s[0], label: s[2][i] }));
+    const parts = body
+      .split(/[。！？.!?…\n]+/u)
+      .map((s) => s.trim())
+      .filter(Boolean);
+    const detail =
+      parts.find((s) => primary && primary[1].test(s)) || parts[parts.length - 1] || title || body;
+    const focus = excerpt(cue || detail) || say("那一刻", "that moment", "그 순간");
+    const anchor = quote(focus);
+    const intro = say(
+      "你写到" + anchor + "。",
+      "You wrote " + anchor + ". ",
+      anchor + "에 잠시 머물러 볼까요? ",
+    );
+    const idea = primary
+      ? primary[3][i]
+      : say(
+          "也许这幅画面留住了一种还没说出口的感觉。假如删去这个细节，梦里会少了什么？",
+          "This scene might hold a feeling you have yet to name. What would disappear from the dream if you left this detail out?",
+          "아직 이름 붙이지 못한 감정이 이 장면에 남아 있을 수 있어요. 이 부분을 지우면 꿈에서 무엇이 사라질까요?",
+        );
+    const mood = Object.hasOwn(feelings, entry.emotion) ? feelings[entry.emotion][i] : "";
+    const reflection = intro + idea + (mood ? (i ? " " : "") + mood : "");
+    const folkScene = hits.find((s) => s[6]);
+    const folk = folkScene
+      ? folkScene[6][i]
+      : say(
+          "本地收录的《周公解梦》意象里没有贴切的对应。不妨问问，家乡有没有关于" + anchor + "的说法？",
+          "There is no close parallel in this small selection from Zhougong. Is there a story about " +
+            anchor +
+            " where you grew up?",
+          "여기 실린 주공해몽의 소재 중에는 꼭 맞는 예가 없어요. " +
+            anchor +
+            "에 대해 어릴 때 들은 이야기가 있나요?",
+        );
+    const remembered = excerpt(entry.association);
+    const association = remembered
+      ? say(
+          "从" + anchor + "你想到了" + quote(remembered) + "。两幕里最像的地方是什么？又有什么不一样？",
+          "You connected " +
+            anchor +
+            " with " +
+            quote(remembered) +
+            ". Where do the two scenes overlap and where do they differ?",
+          anchor +
+            "에서 " +
+            quote(remembered) +
+            "까지, 두 장면의 어떤 점이 닮았고 또 어떤 점이 다른가요?",
+        )
+      : say("回到" + anchor + "。", "Go back to " + anchor + ". ", anchor + " 장면을 떠올려 보세요. ") +
+        (primary
+          ? primary[4][i]
+          : say(
+              "先写下脑海里冒出的三个词，选一个。最近什么时候，它也出现在了你的生活里？",
+              "Write the first three words that come to mind. Pick one. When did it last turn up in your life?",
+              "떠오르는 단어 세 개 중 하나를 고르세요. 최근 일상에서 그 단어를 언제 만났나요?",
+            ));
+    const ending = parts[parts.length - 1] || focus;
+    const last = quote(excerpt(ending));
+    const nextScene = cue ? primary : hits.find((s) => s[1].test(ending)) || primary;
+    const continuations = [
+      say(
+        "梦停在了" + last + "。下一秒，",
+        "The dream paused at " + last + ". Here is what happens next. ",
+        last + " 다음 장면이다. ",
+      ) +
+        (nextScene
+          ? nextScene[5][i]
+          : say(
+              "画面慢慢亮起来。原先没注意的角落里，有人给我留了一张小纸条。",
+              "The scene brightens. In a corner I missed, someone has left a note for me.",
+              "장면이 서서히 밝아진다. 미처 보지 못한 구석에 누군가 쪽지를 남겼다.",
+            )),
+      say(
+        "我对着" +
+          anchor +
+          "按下暂停。四周安静下来，只有我的影子还在动。它朝我招招手，指向一条我没走过的小路。",
+        "I press pause at " +
+          anchor +
+          ". Everything falls still except my shadow. It waves me over and points to a path I have never taken.",
+        anchor +
+          "에서 일시 정지를 누른다. 그림자만 움직인다. 내게 손짓하더니 한 번도 가지 않은 길을 가리킨다.",
+      ),
+      say(
+        "多年以后，我在旧书摊翻到一本绘本。翻开第一页，画的正是" +
+          anchor +
+          "。下一页空着，书里夹着一支我最喜欢的彩笔。",
+        "Years later I find a picture book at a stall. The first page shows " +
+          anchor +
+          ". The next page is blank. Tucked inside is a pencil in my favorite color.",
+        "몇 년 뒤 헌책방에서 그림책 한 권을 발견한다. 첫 장에는 " +
+          anchor +
+          "의 모습이 그려져 있다. 다음 장은 비어 있고 내가 좋아하는 색연필이 꽂혀 있다.",
+      ),
+    ];
+    const continuation = continuations[entry.variant === 1 ? 1 : entry.variant === 2 ? 2 : 0];
+    const otherAngles = hits
+      .filter((s) => s !== primary)
+      .slice(0, 3)
+      .map((s) => ({ label: s[2][i], idea: s[3][i], question: s[4][i] }));
+    return { motifs, focus, reflection, folk, association, continuation, otherAngles };
+  }
+  return { read };
+})();
+if (typeof module !== "undefined" && module.exports) module.exports = DreamLens;
+
+"use strict";
+
+// One complete journal per origin. Only an explicit save or erase writes to disk.
+// DreamCatcher/1 fixes the KDF parameters. Backups carry no executable settings.
+const DreamStore = (() => {
+  const name = "DreamCatcher.Holo.dreams.v1",
+    format = "DreamCatcher/1";
+  const limit = 10 * 1024 * 1024;
+  const lengths = {
+    id: 80,
+    date: 10,
+    title: 120,
+    body: 20000,
+    cue: 120,
+    emotion: 10,
+    association: 8000,
+    continuation: 8000,
+    note: 8000,
+  };
+  const emotions = ["", "calm", "happy", "afraid", "sad", "angry", "confused", "relieved"];
+  let session = null,
+    generation = 0;
+
+  function fail(code) {
+    throw Object.assign(new Error(code), { code });
+  }
+  function storage(operation) {
+    try {
+      return operation(globalThis.localStorage);
+    } catch {
+      fail("storage");
+    }
+  }
+  const read = () => storage((s) => s.getItem(name));
+  function validate(entries, code) {
+    if (!Array.isArray(entries) || entries.length > 5000) fail(code);
+    const ids = new Set();
+    let chars = 0;
+    for (const e of entries) {
+      if (!e || typeof e !== "object" || Object.keys(e).length !== 11) fail(code);
+      for (const [key, n] of Object.entries(lengths)) {
+        if (typeof e[key] !== "string" || e[key].length > n) fail(code);
+        chars += e[key].length;
+      }
+      if (chars > limit) fail("storage");
+      if (
+        !/^[a-zA-Z0-9-]+$/.test(e.id) ||
+        ids.has(e.id) ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(e.date) ||
+        e.date.startsWith("0000") ||
+        !Number.isFinite(Date.parse(e.date)) ||
+        new Date(e.date).toISOString().slice(0, 10) !== e.date ||
+        !e.body.trim() ||
+        !emotions.includes(e.emotion) ||
+        !(e.stress === null || (Number.isInteger(e.stress) && e.stress >= 0 && e.stress <= 10)) ||
+        ![0, 1, 2].includes(e.variant)
+      )
+        fail(code);
+      ids.add(e.id);
+    }
+    return entries;
+  }
+  function parse(text, code = "corrupt") {
+    if (typeof text !== "string" || text.length > limit) fail(code);
+    try {
+      return JSON.parse(text);
+    } catch {
+      fail(code);
+    }
+  }
+  function encode(buffer) {
+    const bytes = new Uint8Array(buffer);
+    let raw = "";
+    for (let i = 0; i < bytes.length; i += 8192)
+      raw += String.fromCharCode(...bytes.subarray(i, i + 8192));
+    return btoa(raw);
+  }
+  function decode(text, size) {
+    if (typeof text !== "string") fail("corrupt");
+    try {
+      const raw = atob(text);
+      if ((size ? raw.length !== size : raw.length < 18) || btoa(raw) !== text) fail("corrupt");
+      const bytes = new Uint8Array(raw.length);
+      for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+      return bytes;
+    } catch {
+      fail("corrupt");
+    }
+  }
+  function unpack(text) {
+    const doc = parse(text);
+    if (!doc || doc.format !== format) fail("corrupt");
+    const fields = Object.keys(doc).length;
+    if (fields === 2) return { entries: validate(doc.entries, "corrupt") };
+    if (fields !== 4) fail("corrupt");
+    return { salt: decode(doc.salt, 16), iv: decode(doc.iv, 12), data: decode(doc.ciphertext) };
+  }
+  function status() {
+    const text = read();
+    return text === null ? "empty" : unpack(text).entries ? "plain" : "locked";
+  }
+  function subtle() {
+    if (!globalThis.crypto?.subtle) fail("crypto");
+    return globalThis.crypto.subtle;
+  }
+  const utf8 = (text) => new TextEncoder().encode(text);
+  async function derive(password, salt) {
+    const api = subtle();
+    if (typeof password !== "string" || !password.trim() || password.length > 256) fail("invalid");
+    try {
+      const base = await api.importKey("raw", utf8(password), "PBKDF2", false, ["deriveKey"]);
+      return await api.deriveKey(
+        { name: "PBKDF2", hash: "SHA-256", iterations: 600000, salt },
+        base,
+        { name: "AES-GCM", length: 256 },
+        false,
+        ["encrypt", "decrypt"],
+      );
+    } catch {
+      fail("crypto");
+    }
+  }
+  const params = (iv) => ({ name: "AES-GCM", iv, additionalData: utf8(format) });
+  async function unlock(text, password) {
+    const doc = unpack(text);
+    if (doc.entries) return doc;
+    if (!password) fail("locked");
+    const key = await derive(password, doc.salt);
+    let bytes;
+    try {
+      bytes = await subtle().decrypt(params(doc.iv), key, doc.data);
+    } catch {
+      fail("locked");
+    } // A changed ciphertext and a wrong key both fail authentication.
+    const entries = validate(parse(new TextDecoder().decode(bytes)), "corrupt");
+    return { entries, key, salt: doc.salt };
+  }
+  function lock() {
+    session = null;
+    generation++;
+  }
+  async function open(password = "") {
+    lock();
+    const version = generation,
+      raw = read();
+    const { entries, key, salt } = raw === null ? { entries: [] } : await unlock(raw, password);
+    if (version !== generation || raw !== read()) fail("conflict");
+    session = { raw, key, salt };
+    return entries;
+  }
+  function current() {
+    if (!session) fail("locked");
+    if (session.raw !== read()) fail("conflict");
+    return session;
+  }
+  async function commit(previous, next) {
+    // Compare after all async crypto work, inside a cross-tab lock when supported.
+    // Browsers without Web Locks use the same synchronous stale-snapshot check.
+    const write = () => {
+      if (session !== previous || previous.raw !== read()) fail("conflict");
+      if (next.raw === null) storage((s) => s.removeItem(name));
+      else storage((s) => s.setItem(name, next.raw));
+      session = next;
+    };
+    if (!globalThis.navigator?.locks) return write();
+    try {
+      await navigator.locks.request(name, write);
+    } catch (e) {
+      fail(e.code === "conflict" ? "conflict" : "storage");
+    }
+  }
+  async function save(entries, password = "") {
+    const previous = current();
+    validate(entries, "invalid");
+    // Snapshot before awaiting key derivation. Subsequent edits stay in the editor.
+    const json = JSON.stringify(entries);
+    if (json.length > limit) fail("storage");
+    let { key, salt } = previous,
+      raw;
+    if (!key && password !== "") {
+      subtle();
+      salt = crypto.getRandomValues(new Uint8Array(16));
+      key = await derive(password, salt);
+    }
+    if (key) {
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      let data;
+      try {
+        data = await subtle().encrypt(params(iv), key, utf8(json));
+      } catch {
+        fail("crypto");
+      }
+      raw = JSON.stringify({ format, salt: encode(salt), iv: encode(iv), ciphertext: encode(data) });
+    } else {
+      raw = '{"format":"' + format + '","entries":' + json + "}";
+    }
+    if (raw.length > limit) fail("storage");
+    await commit(previous, { raw, key, salt });
+  }
+  async function erase() {
+    await commit(current(), { raw: null });
+  }
+  function backup() {
+    const text = read();
+    if (text === null) fail("empty");
+    unpack(text);
+    return text;
+  }
+  async function restore(text, password = "") {
+    return (await unlock(text, password)).entries;
+  }
+  return { status, open, save, lock, erase, backup, restore };
+})();
+if (typeof module !== "undefined" && module.exports) module.exports = DreamStore;
+
+"use strict";
+
+// Use only the caller's journal. The synthetic survey and the sleep importer
+// have no role in these comparisons. Dates are calendar keys, never local instants.
+const DreamPatterns = (() => {
+  const dayMs = 86400000;
+  const mean = (values) =>
+    values.length ? values.reduce((sum, n) => sum + n, 0) / values.length : null;
+  const clean = (s) => (s ?? "").normalize("NFKC").trim().replace(/\s+/gu, " ");
+  const key = (s) => clean(s).toLowerCase();
+  const labels = (entry) => [entry.cue, ...(entry.motifs ?? []).map((m) => m.label)].filter(Boolean);
+
+  function group(entries, select) {
+    const groups = new Map();
+    for (const entry of entries) {
+      const seen = new Set();
+      for (const raw of select(entry)) {
+        const name = key(raw);
+        if (!name || seen.has(name)) continue;
+        seen.add(name);
+        if (!groups.has(name)) groups.set(name, { key: clean(raw), count: 0, ids: [] });
+        const group = groups.get(name);
+        group.count++;
+        group.ids.push(entry.id);
+      }
+    }
+    return [...groups.values()].sort((a, b) => b.count - a.count);
+  }
+
+  function period(entries, endUTC, span) {
+    const byDay = new Map();
+    for (let i = span - 1; i >= 0; i--) {
+      const date = new Date(endUTC - i * dayMs).toISOString().slice(0, 10);
+      byDay.set(date, { date, ids: [], ratings: [] });
+    }
+    const within = entries.filter((entry) => byDay.has(entry.date));
+    const dates = new Map();
+    for (const { id, date, stress } of within) {
+      dates.set(id, date);
+      const day = byDay.get(date);
+      day.ids.push(id);
+      if (Number.isInteger(stress) && stress >= 0 && stress <= 10) day.ratings.push(stress);
+    }
+    // Equal weight for each rated date, even when several dreams share it.
+    const days = [...byDay.values()].map(({ date, ids, ratings }) => ({
+      date,
+      score: mean(ratings),
+      ids,
+    }));
+    const rated = days.filter((day) => day.score !== null);
+    const emotions = group(within, (entry) => [entry.emotion]);
+    const themes = group(within, labels);
+    const links = [];
+    if (rated.length >= 6) {
+      for (const theme of themes) {
+        if (theme.count < 3) continue;
+        const included = new Set(theme.ids.map((id) => dates.get(id)));
+        const yes = [],
+          no = [];
+        for (const day of rated) (included.has(day.date) ? yes : no).push(day.score);
+        if (yes.length >= 3 && no.length >= 3)
+          links.push({
+            ...theme,
+            days: yes.length,
+            mean: mean(yes),
+            others: mean(no),
+            otherDays: no.length,
+          });
+      }
+      links.sort((a, b) => b.days - a.days || b.count - a.count);
+    }
+    return {
+      start: days[0].date,
+      end: days[days.length - 1].date,
+      count: within.length,
+      days,
+      rated: rated.length,
+      mean: mean(rated.map((day) => day.score)),
+      emotions,
+      themes,
+      links,
+    };
+  }
+
+  function summary(entries, endDay, span) {
+    const end = Date.parse(endDay + "T00:00:00Z");
+    if (
+      !Number.isInteger(span) ||
+      span < 1 ||
+      span > 366 ||
+      !Number.isFinite(end) ||
+      new Date(end).toISOString().slice(0, 10) !== endDay
+    )
+      throw new RangeError("Invalid journal period");
+    const current = period(entries, end, span);
+    const previous = period(entries, end - span * dayMs, span);
+    const delta = current.rated >= 3 && previous.rated >= 3 ? current.mean - previous.mean : null;
+    return { current, previous, delta };
+  }
+
+  // Select literal overlaps, never infer topics from the emotion or rating.
+  // Remove common prompt language, keep distinctive words and short phrases.
+  const fillers = new Set(
+    (
+      "dream dreams dreamed dreamt dreaming about this that feel feels felt like reminds reminded something someone " +
+      "there those they them then when with from what where some have having been were could would last night " +
+      "today yesterday recent recently really again always just time first think thinking thought remember " +
+      "memory before after into myself very woke another remind makes made make still little back much " +
+      "때문에 생각 생각이 느낌 떠올라 떠올랐어 어제 오늘 났다 났어 나요 났어요 나서 난다 떠올랐다 나더라 " +
+      "다시 꿈에서 꿈에 최근 자꾸 어떤 같은 정말 그냥 내가 나는 나를 나의 많이 보니 너무 그때 자주"
+    ).split(" "),
+  );
+  function phrases(text) {
+    const result = new Set();
+    let last = "";
+    const chunks =
+      key(text)
+        .replace(
+          /让我想起|让我想到|联想到|想到|想起|记得|最近|今天|昨[天晚]|前几天|梦[到见里中]|感觉|好像|的时候|我的|那个|这个|[的了在和也我]/gu,
+          " ",
+        )
+        .match(/[\p{Script=Han}]+|[\p{Script=Hangul}]+|[\p{Script=Latin}]+/gu) ?? [];
+    for (const chunk of chunks) {
+      if (/\p{Script=Han}/u.test(chunk)) {
+        // Overlapping fragments handle unspaced Chinese sentences. Prefer
+        // exact full phrases, while still finding details inside longer text.
+        const chars = Array.from(chunk);
+        for (let n = 3; n <= Math.min(7, chars.length); n++) {
+          for (let i = 0; i <= chars.length - n; i++) result.add(chars.slice(i, i + n).join(""));
+        }
+        if (chars.length === 2) result.add(chunk);
+        last = "";
+        continue;
+      }
+      const ko = /\p{Script=Hangul}/u.test(chunk);
+      const word = ko
+        ? chunk.replace(/^(.{2,}?)(에서|에게|에는|으로|은|는|이|가|을|를|에|와|과|의)$/u, "$1")
+        : chunk;
+      if (fillers.has(chunk) || fillers.has(word) || word.length < (ko ? 2 : 4)) {
+        last = "";
+        continue;
+      }
+      // Keep the original too. A final 이 may be part of a noun (고양이).
+      if (ko && chunk.length <= 40) result.add(chunk);
+      if (last && word.length <= 40) result.add(last + " " + word);
+      if (word.length <= 40) result.add(word);
+      last = word.length <= 40 ? word : "";
+    }
+    return result;
+  }
+
+  // Explicit cues can recur in prose even when there is no built-in motif
+  // for them. Require word boundaries for Latin cues ("rain" vs "train").
+  function mentioned(cue, text) {
+    if (!cue || fillers.has(cue)) return false;
+    if (/[\p{Script=Han}\p{Script=Hangul}]/u.test(cue))
+      return [...cue].length >= 2 && text.includes(cue);
+    if (cue.length < 4 || !/\p{Script=Latin}/u.test(cue)) return false;
+    for (let i = text.indexOf(cue); i >= 0; i = text.indexOf(cue, i + 1)) {
+      const left = text[i - 1] ?? "",
+        right = text[i + cue.length] ?? "";
+      if (!/[\p{Script=Latin}0-9]/u.test(left + right)) return true;
+    }
+    return false;
+  }
+
+  function related(entry, entries) {
+    const cue = key(entry.cue);
+    const symbols = new Set(labels(entry).map(key));
+    const motifs = new Map((entry.motifs ?? []).filter((m) => m.id).map((m) => [m.id, m.label]));
+    const associations = phrases(entry.association);
+    const scene = (e) => phrases([e.title, e.body, e.cue].join(" "));
+    const prose = (e) => key([e.title, e.body, e.association].join(" · "));
+    const target = prose(entry);
+    const details = scene(entry);
+    const matches = [];
+    for (const old of entries) {
+      if (old.id === entry.id) continue;
+      const shared = new Map();
+      const add = (text) => {
+        if (key(text)) shared.set(key(text), clean(text));
+      };
+      for (const label of labels(old)) if (symbols.has(key(label))) add(label);
+      for (const motif of old.motifs ?? []) if (motifs.has(motif.id)) add(motifs.get(motif.id));
+      const oldCue = key(old.cue);
+      const sameCue = cue && cue === oldCue;
+      if (cue && !shared.has(cue) && mentioned(cue, prose(old))) add(entry.cue);
+      if (oldCue && !shared.has(oldCue) && mentioned(oldCue, target)) add(old.cue);
+      let score = (sameCue ? 10 : 0) + 4 * shared.size;
+      // Aside from explicit cues and motifs, at least one side must be a
+      // personal association. Two passing mentions alone are not a link.
+      let best = "",
+        both = false;
+      function consider(part, direct) {
+        if ((direct && !both) || (both === direct && part.length > best.length)) {
+          best = part;
+          both = direct;
+        }
+      }
+      for (const part of phrases(old.association)) {
+        if (associations.has(part)) consider(part, true);
+        else if (details.has(part)) consider(part, false);
+      }
+      if (!both && associations.size) {
+        for (const part of scene(old)) if (associations.has(part)) consider(part, false);
+      }
+      if (best && !shared.has(best)) {
+        score += both ? 6 : 3;
+        add(best);
+      }
+      if (shared.size) matches.push({ id: old.id, shared: [...shared.values()], date: old.date, score });
+    }
+    return matches
+      .sort((a, b) => b.score - a.score || b.date.localeCompare(a.date))
+      .map(({ id, shared }) => ({ id, shared }));
+  }
+  return { summary, related };
+})();
+if (typeof module !== "undefined" && module.exports) module.exports = DreamPatterns;
+
+// Dream pages. Keep drafts in memory, derived readings out of storage and all
+// diary content out of navigation, network requests and diagnostic messages.
+const inDreams = () => location.hash.endsWith("-dream");
+const DreamBook = (() => {
+  const root = $("dreams"),
+    dialog = $("dreamPrompt");
+  const blank = () => ({
+    id: "",
+    date: localDay(),
+    title: "",
+    body: "",
+    cue: "",
+    emotion: "",
+    stress: null,
+    association: "",
+    continuation: "",
+    note: "",
+    variant: 0,
+  });
+  let list = [],
+    enriched = [],
+    draft,
+    dirty = false,
+    reading = false,
+    angle = 0,
+    mode = "initial",
+    active = false,
+    days = 14,
+    end = "",
+    query = "",
+    filterIds = null,
+    limit = 6,
+    waiting = false,
+    readOnly = false;
+  const feelings = () => ({
+    "": t("还说不清", "Not sure", "잘 모르겠어요"),
+    calm: t("平静", "Calm", "평온함"),
+    happy: t("开心", "Happy", "기쁨"),
+    afraid: t("害怕", "Scared", "두려움"),
+    sad: t("难过", "Sad", "슬픔"),
+    angry: t("生气", "Angry", "화남"),
+    confused: t("困惑", "Confused", "혼란스러움"),
+    relieved: t("松了一口气", "Relieved", "안도감"),
+  });
+  const esc = (x) =>
+    String(x)
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;")
+      .replaceAll("'", "&#39;");
+  const clip = (s, n) => (Array.from(s).length > n ? Array.from(s).slice(0, n).join("") + "…" : s);
+  const nameOf = (e) => e.title.trim() || clip(e.body.trim(), 34);
+  const message = (s, err = false) => {
+    const el = $("dNotice");
+    if (el) {
+      el.textContent = s;
+      el.classList.toggle("d-error", err);
+    }
+  };
+  const fail = (err) =>
+    ({
+      storage: t(
+        "浏览器无法保存。请检查可用空间和网站存储权限。",
+        "Storage unavailable. Check space and site permissions.",
+        "저장 공간과 사이트 권한을 확인하세요.",
+      ),
+      corrupt: t(
+        "手记格式损坏或版本不匹配。",
+        "Damaged or incompatible journal.",
+        "파일이 손상되었거나 버전이 다릅니다.",
+      ),
+      locked: t(
+        "密码不对，或文件已损坏。",
+        "Wrong password or damaged file.",
+        "비밀번호가 다르거나 파일이 손상됐어요.",
+      ),
+      crypto: t(
+        "这里无法使用加密，请用更新的浏览器打开 HTTPS 在线版。",
+        "Use the HTTPS version in a recent browser for encryption.",
+        "최신 브라우저에서 HTTPS 버전을 열어 주세요.",
+      ),
+      conflict: t(
+        "其他页面改过这本手记。请先复制未保存的内容，再刷新。",
+        "Journal changed elsewhere. Copy unsaved text before reloading.",
+        "다른 창에서 변경됐어요. 글을 복사한 뒤 새로고침하세요.",
+      ),
+      invalid: t(
+        "检查日期与内容。每本最多 5,000 篇。",
+        "Check date and text. Limit 5,000 entries.",
+        "날짜와 내용을 확인하세요. 최대 5,000개까지 저장됩니다.",
+      ),
+    })[err?.code] ||
+    t(
+      "操作没有完成，请重试。",
+      "Couldn’t complete that action. Please retry.",
+      "완료하지 못했어요. 다시 시도하세요.",
+    );
+  const changed = () => {
+    dirty = true;
+    if ($("dKeep")) $("dKeep").textContent = $("dSave").textContent;
+    message(t("有改动，记得保存。", "Unsaved changes", "저장하지 않은 내용이 있어요."));
+  };
+  const leave = () =>
+    !dirty ||
+    confirm(t("放弃这次没保存的改动吗？", "Discard unsaved edits?", "저장하지 않은 내용을 버릴까요?"));
+  const go = (id) => {
+    const el = $(id);
+    if (el && inDreams()) {
+      el.scrollIntoView({ block: "nearest" });
+      el.focus({ preventScroll: true });
+    }
+  };
+  const setList = (rows) => {
+    list = rows.slice().sort((a, b) => b.date.localeCompare(a.date));
+    index();
+  };
+  const index = () => (enriched = list.map((e) => ({ ...e, motifs: DreamLens.read(e, lang).motifs })));
+  function passwordFields(newKey) {
+    return `<label>${t("手记密码", "Journal password", "일기 비밀번호")}<input id="dPass" type="password" autocomplete="off" maxlength="256" required></label>${newKey ? `<label>${t("再输入一次", "Repeat password", "비밀번호 확인")}<input id="dAgain" type="password" autocomplete="off" maxlength="256" required></label>` : ""}`;
+  }
+  // Use a dedicated dialog, never a URL or an HTML form submission.
+  function askPassword(newKey, canSkip = false) {
+    return new Promise((resolve) => {
+      const close = (p) => {
+        dialog.oncancel = null;
+        dialog.close();
+        dialog.replaceChildren();
+        resolve(p);
+      };
+      dialog.innerHTML = `<section class="entry"><h2 id="dpTitle">${newKey ? t("给手记上锁", "Protect this journal", "일기 잠금 설정") : t("备份密码", "Backup password", "백업 비밀번호")}</h2>
+      <p>${newKey ? t("密码至少 8 位。手记和以后的备份一起加密，忘记密码无法找回。", "Use 8 or more characters. The journal and future backups will be encrypted. Lost passwords cannot be recovered.", "8자 이상 입력하세요. 일기와 이후 백업이 암호화됩니다. 비밀번호를 잊으면 복구할 수 없어요.") : t("输入导出时的密码。", "Enter the password used for this backup.", "백업할 때 사용한 비밀번호를 입력하세요.")}</p>
+      ${passwordFields(newKey)}<p id="dpError" role="alert" class="d-error"></p>
+      <div class="actions"><button id="dpOK" class="primary">${newKey ? t("加密保存", "Encrypt & save", "암호화 저장") : t("打开", "Open", "열기")}</button><button id="dpCancel">${t("取消", "Cancel", "취소")}</button></div>
+      ${canSkip ? `<button id="dpPlain" class="d-link">${t("跳过密码，明文保存在此浏览器", "Save unencrypted in this browser", "비밀번호 없이 이 브라우저에 저장")}</button>` : ""}</section>`;
+      dialog.oncancel = (e) => {
+        e.preventDefault();
+        close(null);
+      };
+      $("dpCancel").onclick = () => close(null);
+      if (canSkip) $("dpPlain").onclick = () => close("");
+      $("dpOK").onclick = () => {
+        const p = $("dPass").value;
+        if (!p.trim() || (newKey && (p.length < 8 || p !== $("dAgain").value))) {
+          $("dpError").textContent = t(
+            "请检查密码和重复输入。",
+            "Check your password and confirmation.",
+            "비밀번호를 다시 확인하세요.",
+          );
+          return;
+        }
+        close(p);
+      };
+      dialog.onkeydown = (e) => {
+        if (e.key === "Enter" && e.target.tagName === "INPUT" && !e.isComposing) $("dpOK").click();
+      };
+      dialog.showModal();
+      $("dPass").focus();
+    });
+  }
+  const statusLine = () => '<p id="dNotice" role="status" aria-live="polite"></p>';
+  function locked() {
+    root.innerHTML = `<section class="entry d-locked"><div class="entryTitle">${drawings.lock}<h2>${t("打开手记", "Unlock journal", "일기 잠금 해제")}</h2></div>${passwordFields(false)}
+    <button class="primary" id="dUnlock">${t("解锁", "Unlock", "잠금 해제")}</button>${statusLine()}</section>`;
+    $("dUnlock").onclick = () =>
+      run(async () => {
+        let rows = await DreamStore.open($("dPass").value);
+        setList(rows);
+        active = true;
+        render();
+      });
+    $("dPass").onkeydown = (e) => {
+      if (e.key === "Enter" && !e.isComposing) $("dUnlock").click();
+    };
+  }
+  async function run(fn) {
+    if (waiting) return;
+    waiting = true;
+    root.inert = true;
+    try {
+      await fn();
+    } catch (e) {
+      message(fail(e), true);
+      $("dNotice")?.scrollIntoView({ block: "nearest" });
+    } finally {
+      root.inert = false;
+      waiting = false;
+    }
+  }
+  async function show() {
+    if (waiting) return;
+    if (active || readOnly) {
+      index();
+      render();
+      return;
+    }
+    draft = blank();
+    try {
+      mode = DreamStore.status();
+      if (mode === "locked") {
+        locked();
+        return;
+      }
+      setList(await DreamStore.open());
+      active = true;
+      render();
+    } catch (e) {
+      readOnly = true;
+      render();
+      message(fail(e), true);
+    }
+  }
+  function lock() {
+    DreamStore.lock();
+    active = false;
+    dirty = false;
+    reading = false;
+    draft = blank();
+    setList([]);
+    query = "";
+    filterIds = null;
+    limit = 6;
+    angle = 0;
+    end = "";
+    locked();
+  }
+  function toolbar() {
+    const normal = mode !== "locked";
+    return `<div class="d-tools"><span>${drawings.lock}${readOnly ? t("只能试读，无法保存", "Reading only, storage unavailable", "저장 불가") : mode === "empty" ? t("仅存此浏览器，首次可加密", "Only in this browser. Encrypt on first save.", "이 브라우저에만 저장돼요. 처음 저장할 때 암호화할 수 있어요.") : normal ? t("此浏览器 · 未加密", "This browser · Unencrypted", "이 브라우저 · 암호화 안 됨") : t("此浏览器 · 已加密", "This browser · Encrypted", "이 브라우저 · 암호화됨")}</span>
+     ${normal ? "" : `<button id="dLock" class="d-link">${t("上锁", "Lock", "잠그기")}</button>`}
+     <button class="d-link" id="dJump">${t("回看与趋势", "Review & trends", "기록과 추이")} ↓</button></div>`;
+  }
+  function render() {
+    root.innerHTML =
+      toolbar() +
+      `<div class="entryGrid" id="dBook">
+    <section class="entry d-write">
+     <div class="entryTitle">${drawings.pen}<h2 id="dHeading"></h2><button class="d-link" id="dNew">${drawings.plus}${t("新梦", "New", "새 일기")}</button></div>
+     <div class="d-pair"><label>${t("醒来日期", "Woke on", "일어난 날")}<input type="date" id="dDate" max="${localDay()}" min="0001-01-01"></label>
+     <label>${t("给梦起个名字", "Title", "제목")}<input id="dTitle" maxlength="120" placeholder="${t("选填", "Optional", "선택")}"></label></div>
+     <label class="d-text">${t("我梦见…", "I dreamed…", "내가 꾼 꿈…")}<textarea spellcheck="false" id="dBody" maxlength="20000" rows="4" placeholder="${t("只记得一句话、一个画面也可以。", "Even a single image or sentence is enough.", "한 장면이나 한마디만 기억나도 괜찮아요.")}"></textarea></label>
+     <label>${t("最在意的细节", "Key detail", "마음에 남은 장면")}<input id="dCue" maxlength="120" placeholder="${t("如，没赶上的末班车", "e.g. the last train", "예) 놓친 막차")}"></label>
+     <div class="d-pair">
+     <label>${t("醒来的心情", "Mood on waking", "깨어난 기분")}<select id="dEmotion">${Object.entries(
+       feelings(),
+     )
+       .map(([k, v]) => `<option value="${k}">${v}</option>`)
+       .join("")}</select></label>
+     <label>${t("当天压力 · 自评", "Stress that day", "그날 느낀 스트레스")}<select id="dStress"><option value="">${t("先不打分", "Skip rating", "건너뛰기")}</option>${Array.from({ length: 11 }, (_, i) => `<option value="${i}">${i}${i === 0 ? t(" · 没压力", " · None", " · 없음") : i === 10 ? t(" · 非常大", " · Extreme", " · 매우 큼") : ""}</option>`).join("")}</select></label>
+     </div>
+     <div class="actions"><button id="dRead" class="primary">${t("帮我解梦", "Read my dream", "꿈 풀이")} ${drawings.arrow}</button>
+     <button class="d-link" id="dSave"></button><button class="d-danger" id="dDelete">${t("删除", "Delete", "삭제")}</button></div>${statusLine()}
+    </section>
+    <section class="entry d-right" id="dRight" tabindex="-1">
+       <div class="entryTitle">${drawings.book}<h2>${t("换个角度看梦", "Another angle", "다른 시선으로")}</h2></div>
+       <div id="dReading"></div>
+    </section>
+   </div>
+   <section id="dReview" tabindex="-1"></section><section id="dArchive"></section>
+   <div id="dStorage"></div>`;
+    $("dHeading").textContent = draft.id
+      ? t("重读这个梦", "Revisit a dream", "다시 읽기")
+      : t("记一个梦", "A new dream", "꿈 기록하기");
+    $("dSave").textContent = draft.id
+      ? t("保存修改", "Save edits", "수정 저장")
+      : t("保存手记", "Save entry", "일기 저장");
+    $("dDelete").hidden = !draft.id;
+    $("dSave").disabled = readOnly;
+    bind(["date", "title", "body", "cue", "emotion", "stress"]);
+    $("dRead").onclick = () => {
+      if (!draft.body.trim()) {
+        emptyBody();
+        return;
+      }
+      message(dirty ? t("尚未保存", "Not saved yet", "아직 저장하지 않았어요.") : "");
+      reading = true;
+      renderReading();
+      go("dRight");
+    };
+    $("dNew").onclick = () => loadEntry();
+    $("dJump").onclick = () => {
+      $("dReview").scrollIntoView();
+      $("dReview").focus({ preventScroll: true });
+    };
+    $("dSave").onclick = save;
+    $("dDelete").onclick = removeEntry;
+    if ($("dLock"))
+      $("dLock").onclick = () => {
+        if (leave()) lock();
+      };
+    if (dirty) changed();
+    renderReading();
+    review();
+    archive();
+    storage();
+  }
+  function bind(keys) {
+    for (const key of keys) {
+      const el = $("d" + key[0].toUpperCase() + key.slice(1));
+      if (!el) continue;
+      el.value = draft[key] ?? "";
+      el.oninput = () => {
+        draft[key] = key === "stress" ? (el.value === "" ? null : +el.value) : el.value;
+        changed();
+        if (["body", "cue", "emotion", "title"].includes(key) && reading) {
+          reading = false;
+          renderReading();
+        }
+      };
+    }
+  }
+  function emptyBody() {
+    message(
+      t(
+        "先写下一句梦里的画面。",
+        "Write a detail from your dream first.",
+        "꿈에서 본 장면을 한 줄 적어 주세요.",
+      ),
+      true,
+    );
+    go("dBody");
+  }
+  function loadEntry(row) {
+    if (!leave()) return;
+    draft = row ? { ...row } : blank();
+    angle = 0;
+    dirty = false;
+    reading = !!row;
+    render();
+    $("dBook").scrollIntoView({ block: "start" });
+    if (!row) $("dBody").focus({ preventScroll: true });
+  }
+
+  function renderReading() {
+    const out = $("dReading"),
+      footer = t(
+        "本地关键词提示 · 民俗仅供参考，续想是虚构的。",
+        "Local keyword prompts. Folklore is cultural context and the next scene is fiction.",
+        "기기에 내장된 키워드로 풀이해요. 민속 해석은 참고용이며 다음 장면은 상상입니다.",
+      );
+    if (!reading) {
+      const choices = [
+        [
+          t("解梦", "Interpret", "꿈 풀이"),
+          t(
+            "从醒来的感受读一遍，再对照《周公解梦》里的意象。",
+            "Start with how you felt. Compare an image with Chinese dream lore.",
+            "깨어난 감정과 《주공해몽》에 등장하는 상징을 함께 살펴봐요.",
+          ),
+        ],
+        [
+          t("联想", "Associate", "연상"),
+          t(
+            "梦里的那个人、那扇门，让你想起了什么？",
+            "Who or what does that door, or that face, remind you of?",
+            "꿈에 나온 사람이나 문을 보면 어떤 기억이 떠오르나요?",
+          ),
+        ],
+        [
+          t("续想", "Continue", "이어 쓰기"),
+          t(
+            "从醒来前的最后一幕，试着往下走一步。",
+            "Pick up the scene a moment before you woke.",
+            "잠에서 깨기 직전 장면을 조금 더 이어 가 봐요.",
+          ),
+        ],
+      ];
+      out.innerHTML = `<div class="d-suggestions">${choices.map(([k, v], i) => `<button data-try="${i}"><strong>${k}</strong><span>${v}</span></button>`).join("")}</div><p class="muted">${footer}</p>`;
+      out.querySelectorAll("button").forEach(
+        (b) =>
+          (b.onclick = () => {
+            angle = +b.dataset.try;
+            $("dRead").click();
+          }),
+      );
+      return;
+    }
+    const r = DreamLens.read(draft, lang);
+    const tabNames = [
+      t("解梦", "Reading", "꿈 풀이"),
+      t("联想", "Associate", "연상"),
+      t("续想", "Continue", "이어 쓰기"),
+    ];
+    const tab = `<div class="toggle d-angles">${tabNames.map((s, i) => `<button data-angle="${i}" aria-pressed="${angle === i}">${s}</button>`).join("")}</div>`;
+    const field = (id, label, placeholder) =>
+      `<label class="d-text">${label}<textarea id="d${id}" spellcheck="false" rows="3" maxlength="8000" placeholder="${placeholder}"></textarea></label>`;
+    const alternative = r.otherAngles.length
+      ? `<details class="d-alt">
+    <summary>${t("也可以从这里看", "Other details to explore", "다른 장면도 살펴보기")} · ${r.otherAngles.map((a) => esc(a.label)).join(" / ")}</summary>
+    ${r.otherAngles.map((a) => `<h3>${esc(a.label)}</h3><p>${esc(a.idea)} ${esc(a.question)}</p>`).join("")}</details>`
+      : "";
+    const content = [
+      `<h3>${t("从感受出发", "Start with the feeling", "감정부터 살펴봐요")}</h3><p>${esc(r.reflection)}</p>${alternative}
+      <h3>${t("民俗对照 · 周公解梦", "Chinese folklore · Zhougong", "민속 이야기 · 주공해몽")}</h3><p>${esc(r.folk)}</p>
+      ${field("Note", t("我的理解", "My take", "나의 해석"), t("我觉得这个梦是在说…", "To me, this dream is about…", "내가 느끼기에 이 꿈은…"))}`,
+      `<h3>${t("最先想到什么？", "What comes to mind?", "가장 먼저 떠오르는 것은?")}</h3><p>${esc(r.association)}</p>
+      ${field("Association", t("我的联想", "My associations", "떠오른 기억"), t("突然想起一件事…", "It brings me back to…", "문득 생각난 일이 있어요…"))}`,
+      `<h3>${t("如果梦还没结束", "If the dream went on", "꿈이 계속됐다면")} · ${draft.variant + 1}/3</h3><p>${esc(r.continuation)}</p>
+       <button id="dNext" class="d-link">${icon("reset")}${t("换个走向", "Another direction", "다르게 상상하기")}</button>
+       ${field("Continuation", t("我想这样接下去", "My next scene", "내가 이어 쓴 장면"), t("接着，我…", "Then I…", "그다음 나는…"))}`,
+    ][angle];
+    out.innerHTML =
+      tab +
+      `<div class="d-prose" aria-live="polite">${content}</div>
+       <div class="actions"><button id="dKeep" class="primary" ${readOnly ? "disabled" : ""}>${$("dSave").textContent}</button><button class="d-link" id="dAdvance">${tabNames[(angle + 1) % 3]} ${drawings.arrow}</button></div>
+       <div id="dRelated"></div><p class="muted">${footer}</p>`;
+    bind(["association", "continuation", "note"]);
+    $("dKeep").onclick = save;
+    if ($("dNext"))
+      $("dNext").onclick = () => {
+        draft.variant = (draft.variant + 1) % 3;
+        changed();
+        renderReading();
+        go("dNext");
+      };
+    out.querySelectorAll("[data-angle]").forEach(
+      (b) =>
+        (b.onclick = () => {
+          angle = +b.dataset.angle;
+          renderReading();
+          out.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
+        }),
+    );
+    $("dAdvance").onclick = () => {
+      angle = (angle + 1) % 3;
+      renderReading();
+      go("dRight");
+    };
+    const related = DreamPatterns.related({ ...draft, motifs: r.motifs }, enriched).slice(0, 3);
+    if (related.length) {
+      $("dRelated").innerHTML =
+        `<h3>${t("以前也梦到过", "Echoes in your journal", "전에 꾼 비슷한 꿈")}</h3>` +
+        related
+          .map(({ id, shared }) => {
+            const other = list.find((e) => e.id === id);
+            const then = other.association.trim() || other.note.trim();
+            const comparison = then
+              ? t(
+                  `上次你写过「${esc(clip(then, 100))}」。今天再读这句话，还是同样的感觉吗？`,
+                  `Last time you wrote “${esc(clip(then, 100))}”. Does that still ring true today?`,
+                  `그때 ‘${esc(clip(then, 100))}’라고 적었어요. 오늘도 같은 느낌인가요?`,
+                )
+              : "";
+            return `<details><summary>${other.date} · ${esc(clip(shared.join(" · "), 52))}</summary>
+          <strong>${esc(nameOf(other))}</strong><p>${esc(clip(other.body, 160))}</p>
+          ${comparison ? `<p>${comparison}</p>` : ""}
+          <button data-recall="${id}" class="d-link">${t("打开这篇", "Reopen entry", "이 일기 열기")}</button></details>`;
+          })
+          .join("");
+      out
+        .querySelectorAll("[data-recall]")
+        .forEach((b) => (b.onclick = () => loadEntry(list.find((e) => e.id === b.dataset.recall))));
+    }
+  }
+  function resetArchive() {
+    filterIds = null;
+    query = "";
+    limit = 6;
+  }
+  function save() {
+    if (!draft.body.trim()) {
+      emptyBody();
+      return;
+    }
+    if (!draft.date || draft.date > localDay() || !$("dDate").validity.valid) {
+      message(
+        t(
+          "请检查醒来日期，最晚可填今天。",
+          "Check the wake date. Use today or earlier.",
+          "오늘까지의 날짜로 입력해 주세요.",
+        ),
+        true,
+      );
+      go("dDate");
+      return;
+    }
+    run(async () => {
+      const p = mode === "empty" ? await askPassword(true, true) : "";
+      if (p === null) return;
+      const id =
+        draft.id ||
+        Array.from(crypto.getRandomValues(new Uint8Array(16)), (n) =>
+          n.toString(16).padStart(2, "0"),
+        ).join("");
+      const copy = { ...draft, id };
+      await persist([copy, ...list.filter((e) => e.id !== id)], p);
+      draft = copy;
+      dirty = false;
+      reading = true;
+      end = "";
+      resetArchive();
+      render();
+      const text = t(
+        "已保存，可以从下方回看。",
+        "Saved. Find it in your journal below.",
+        "저장했어요. 아래에서 다시 읽을 수 있어요.",
+      );
+      message(text);
+      $("dKeep").textContent = t("已保存 ✓", "Saved ✓", "저장 완료 ✓");
+    });
+  }
+  async function persist(rows, p = "") {
+    await DreamStore.save(rows, p);
+    mode = DreamStore.status();
+    setList(rows);
+  }
+  function removeEntry() {
+    if (
+      !draft.id ||
+      !confirm(
+        t(
+          "从此浏览器删除这个梦和笔记？",
+          "Delete this dream and its notes from this browser?",
+          "이 브라우저에서 꿈과 메모를 삭제할까요?",
+        ),
+      )
+    )
+      return;
+    run(async () => {
+      await persist(list.filter((e) => e.id !== draft.id));
+      draft = blank();
+      dirty = false;
+      reading = false;
+      angle = 0;
+      resetArchive();
+      render();
+      message(t("已删除。", "Deleted.", "삭제했어요."));
+    });
+  }
+  function storage() {
+    if (readOnly) return;
+    const enc = mode === "locked";
+    $("dStorage").innerHTML =
+      `<details><summary>${drawings.lock}${t("隐私、备份与恢复", "Privacy & backups", "개인정보와 백업")}</summary>
+      <p>${t("点保存才会写入此浏览器，不上传、不跨设备同步。清除网站数据或结束无痕浏览可能丢失手记。未加密时，同一浏览器的使用者和同源网页可能读到内容。建议加密，离开前上锁，定期导出。", "Save writes to this browser only. No upload or sync. Clearing site data or ending private browsing may erase entries. Other users of this browser and pages on this origin can potentially read unencrypted data. Encrypt, lock before leaving and keep backups.", "저장한 내용은 이 브라우저에만 남으며 업로드하거나 동기화하지 않아요. 사이트 데이터를 지우거나 비공개 모드를 종료하면 사라질 수 있어요. 암호화하지 않으면 이 브라우저를 쓰는 사람이나 같은 출처의 페이지가 읽을 수 있어요. 암호화 후 떠나기 전에 잠그고 주기적으로 백업하세요.")}</p>
+      <p>${t("备份只含已保存的梦。恢复时只添加新条目，相同编号保留本机版本。", "Backups contain saved entries only. Restore adds new IDs and keeps the local version of existing IDs.", "저장한 꿈만 백업해요. 복원할 때는 새로운 항목만 추가하고 같은 ID의 기존 일기는 유지해요.")}</p>
+      <div class="actions">
+      ${mode === "plain" ? `<button class="d-link" id="dEncrypt">${t("给已有手记加密", "Encrypt journal", "기존 일기 암호화")}</button>` : ""}
+      <button class="d-link" id="dExport" ${list.length ? "" : "disabled"}>${icon("down")}${enc ? t("导出加密备份", "Encrypted backup", "암호화 백업") : t("导出明文备份", "Unencrypted backup", "암호화 없이 백업")}</button>
+      <button id="dImport" class="d-link">${t("恢复备份", "Restore backup", "복원")}</button>
+      <input type="file" id="dFile" accept=".json,application/json" hidden>
+      ${mode !== "empty" ? `<button id="dErase" class="d-danger">${t("清空手记", "Erase journal", "모두 삭제")}</button>` : ""}</div><p id="dStatus" role="status"></p></details>`;
+    if ($("dEncrypt"))
+      $("dEncrypt").onclick = () =>
+        run(async () => {
+          const p = await askPassword(true);
+          if (p) {
+            await persist(list, p);
+            render();
+            message(t("已加密。", "Encrypted.", "암호화했어요."));
+            $("dNotice").scrollIntoView({ block: "nearest" });
+          }
+        });
+    $("dExport").onclick = () =>
+      run(async () => {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([DreamStore.backup()], { type: "application/json" }));
+        a.download = "DreamCatcher-" + localDay() + ".json";
+        document.body.append(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+      });
+    $("dImport").onclick = () => $("dFile").click();
+    $("dFile").onchange = (e) => {
+      const file = e.target.files[0];
+      e.target.value = "";
+      if (!file) return;
+      run(async () => {
+        const corrupt = () => {
+          throw { code: "corrupt" };
+        };
+        if (file.size > 32 * 1024 * 1024) corrupt();
+        const raw = await file.text();
+        let protectedBackup;
+        try {
+          protectedBackup = typeof JSON.parse(raw)?.ciphertext === "string";
+        } catch {
+          corrupt();
+        }
+        let p = protectedBackup ? await askPassword(false) : "";
+        if (p === null) return;
+        const rows = await DreamStore.restore(raw, p);
+        const ids = new Set(list.map((e) => e.id));
+        const fresh = rows.filter((e) => !ids.has(e.id));
+        if (!fresh.length) {
+          $("dStatus").textContent = t("没有新条目。", "No new entries.", "새로운 항목이 없어요.");
+          return;
+        }
+        if (
+          !confirm(
+            t(
+              `添加 ${fresh.length} 篇，保留本机已有内容。`,
+              `Add ${fresh.length} entries and keep existing ones?`,
+              `기존 기록을 유지하고 ${fresh.length}개를 추가할까요?`,
+            ) +
+              (protectedBackup && !enc
+                ? t(
+                    " 整本手记将使用备份密码。",
+                    " This journal will use the backup password.",
+                    " 일기 전체에 백업 비밀번호를 사용해요.",
+                  )
+                : ""),
+          )
+        )
+          return;
+        if (!protectedBackup && mode === "empty") p = await askPassword(true, true);
+        if (p === null) return;
+        await persist([...list, ...fresh], p);
+        resetArchive();
+        render();
+        document.querySelector("#dStorage details").open = true;
+        $("dStatus").textContent = t("已恢复", "Restored", "복원 완료") + " · " + fresh.length;
+        $("dStatus").scrollIntoView({ block: "nearest" });
+      });
+    };
+    if ($("dErase"))
+      $("dErase").onclick = () => {
+        if (
+          !confirm(
+            t(
+              "清空这台设备上的全部梦境和草稿？此操作无法撤销。",
+              "Permanently erase all dreams and drafts from this browser?",
+              "모든 꿈과 초안을 삭제할까요? 되돌릴 수 없어요.",
+            ),
+          )
+        )
+          return;
+        run(async () => {
+          await DreamStore.erase();
+          setList([]);
+          mode = "empty";
+          draft = blank();
+          dirty = false;
+          reading = false;
+          angle = 0;
+          end = "";
+          resetArchive();
+          render();
+        });
+      };
+  }
+
+  function review() {
+    const view = $("dReview"),
+      fmt = (n) => (n === null ? "—" : n.toFixed(1));
+    const { current: c, previous: p, delta } = DreamPatterns.summary(enriched, end || localDay(), days);
+    const filters = [];
+    const pick = (ids, content, cls = "d-link", name = "") => {
+      const n = filters.push(ids) - 1;
+      return `<button data-pick="${n}" class="${cls}" ${ids.length ? "" : "disabled"} ${name ? `aria-label="${esc(name)}" title="${esc(name)}"` : ""}>${content}</button>`;
+    };
+    const compared =
+      delta === null
+        ? t(
+            "两个时段各有 3 天评分后，再比较变化。",
+            "Rate at least 3 days in each period for a comparison.",
+            "각 기간에 3일 이상 점수를 매기면 변화를 비교할 수 있어요.",
+          )
+        : Math.abs(delta) < 0.05
+          ? t("和上一段持平。", "About the same as before.", "이전과 비슷해요.")
+          : delta > 0
+            ? t(
+                `比前 ${days} 天高 ${fmt(delta)} 分。`,
+                `Up ${fmt(delta)} from the previous ${days} days.`,
+                `이전 ${days}일보다 ${fmt(delta)}점 높아요.`,
+              )
+            : t(
+                `比前 ${days} 天低 ${fmt(-delta)} 分。`,
+                `Down ${fmt(-delta)} from the previous ${days} days.`,
+                `이전 ${days}일보다 ${fmt(-delta)}점 낮아요.`,
+              );
+    const above = c.days.filter((x) => x.score !== null && x.score >= 7);
+    const series = c.days
+      .map((d, i) => {
+        const label =
+          d.date + " · " + (d.score === null ? t("未评分", "Unrated", "미기록") : fmt(d.score) + "/10");
+        return pick(
+          d.ids,
+          `<i style="height:${d.score === null ? 0 : Math.max(3, d.score * 10)}%"></i><small>${days <= 7 || i === 0 || i === days - 1 || (days === 14 && i % 3 === 0) ? d.date.slice(8) : ""}</small>`,
+          "d-mark" + (d.score === null ? " d-gap" : ""),
+          label,
+        );
+      })
+      .join("");
+    const tags = (items, get) =>
+      items
+        .slice(0, 6)
+        .map((item) => pick(item.ids, esc(get(item.key)) + " × " + item.count, "d-tag"))
+        .join("");
+    const compareLink = (link) =>
+      link
+        ? `<p class="d-compare">${t(`记录了「${esc(link.key)}」的 ${link.days} 天，压力自评平均 ${fmt(link.mean)} 分。其余有评分的 ${link.otherDays} 天平均 ${fmt(link.others)} 分。两者同时出现，不代表因果。`, `On ${link.days} days featuring “${esc(link.key)}”, stress averaged ${fmt(link.mean)}. On ${link.otherDays} other rated days it averaged ${fmt(link.others)}. This comparison cannot establish cause.`, `‘${esc(link.key)}’ 기록이 있는 ${link.days}일의 스트레스 평균은 ${fmt(link.mean)}점, 그 외 점수를 기록한 ${link.otherDays}일은 ${fmt(link.others)}점이에요. 인과관계는 알 수 없어요.`)}</p>`
+        : "";
+    const themeNote =
+      compareLink(c.links[0]) +
+      (c.links.length > 1
+        ? `<details class="d-alt"><summary>${t("其他画面与压力", "Other images & stress", "다른 장면과 스트레스")}</summary>${c.links.slice(1, 6).map(compareLink).join("")}</details>`
+        : "");
+    view.innerHTML = `<div class="entryTitle">${drawings.calendar}<h2>${t("这段时间的我", "Looking back", "요즘의 나")}</h2>
+    <div class="toggle">${[7, 14, 30].map((n) => `<button aria-pressed="${n === days}" data-period="${n}">${n}${t(" 天", " days", "일")}</button>`).join("")}</div></div>
+    <div class="d-dates"><label>${t("截至", "Through", "마지막 날")} <input type="date" id="dEnd" min="0001-01-01" max="${localDay()}" value="${c.end}"></label>
+    ${pick(
+      c.days.flatMap((d) => d.ids),
+      t(
+        `这 ${days} 天的梦 · ${c.count} 篇`,
+        `Dreams in this period · ${c.count}`,
+        `이 기간의 꿈 · ${c.count}개`,
+      ),
+    )}</div>
+    ${
+      !c.count
+        ? `<p class="muted">${t("这段时间还没有手记。保存后，这里会汇总反复出现的画面、醒来的心情和压力自评。", "No entries in this period. Save dreams to compare recurring images, moods and stress ratings.", "이 기간에 기록이 없어요. 꿈을 저장하면 반복된 장면과 기분, 스트레스 점수를 볼 수 있어요.")}</p>`
+        : `<div class="d-summary">
+     <div><h3>${t("压力自评", "Self-rated stress", "스트레스 자가 점수")} · ${c.rated}/${days} ${t("天", "days", "일")}</h3>
+      <div class="d-score"><strong>${fmt(c.mean)}</strong> / 10</div>
+      <p>${c.rated ? compared : t("记录一次当天的感受就能开始。", "Start with a rating for one day.", "하루의 느낌부터 기록해 보세요.")}</p>
+      ${
+        c.rated
+          ? `<div class="d-chart">${series}</div>
+      <div class="d-scale"><span>${c.start}</span><span>${c.end}</span></div>
+      ${pick(
+        above.flatMap((d) => d.ids),
+        t(
+          `自评达到 7 分的有 ${above.length} 天`,
+          `Rated 7 or above on ${above.length} days`,
+          `7점 이상인 날 · ${above.length}일`,
+        ),
+      )}
+      <p class="muted">${t("上一段", "Previous period", "이전 기간")} · ${p.start} – ${p.end} · ${fmt(p.mean)} / 10 (${p.rated}/${days})</p>`
+          : ""
+      }
+     </div>
+     <div><h3>${t("常见画面", "Common images", "자주 나온 장면")}</h3>
+       <div class="d-tags">${tags(c.themes, (k) => k) || t("写下最在意的细节，就可以按它回看。", "Add a key detail to find it again.", "마음에 남은 장면을 적으면 다시 찾을 수 있어요.")}</div>
+       <h3>${t("醒来时", "On waking", "깨어났을 때")}</h3>
+       <div class="d-tags">${tags(c.emotions, (k) => feelings()[k]) || "—"}</div>${themeNote}
+       <p class="muted">${t("点柱形图、画面或心情，翻回对应的梦。", "Tap a bar, theme or feeling to find the entries.", "막대나 장면, 감정을 누르면 해당 일기를 볼 수 있어요.")}</p>
+     </div></div>
+     <p class="muted">${t("仅统计你填的 0–10 分。同一天取平均，漏记留空。7 分只用于筛选，梦境和分数不用于诊断。", "Only your 0–10 ratings count. Same-day ratings are averaged and gaps stay blank. 7 is a filter only. No diagnosis is made.", "직접 매긴 0~10점만 사용해요. 같은 날은 평균을 내고 빈 날은 제외해요. 7점은 검색 기준일 뿐이며 진단에 사용하지 않아요.")}</p>`
+    }`;
+    view.querySelectorAll("[data-period]").forEach(
+      (b) =>
+        (b.onclick = () => {
+          days = +b.dataset.period;
+          filterIds = null;
+          review();
+          archive();
+        }),
+    );
+    $("dEnd").onchange = (e) => {
+      if (!e.target.value || !e.target.validity.valid) return;
+      end = e.target.value;
+      filterIds = null;
+      review();
+      archive();
+    };
+    view.querySelectorAll("[data-pick]").forEach(
+      (b) =>
+        (b.onclick = () => {
+          filterIds = new Set(filters[+b.dataset.pick]);
+          query = "";
+          limit = 6;
+          archive();
+          $("dArchive").scrollIntoView({ block: "start" });
+          $("dAll").focus({ preventScroll: true });
+        }),
+    );
+  }
+  function archive() {
+    const el = $("dArchive");
+    el.innerHTML = `<div class="entryTitle">${drawings.book}<h2>${t("翻翻旧梦", "Past dreams", "지난 꿈")}</h2>
+    <button class="d-link" id="dAll">${t("全部", "All", "전체")} · ${list.length}</button></div>
+    <label class="d-search">${t("查找", "Search", "검색")} <input id="dSearch" type="search" maxlength="200" autocomplete="off" placeholder="${t("梦、日期、联想、续想或笔记", "Dream, date, notes or next scene", "꿈, 날짜, 연상, 이어 쓴 글, 메모")}"></label>
+    <div id="dResults"></div>`;
+    $("dSearch").value = query;
+    $("dSearch").oninput = (e) => {
+      query = e.target.value;
+      limit = 6;
+      results();
+    };
+    $("dAll").onclick = () => {
+      resetArchive();
+      archive();
+    };
+    results();
+  }
+  function results() {
+    const key = query.toLowerCase().trim();
+    const matches = enriched.filter(
+      (e) =>
+        (!filterIds || filterIds.has(e.id)) &&
+        (!key ||
+          [
+            e.date,
+            e.title,
+            e.cue,
+            e.body,
+            e.note,
+            e.association,
+            e.continuation,
+            feelings()[e.emotion],
+            ...e.motifs.map((m) => m.label),
+          ].some((v) => v.toLowerCase().includes(key))),
+    );
+    $("dResults").innerHTML =
+      (filterIds
+        ? `<button id="dUnfilter" class="d-link">${t("已按上方统计筛选 · 取消", "Filtered by trend · Clear", "추이로 필터링 중 · 해제")} ×</button>`
+        : "") +
+      (matches.length
+        ? matches
+            .slice(0, limit)
+            .map(
+              (e) =>
+                `<button class="d-row" data-entry="${e.id}"><time>${e.date}</time><strong>${esc(nameOf(e))}</strong><span>${[feelings()[e.emotion], e.stress === null ? "" : e.stress + "/10"].filter((s, i) => (i === 0 ? e.emotion : s)).join(" · ")} ›</span></button>`,
+            )
+            .join("")
+        : `<p class="muted">${list.length ? t("没有找到，换个词试试。", "No matches. Try another word.", "다른 단어를 찾아보세요.") : t("保存第一篇后，可以在这里重读和修改。", "Save an entry to revisit or edit it here.", "일기를 저장하면 여기에서 읽고 수정할 수 있어요.")}</p>`) +
+      (matches.length > limit
+        ? `<button id="dMore" class="d-link">${t("再看几篇", "Show more", "더 보기")}</button>`
+        : "");
+    if ($("dUnfilter"))
+      $("dUnfilter").onclick = () => {
+        filterIds = null;
+        results();
+      };
+    if ($("dMore"))
+      $("dMore").onclick = () => {
+        limit += 12;
+        results();
+      };
+    $("dResults")
+      .querySelectorAll("[data-entry]")
+      .forEach((b) => (b.onclick = () => loadEntry(list.find((e) => e.id === b.dataset.entry))));
+  }
+  window.addEventListener("beforeunload", (e) => {
+    if (dirty) {
+      e.preventDefault();
+      e.returnValue = true;
+    }
+  });
+  window.addEventListener("pagehide", () => {
+    if (active && mode === "locked") lock();
+  });
+  return { show };
+})();
+
 // Diary mode has no persistent store. Dates, times and numbers come only from
 // validated records. Device names may include arbitrary text: use Option.text.
 const inDiary = () => location.hash.endsWith("-my");
@@ -2932,10 +5462,15 @@ function renderMode() {
   $("demoMode").textContent = t("示例图谱", "Sample atlas", "예시 데이터");
   $("myMode").textContent = t("我的睡眠", "My sleep", "내 수면");
   $("myMode").setAttribute("aria-pressed", mine);
-  $("demoMode").setAttribute("aria-pressed", !mine);
+  const dreaming = inDreams();
+  $("demoMode").setAttribute("aria-pressed", !mine && !dreaming);
+  $("dreamMode").textContent = t("梦境手记","Dreams","꿈 일기");
+  $("dreamMode").setAttribute("aria-pressed", dreaming);
+  $("dreams").hidden = !dreaming;
+  if (dreaming) DreamBook.show();
   $("personal").hidden = !mine;
-  $("explore").hidden = mine;
-  $("source").hidden = mine;
+  $("explore").hidden = mine || dreaming;
+  $("source").hidden = mine || dreaming;
   if (!mine) return;
   $("privacy").innerHTML =
     drawings.lock +
@@ -2951,6 +5486,7 @@ function renderMode() {
   renderReport();
   help();
 }
+$("dreamMode").onclick = () => (location.hash = lang + "-dream");
 $("demoMode").onclick = () => (location.hash = lang);
 $("myMode").onclick = () => (location.hash = lang + "-my");
 function help() {
