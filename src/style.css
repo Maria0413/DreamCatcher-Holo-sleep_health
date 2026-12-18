@@ -1476,3 +1476,547 @@ article figcaption {
     display: none;
   }
 }
+
+/* The third chapter uses the same two-page notebook and ink palette. */
+#modes {
+  gap: clamp(10px, 1.35vw, 21px);
+}
+#modes button {
+  white-space: nowrap;
+  min-width: 0;
+  padding-inline: 11px;
+}
+@media (max-width: 995px) {
+  #modes button {
+    font-size: 14px;
+    padding-inline: 6px;
+  }
+  .bar {
+    gap: 10px;
+  }
+  #modes {
+    gap: 11px;
+  }
+  #wordmark {
+    max-width: 163px;
+  }
+  nav {
+    font-size: 13px;
+    gap: 9px;
+  }
+}
+@media (max-width: 820px) {
+  .bar {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+  #modes {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    gap: clamp(9px, 5vw, 34px);
+    margin-block: 2px;
+  }
+}
+@media (max-width: 380px) {
+  #modes {
+    gap: 10px;
+  }
+  #modes button {
+    font-size: 13px;
+    padding-inline: 5px;
+  }
+}
+#dreams,
+#dreamPrompt {
+  overflow-wrap: anywhere;
+}
+#dreams :is(h3, p),
+#dreamPrompt p {
+  margin: 0;
+}
+#dreams h3 {
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--ink);
+  margin: 16px 0 7px;
+}
+#dreams h2,
+#dreamPrompt h2 {
+  margin: 0;
+}
+#dreams p {
+  color: var(--deep);
+  line-height: 1.75;
+}
+#dreams .muted {
+  color: var(--soft);
+  margin: 12px 0 0;
+}
+#dreams :is(button, summary),
+#dreamPrompt button {
+  overflow-wrap: anywhere;
+}
+#dreams section:focus {
+  outline: none;
+}
+#dreams .d-link,
+#dreamPrompt .d-link {
+  font-size: 14px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.d-danger,
+#dreams .d-error,
+#dreamPrompt .d-error {
+  color: var(--rust);
+}
+.d-tools,
+.d-tools span,
+.d-dates,
+.d-locked,
+.d-pair,
+.d-search {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.d-tools {
+  margin-bottom: 11px;
+  font-size: 14px;
+  color: var(--soft);
+  row-gap: 0;
+}
+.d-tools span {
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+.d-tools svg,
+#dStorage svg {
+  width: 21px;
+  height: 21px;
+  flex: none;
+  vertical-align: middle;
+}
+.d-tools button:last-child,
+.d-write .entryTitle button,
+#dAll {
+  margin-left: auto;
+}
+.d-write,
+.d-right {
+  gap: 14px;
+}
+.d-write {
+  padding-right: 7%;
+}
+.d-right {
+  border-left: 1px solid var(--rule);
+  padding-left: 7%;
+}
+.d-right:before {
+  content: "";
+  position: absolute;
+  top: 5%;
+  bottom: 5%;
+  left: -10px;
+  width: 19px;
+  background: radial-gradient(ellipse 10px 3px at center, var(--ink) 75%, transparent 90%) 0 0/100% 28px;
+  transform: rotate(-0.3deg);
+  filter: url(#nib);
+}
+#dreams .entryTitle > svg {
+  width: 38px;
+  height: 38px;
+}
+.d-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  gap: 16px;
+}
+#dreams .d-pair label,
+.entry .d-text,
+#dreamPrompt label,
+.d-locked label {
+  align-items: stretch;
+  flex-direction: column;
+  gap: 4px;
+}
+#dreams :is(input, select, textarea),
+#dreamPrompt input {
+  font-size: 16px;
+  min-height: 40px;
+  min-width: 0;
+  border-radius: 0;
+}
+#dreams :is(select, input) {
+  padding-inline: 1px;
+}
+#dreams input[type="date"] {
+  width: 100%;
+  max-width: 100%;
+}
+#dreams textarea {
+  font: inherit;
+  color: var(--deep);
+  line-height: 2;
+  resize: vertical;
+  display: block;
+  width: 100%;
+  border: 0;
+  padding: 0 3px;
+  background: repeating-linear-gradient(transparent 0 calc(2em - 1px), #a6b6ceaa calc(2em - 1px) 2em);
+}
+#dreams :is(textarea, input)::placeholder {
+  color: #536989;
+  opacity: 0.86;
+}
+#dreams .actions {
+  margin-top: 6px;
+}
+#dreams :is(.actions, .entryTitle) button svg {
+  height: 20px;
+  width: 23px;
+}
+#dreams .actions .primary {
+  padding-inline: 21px;
+}
+#dNotice:empty {
+  display: none;
+}
+#dNotice {
+  font-size: 14px;
+}
+#dReading {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.d-angles.toggle {
+  font-size: 16px;
+  gap: 22px;
+  white-space: normal;
+}
+.d-prose {
+  line-height: 1.75;
+}
+.d-prose .d-text {
+  margin-top: 16px;
+}
+#dreams .d-prose h3:first-child {
+  margin-top: 3px;
+}
+.d-suggestions button {
+  display: flex;
+  gap: 17px;
+  align-items: baseline;
+  text-align: left;
+  width: 100%;
+  padding: 24px 0;
+  border-top: 1px dashed var(--rule);
+  line-height: 1.7;
+}
+.d-suggestions button strong {
+  white-space: nowrap;
+  transform: rotate(-3deg);
+  font-size: 17px;
+  border-bottom: 2px solid var(--ink);
+}
+.d-suggestions button span {
+  color: var(--deep);
+  font-weight: 400;
+  font-size: 15px;
+}
+.d-suggestions button:hover strong {
+  color: var(--rust);
+  border-bottom-color: var(--rust);
+}
+#dRelated details {
+  padding: 8px 0;
+  border-top: 1px dashed var(--rule);
+}
+#dRelated summary {
+  margin-bottom: 4px;
+}
+#dReview,
+#dArchive,
+#dStorage {
+  padding: 25px 2%;
+  margin: 16px auto 0;
+  scroll-margin-top: 12px;
+}
+#dArchive,
+#dStorage {
+  border-top: 1px dashed var(--rule);
+  margin-top: 0;
+}
+.d-dates {
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+}
+.d-dates label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#dreams .d-dates input,
+#dSearch {
+  border-bottom: 1px solid var(--ink);
+  width: auto;
+}
+#dSearch {
+  flex: 1;
+}
+.d-search {
+  margin: 14px 0;
+}
+.d-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 7%;
+  margin: 12px 0;
+}
+.d-score {
+  font-size: 20px;
+}
+.d-score strong {
+  color: var(--deep);
+  font-size: 40px;
+  line-height: 1.4;
+  letter-spacing: -0.03em;
+}
+.d-chart {
+  height: 110px;
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid var(--rule);
+  margin: 15px 0 23px;
+  background: repeating-linear-gradient(
+    to top,
+    transparent 0 calc(50% - 1px),
+    #a6b6ce55 calc(50% - 1px) 50%
+  );
+}
+.d-mark {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+}
+.d-mark i {
+  width: 77%;
+  max-width: 30px;
+  border-radius: 6px 3px 2px 0;
+  background: var(--ink);
+}
+.d-mark:hover i,
+.d-mark:focus i {
+  background: var(--rust);
+}
+.d-mark small {
+  position: absolute;
+  top: 100%;
+  font-size: 11px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding-top: 3px;
+}
+.d-gap:after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  background: var(--rule);
+  border-radius: 50%;
+  position: absolute;
+  bottom: 4px;
+}
+.d-scale {
+  font-size: 12px;
+  color: var(--soft);
+  display: flex;
+  justify-content: space-between;
+}
+.d-tags {
+  display: flex;
+  gap: 5px 13px;
+  flex-wrap: wrap;
+}
+.d-tag {
+  font-size: 15px;
+  text-align: left;
+  border-bottom: 1px dashed var(--ink);
+}
+.d-compare {
+  margin-top: 17px !important;
+  font-size: 15px;
+}
+#dResults .d-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 18px;
+  min-height: 56px;
+  text-align: left;
+  border-bottom: 1px solid #a6b6ce77;
+  padding: 10px 0;
+}
+.d-row time,
+.d-row span {
+  font-size: 14px;
+  color: var(--soft);
+}
+#dreamPrompt {
+  max-width: 440px;
+}
+#dreamPrompt .entry,
+.d-locked {
+  gap: 16px;
+}
+.d-locked {
+  width: min(420px, 100%);
+  margin: auto;
+  align-items: stretch;
+}
+#dStorage summary svg {
+  margin-right: 8px;
+}
+#dStorage details p {
+  font-size: 14px;
+  margin: 12px 0;
+}
+#dStorage .actions {
+  flex-wrap: wrap;
+}
+@media (max-width: 930px) {
+  #dreams .d-angles {
+    gap: 12px;
+    font-size: 15px;
+  }
+  .d-pair {
+    gap: 12px;
+  }
+  #dreams .d-write label {
+    font-size: 14px;
+  }
+  #dreams .actions {
+    gap: 12px;
+  }
+  #dreams .actions .primary {
+    padding-inline: 14px;
+  }
+}
+@media (max-width: 735px) {
+  .d-right {
+    border-left: none;
+    border-top: 1px dashed var(--rule);
+  }
+  .d-right:before {
+    display: none;
+  }
+  .d-right,
+  .d-write {
+    padding: 20px 5%;
+  }
+  .d-summary {
+    grid-template-columns: 100%;
+    gap: 12px;
+  }
+  .d-tools {
+    font-size: 12px;
+    column-gap: 8px;
+  }
+  #dreams .d-tools .d-link {
+    font-size: 13px;
+  }
+  .d-suggestions button {
+    padding: 14px 0;
+  }
+  #dReview,
+  #dArchive,
+  #dStorage {
+    padding: 18px 0;
+  }
+  #dReview .entryTitle .toggle {
+    margin-left: 0;
+    font-size: 14px;
+  }
+  #dreams .entryTitle > svg {
+    width: 29px;
+    height: 30px;
+  }
+  #dResults .d-row {
+    grid-template-columns: auto 1fr;
+    gap: 6px;
+  }
+  .d-row span {
+    text-align: right;
+  }
+  .d-row strong {
+    grid-area: 2/1/3/3;
+  }
+  #dreams .entry input[type="date"] {
+    min-width: 0;
+    width: 100%;
+    -webkit-appearance: none;
+  }
+  #dreams .entry input::-webkit-date-and-time-value {
+    text-align: left;
+  }
+}
+@media (max-width: 420px) {
+  #dreams .d-tools {
+    justify-content: space-between;
+  }
+  #dreams .d-tools button {
+    margin-left: 0;
+  }
+  .d-pair {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 8px;
+  }
+  .d-pair label input,
+  .d-pair label select {
+    flex: auto;
+  }
+  .d-write .actions {
+    column-gap: 12px;
+  }
+  #dreams .d-write .actions button {
+    font-size: 14px;
+  }
+  #dreams .d-write .actions .primary {
+    padding-inline: 11px;
+  }
+  .d-dates label {
+    flex-wrap: wrap;
+  }
+  #dreams .d-angles {
+    gap: 14px;
+    font-size: 14px;
+  }
+}
+
+#dreams .d-alt {
+  font-size: 15px;
+  margin: 12px 0 0;
+  line-height: 1.7;
+}
+#dreams .d-alt summary {
+  color: var(--ink);
+  font-size: 14px;
+}
+#dreams .d-alt[open] {
+  border-left: 2px solid var(--rule);
+  padding-left: 13px;
+}
+#dreams .d-alt h3 {
+  margin-top: 10px;
+}
+.d-suggestions button {
+  justify-content: flex-start;
+}

@@ -4,6 +4,17 @@
 
 [English](README.en.md) · [한국어](README.ko.md) · [2023 年原始说明](docs/README-2023.md) · [版本记录](CHANGELOG.md) · [手机预览](docs/mobile.png)
 
+## [梦境手记 · 记梦、解梦、回看](https://maria0413.github.io/DreamCatcher-Holo-sleep_health/#zh-dream)
+
+1. 写一句还记得的画面，选填最在意的细节、醒来的心情和当天压力（0–10 分）。点「帮我解梦」。同一天可以记好几个梦。
+2. 「解梦」从感受和[《周公解梦》中的民俗意象](https://zh.wikisource.org/zh-hans/%E5%91%A8%E5%85%AC%E8%A7%A3%E5%A4%A2)给你不同的读法。「联想」把画面和个人经历连起来。「续想」提供三种虚构走向，你也可以写自己的下一幕。提示由浏览器里的 21 类关键词规则生成，未匹配时会给开放式问题。民俗仅供文化参考，不预测吉凶。
+3. 点「保存手记」。下次遇到相似的画面或联想，可以展开旧梦重读当时的原话。可搜索、修改和删除。保存的是你写的内容和所选走向，重新打开时按当前语言重新生成提示。
+4. 「回看与趋势」可指定截止日，查看 7、14 或 30 天的常见画面、心情和压力自评。一天多次评分先取平均，空白跳过，0 分保留。相邻两段各有至少 3 天评分才比较。某个画面出现和未出现的日子也各需至少 3 天评分才对照。7 分仅为筛选条件。没有打分时不会根据梦猜测压力，也不做诊断。
+
+**手记只存在[当前浏览器](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage)。** 第一次保存时建议设密码，之后可上锁和导出加密 JSON。忘记密码无法找回。选择明文时，同一浏览器的其他使用者和同源网页可能读取记录。清除网站数据或退出无痕模式可能丢失记录，请定期备份。恢复只增加新编号，同编号保留本机版本。在线版和本地文件不共享记录，本地文件的存储支持因浏览器而异。手记与下方睡眠导入相互独立。
+
+[示例 · 解梦与旧梦](docs/dream-read.png) · [示例 · 7 天回看](docs/dream-trend.png)　两张图都使用虚构记录。
+
 ## [我的睡眠 · 导入个人记录](https://maria0413.github.io/DreamCatcher-Holo-sleep_health/#zh-my)
 
 1. 在 iPhone「健康」中搜索「睡眠」，先查看是否有实际睡眠记录。可用 [Apple Watch 跟踪睡眠](https://support.apple.com/zh-cn/108906)，也可以按醒来日期手填时长，或用入睡和醒来时间做估算。
@@ -29,6 +40,7 @@
 | --- | --- | --- |
 | [2023 年 11 月 · 原作](https://github.com/Maria0413/DreamCatcher-Holo-sleep_health/commit/60d72b6c690f970f77fdfe77021f360202af6438) | 如何用不同图形观察睡眠数据？ | Jupyter、pandas 清理列名与标签，Seaborn 绘制两张散点图和聚类热图，pyecharts 生成按累计时长加权的桑基图。保留了 [Notebook](20231119.ipynb) 和原始输出。 |
 | 2026 年 12 月 · 交互版 | 怎样看见重叠的记录，比较不同分组，并理解线宽的含义？ | Python 校验和打包数据，JavaScript 在浏览器重算统计量，SVG 绘制三张交互图，用 SVG 绘制水獭、标题字和手账图标。完成三语界面、年龄与性别筛选、键盘操作、筛选结果导出和离线测试。 |
+| 2026 年 12 月 · 梦境手记 | 怎么看见梦和当天感受的联系？ | JavaScript 在本机生成三语提示、检索旧梦并按日汇总。可选 Web Crypto 加密和 JSON 备份。已用虚构记录测试，未验证心理评估效果。 |
 
 2026 年版以 Maria 的原项目为基础，由 Codex 辅助完成界面设计、实现、文档和测试。原始 Notebook 与三张 JPG 保留原文件，旧 README 已单独归档。
 
@@ -65,4 +77,8 @@ python3 -m unittest discover -s tests -v
 node tests/apple.cjs
 node tests/personal-data.cjs
 node tests/diary.cjs
+node tests/dream-lens.cjs
+node tests/dream-store.cjs
+node tests/dream-patterns.cjs
+node tests/dream.cjs
 ```

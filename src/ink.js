@@ -1,4 +1,4 @@
-// Hand lettering for the wordmark and six headings. The underlying text
+// Hand lettering for the wordmark and page headings. The underlying text
 // stays in the document for readers, translation tools and text selection.
 const pen = (d, width = 7, attrs = "") => `<path d="${d}" stroke-width="${width}" ${attrs}/>`;
 const sketch = (box, paths, css = "") =>
@@ -17,6 +17,13 @@ const signet =
     4.6,
   ) + pen("M39 31q4-3 12-1l-6 6Z", 2, 'fill="currentColor"');
 const inkGlyphs = {
+  梦: "M8 22L44 19M28 7L27 48M26 24Q18 36 6 43M28 24L42 35M55 20L92 18M72 6L73 47M70 22L51 40M75 23L95 39M46 47Q34 64 15 70M39 56L79 53Q63 81 23 93M33 68L48 78",
+  境: "M7 37L32 33M20 16L22 68M7 77L31 66M57 7L64 14M39 21L87 17M49 23L54 34M76 21L71 34M34 37L94 33M42 45L44 68M43 45L83 42L82 65L44 68M44 56L82 53M55 68Q52 85 32 92M69 68Q67 90 75 90Q91 91 92 79",
+  手: "M77 9Q49 18 18 19M15 37L83 32M7 58L93 52M51 18Q56 75 51 91L36 84",
+  记: "M17 10L29 22M7 43L27 41L26 83L41 71M46 17L83 14L81 47M47 46L81 43M47 46Q45 84 51 87Q63 92 87 86Q91 82 92 70",
+  꿈: "M16 12L44 10L42 34M52 10L79 9L76 33M9 44L91 41M51 44L50 59M22 66L23 89M22 66L77 63L76 87L24 89",
+  일: "M31 10C8 11 6 43 30 43C56 44 56 10 31 10M78 7L78 46M24 57L77 55L76 71L26 73L27 89L82 87",
+  기: "M13 22L53 18Q48 55 10 76M81 9L80 89",
   我: "M42 11Q26 20 12 21M6 39Q35 36 91 30M33 19Q36 75 32 89L20 82M9 66L49 48M56 7C56 39 66 81 89 88L93 72M82 46Q72 68 48 79M75 12l10 7",
   的: "M29 9L18 26M10 29l3 56M11 29Q29 25 40 26L39 80 13 82M13 55l23-3M65 9Q61 30 48 42M60 27Q80 23 90 26C91 44 87 78 82 88L68 81M60 49l10 12",
   睡: "M8 20L10 79M8 20L29 17 28 76 11 77M11 40l16-2M12 60l14-2M80 9L44 16M40 31L88 27M35 50L94 47M38 69L89 66M41 88L91 85M63 15L65 84M47 33L48 66M80 30L78 65",
@@ -31,6 +38,14 @@ const inkGlyphs = {
 };
 function lettering(text) {
   if (en) {
+    if (inDreams())
+      return sketch(
+        "0 0 272 90",
+        pen(
+          "M17 16L9 72M9 16C78 -9 80 76 8 72M76 37L69 72Q80 33 97 35M104 56C141 53 122 23 108 42C93 63 105 82 126 65M163 42C147 20 125 64 138 71Q148 77 165 38Q158 69 164 72M182 39L176 71Q199 15 197 48L195 70Q219 14 218 47L215 70M262 40C251 26 223 41 235 51C245 58 262 56 255 66C250 73 235 76 227 69",
+          8,
+        ),
+      );
     if (inDiary())
       return sketch(
         "0 0 315 100",
@@ -48,7 +63,7 @@ function lettering(text) {
       x += 14;
       continue;
     }
-    paths += `<g transform="translate(${x} ${x % 3}) rotate(${x % 2 ? 1.3 : -1.7} 50 50)">${pen(inkGlyphs[c], lang === "ko" ? 9 : c === "谱" || c === "睡" ? 7.3 : 8.4)}</g>`;
+    paths += `<g transform="translate(${x} ${x % 3}) rotate(${x % 2 ? 1.3 : -1.7} 50 50)">${pen(inkGlyphs[c], lang === "ko" ? 9 : c === "谱" || c === "睡" || c === "境" || c === "梦" ? 7.3 : 8.4)}</g>`;
     x += 103;
   }
   return sketch(`0 0 ${x} 104`, paths);
@@ -93,6 +108,18 @@ function inkHeader() {
   $("wordmark").innerHTML =
     sketch("0 0 94 57", signet, "animal") + sketch("0 0 362 95", sleepLetters + atlasLetters, "script");
   $("history").innerHTML = drawings.book + t("项目历程", "Project story", "프로젝트 소개");
+  if (inDreams()) {
+    const title = t("梦境手记", "Dreams", "꿈 일기");
+    document.title = title + " · DreamCatcher Holo";
+    $("title").innerHTML = '<span class="sr">' + title + "</span>" + lettering(title);
+    $("kicker").innerHTML = drawings.sun + t("醒来以后", "After waking", "잠에서 깬 뒤");
+    $("lead").textContent = t(
+      "记下还没忘的画面，看看哪些梦又回来了。",
+      "Write down the details you still remember. See which ones return.",
+      "잊기 전에 적어 두세요. 어떤 장면이 다시 찾아올까요?",
+    );
+    return;
+  }
   const text = mine ? t("我的睡眠", "My Sleep", "내 수면") : t("睡眠图谱", "Sleep Atlas", "수면 지도");
   $("title").innerHTML = '<span class="sr">' + text + "</span>" + lettering(text);
   $("kicker").innerHTML = mine

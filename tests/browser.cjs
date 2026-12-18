@@ -80,7 +80,7 @@ const assert = require("node:assert/strict");
     await language("en");
     await shot("en");
     await page.click("#history");
-    assert.equal(await page.locator("dialog").isVisible(), true);
+    assert.equal(await page.locator("#story").isVisible(), true);
     assert.ok(
       await page.locator("figure img").evaluate(async (e) => {
         await e.decode();

@@ -28,10 +28,15 @@ function renderMode() {
   $("demoMode").textContent = t("示例图谱", "Sample atlas", "예시 데이터");
   $("myMode").textContent = t("我的睡眠", "My sleep", "내 수면");
   $("myMode").setAttribute("aria-pressed", mine);
-  $("demoMode").setAttribute("aria-pressed", !mine);
+  const dreaming = inDreams();
+  $("demoMode").setAttribute("aria-pressed", !mine && !dreaming);
+  $("dreamMode").textContent = t("梦境手记","Dreams","꿈 일기");
+  $("dreamMode").setAttribute("aria-pressed", dreaming);
+  $("dreams").hidden = !dreaming;
+  if (dreaming) DreamBook.show();
   $("personal").hidden = !mine;
-  $("explore").hidden = mine;
-  $("source").hidden = mine;
+  $("explore").hidden = mine || dreaming;
+  $("source").hidden = mine || dreaming;
   if (!mine) return;
   $("privacy").innerHTML =
     drawings.lock +
@@ -47,6 +52,7 @@ function renderMode() {
   renderReport();
   help();
 }
+$("dreamMode").onclick = () => (location.hash = lang + "-dream");
 $("demoMode").onclick = () => (location.hash = lang);
 $("myMode").onclick = () => (location.hash = lang + "-my");
 function help() {

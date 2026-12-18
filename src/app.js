@@ -110,7 +110,7 @@ function init() {
     icon("down") + t("导出筛选数据 CSV", "Export filtered CSV", "선택한 데이터 다운로드 (CSV)");
   $("close").setAttribute("aria-label", t("关闭", "Close", "닫기"));
   renderMode();
-  if (!inDiary()) draw();
+  if (!inDiary() && !inDreams()) draw();
 }
 function draw() {
   const data = filtered(),
@@ -565,6 +565,8 @@ function story() {
   <h3>${t("数据从哪里来？", "Where did the data come from?", "데이터는 어디에서 왔나요?")}</h3>
   <p>${t("原仓库没有附 CSV。新版补入 Laksika Tharmalingam 的合成示例数据（CC0）。全部 374 条记录的 BMI 分类、睡眠障碍标签和时长均与旧图保存的明细逐行吻合。其他字段取自补入的 CSV，无法逐行核验。", "The original repository omitted its CSV. A synthetic dataset by Laksika Tharmalingam (CC0) supplies the new edition. BMI category, disorder label and duration match the archived Sankey for all 374 rows. The remaining fields come from the replacement CSV and cannot be fully verified against the original.", "원본 저장소에는 CSV 파일이 없어 Laksika Tharmalingam이 공개한 합성 데이터(CC0)를 사용했습니다. 374건 모두 BMI 분류, 수면 장애 유형, 수면 시간이 원본 차트에 저장된 값과 행별로 일치했습니다. 나머지 항목은 새로 확보한 CSV에서 가져왔으며 원본과 전부 대조할 수는 없었습니다.")}</p>
   <p>${t("「我的睡眠」支持本机导入 Apple 健康文件、CSV 和手填记录。个人趋势与示例分开计算，不自动同步设备。合成数据中的关系不能用来推断个人健康状况。2026 年版的开发与测试由 Codex 辅助完成。", "My sleep processes Apple Health exports, CSV and manual entries locally, separately from the sample. It does not sync with devices. Synthetic associations cannot describe an individual’s health. Codex assisted with the 2026 implementation and testing.", "내 수면에서는 Apple 건강 내보내기 파일, CSV 및 직접 입력한 기록을 기기에서 처리합니다. 예시와 분리하여 계산하고 기기와 자동 동기화하지 않습니다. 합성 데이터에서 관찰한 관계로 개인의 건강 상태를 판단할 수 없습니다. 2026년 버전의 개발과 테스트에는 Codex를 활용했습니다.")}</p>
+  <h3>${t("2026 · 梦境手记","2026 · Dream journal","2026 · 꿈 일기")}</h3>
+  <p>${t("醒来后记一个片段，读读感受与民俗对照，写下自己的联想和下一幕。手记能按重复画面找回旧梦。压力趋势只来自你当天的自评。手记经你保存才留在此浏览器，睡眠导入仍只在当前页面有效。","Record a scene and explore a feeling, a cultural parallel or a new ending. Shared details bring earlier dreams back. Stress trends use only your own ratings. The journal is saved in this browser on request. Imported sleep stays in the current tab.","장면을 기록하고 감정과 민속적 해석을 살펴본 뒤 연상과 다음 장면을 적어요. 비슷한 장면으로 이전 꿈도 찾을 수 있어요. 스트레스 추이는 직접 입력한 점수만 사용해요. 저장한 일기는 이 브라우저에 남고 가져온 수면 기록은 현재 탭에만 남아요.")}</p>
   <p><a target="_blank" rel="noreferrer" href="https://github.com/Maria0413/DreamCatcher-Holo-sleep_health/tree/60d72b6c690f970f77fdfe77021f360202af6438">${t("查看 2023 年原始提交", "View the 2023 commit", "2023년 원본 커밋 보기")} ↗</a></p>`;
   $("story").showModal();
   $("story").scrollTop = 0;
@@ -575,7 +577,7 @@ $("story").onclick = (e) => {
   if (e.target === $("story")) $("story").close();
 };
 $("lang").onchange = () => {
-  location.hash = $("lang").value + (inDiary() ? "-my" : "");
+  location.hash = $("lang").value + (inDreams() ? "-dream" : inDiary() ? "-my" : "");
 };
 window.addEventListener("hashchange", () => {
   lang = locale();
@@ -648,6 +650,6 @@ let timer;
 window.addEventListener("resize", () => {
   clearTimeout(timer);
   timer = setTimeout(() => {
-    if (!inDiary()) draw();
+    if (!inDiary() && !inDreams()) draw();
   }, 90);
 });

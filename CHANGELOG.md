@@ -1,5 +1,13 @@
 # 版本记录 · Version history
 
+## 2026-12-18 · Dream journal
+
+[梦境手记](https://maria0413.github.io/DreamCatcher-Holo-sleep_health/#zh-dream) · [Dreams](https://maria0413.github.io/DreamCatcher-Holo-sleep_health/#en-dream) · [꿈 일기](https://maria0413.github.io/DreamCatcher-Holo-sleep_health/#ko-dream)
+
+- 记录梦境，阅读感受和民俗提示，写下联想与续想。支持搜索旧梦、密码加密、JSON 备份及按日期回看自评压力。睡眠文件仍只在当前页面处理。
+- Added dream readings, associations, fictional continuations, related memories, optional encryption, JSON backups and self-rated stress trends. Imported sleep remains in memory only.
+- 꿈 풀이, 연상, 이어 쓰기, 지난 꿈 검색, 선택적 암호화, JSON 백업과 스트레스 자가 점수 추이를 추가했습니다. 가져온 수면 기록은 현재 페이지에만 남습니다.
+
 ## 2026-12-17 · Otter edition
 
 - **手账版**　重绘了水獭、三语标题和操作图标，使用奶油纸色和钴蓝线条。导入和手填共用一本手账，窄屏按上下顺序排列。示例图表以蓝色和赤陶色区分类别。

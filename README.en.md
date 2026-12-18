@@ -4,6 +4,17 @@
 
 [中文](README.md) · [한국어](README.ko.md) · [Original 2023 README](docs/README-2023.md) · [Version history](CHANGELOG.md) · [Mobile view](docs/mobile-en.png)
 
+## [Dreams · Write, interpret and revisit](https://maria0413.github.io/DreamCatcher-Holo-sleep_health/#en-dream)
+
+1. Write a scene. Optionally add a key detail, a waking emotion and your own stress rating for that day (0–10). Choose **Read my dream**. Multiple entries per date are welcome.
+2. Explore the feeling and a cultural parallel from [Zhougong dream lore](https://zh.wikisource.org/zh-hans/%E5%91%A8%E5%85%AC%E8%A7%A3%E5%A4%A2). Use **Associate** to connect the scene to a memory, or **Continue** for three fictional directions and space to write your own. Local rules recognize 21 categories, with open questions for unfamiliar images. Folklore offers no prediction.
+3. Select **Save entry**. Repeated images or associations bring back earlier passages. Search, edit or delete saved entries. Your words and the selected direction are saved. Prompts are regenerated in the current language.
+4. **Review & trends** shows themes, waking emotions and stress for 7, 14 or 30 days ending on a date you choose. Daily means include zero and exclude missing ratings. Each period needs three rated days for comparison. Comparing dates with and without a theme also needs three rated days in each group. Seven is only a filter. Dreams never supply a stress rating or diagnosis.
+
+**Entries stay in [this browser](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage).** A password on first save protects local data and future JSON backups. Lock the journal before leaving. Lost passwords cannot be recovered. Other users of the browser and same-origin pages may read unencrypted data. Clearing site data or ending private browsing can erase entries. Back up regularly. Restore adds new IDs and keeps local versions of existing IDs. The website and local file have separate storage, and file storage varies by browser. Sleep imports stay separate.
+
+[Reading and recall](docs/dream-read.png) · [Seven-day review](docs/dream-trend.png) · Both previews show fictional entries in Chinese.
+
 ## [My sleep · Import your records](https://maria0413.github.io/DreamCatcher-Holo-sleep_health/#en-my)
 
 1. Look up Sleep in Health on iPhone and check for time asleep. [Apple Watch](https://support.apple.com/en-us/108906) can track it, or enter a wake date and duration manually. Clock-only entries are labelled estimates.
@@ -29,6 +40,7 @@ Sleep Atlas is an interactive web app for exploring sleep duration, daily habits
 | --- | --- | --- |
 | [November 2023](https://github.com/Maria0413/DreamCatcher-Holo-sleep_health/commit/60d72b6c690f970f77fdfe77021f360202af6438) | How can different charts reveal patterns in sleep data? | A [Jupyter notebook](20231119.ipynb) uses pandas to clean labels, Seaborn to plot two scatterplots and a clustered heatmap, and pyecharts to link BMI categories to sleep disorder labels using hours slept. |
 | December 2026 | How can readers uncover overlapping records, compare groups and interpret ribbon widths? | Python validates and packages the data. JavaScript recomputes statistics as readers filter the three SVG views. The otter, lettering and journal icons are hand-drawn SVGs. The web app supports Chinese, English and Korean, works offline and includes keyboard controls and filtered CSV export. |
+| December 2026 · Dreams | How can a recurring image bring back an earlier memory? | Local JavaScript prompts, retrieval, daily summaries and optional Web Crypto protection with JSON backups. Tested on fictional entries. No clinical validation. |
 
 The 2026 edition builds on Maria’s original project with Codex assistance for design, implementation, documentation and tests. The original notebook and three JPGs are unchanged. The original README is archived separately.
 
@@ -65,4 +77,8 @@ Diary tests use synthetic fixtures only. Node.js 22+ · Chrome · Playwright
 node tests/apple.cjs
 node tests/personal-data.cjs
 node tests/diary.cjs
+node tests/dream-lens.cjs
+node tests/dream-store.cjs
+node tests/dream-patterns.cjs
+node tests/dream.cjs
 ```
